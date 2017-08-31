@@ -18,7 +18,7 @@ Learning from Mesa’s data model, we developed a distributed storage engine. Un
 
 Palo’s implementation consists of two daemons: frontend (FE) and backend (BE). The following figures gives the overview of architecture and usage.
 
-![](./docs/resources/palo_architecture.jpg)
+![](https://github.com/baidu/palo/blob/master/docs/resources/palo_architecture.jpg)
 
 Frontend daemon consists of query coordinator and catalog manager. Query coordinator is responsible for receiving users’ sql queries, compiling queries and managing queries execution. Catalog manager is responsible for managing metadata such as databases, tables, partitions, replicas and etc. Several frontend daemons could be deployed to guarantee fault-tolerance, and load balancing.
 
