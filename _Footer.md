@@ -1,0 +1,1 @@
+Documentation license [here](https://github.com/baidu/palo/blob/master/LICENSE.txt).
