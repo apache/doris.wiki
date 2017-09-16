@@ -43,9 +43,7 @@ palo作为一款PB级别的在线报表与多维分析数据库，对外通过�
 4. Palo启动后，汇创建一个默认的cluster：default_cluster。如果用户不希望使用多cluster的功能，则会提供这个默认的cluster，并隐藏多cluster的其他操作细节。
 
 具体架构如下图：
-
-![Mou_icon](../resources/multi_tenant_arch.png)
-
+![](https://github.com/baidu/palo/blob/master/docs/resources/multi_tenant_arch.png)
  
 ## SQL 接口
 
