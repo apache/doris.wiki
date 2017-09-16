@@ -4,7 +4,7 @@
 * [[Palo FAQ | Palo FAQ]]
 * '''Developer's Guide''' 
 ** [[OLAPEngine | OLAPEngine]]
-** [[multi tenant | multi tenant]]
+** [[Multi Tenant | Multi Tenant]]
 * '''Operations'''
 ** [[Best Practices | Best Practices]]
 * '''Performance'''
