@@ -120,15 +120,15 @@ palo作为一款PB级别的在线报表与多维分析数据库，对外通过�
    
     - 增加一层带来的元数据改动，不兼容，需要按照图2的方式cluster＋db＋table＋tablet＋replica层级写,这样就改变了以往的元数据组织方式，老版本的升级会比较麻烦，比较理想的方式是按照图3在现有元数据的格式下顺序写入cluster的元数据。
 
-	- 代码里所有用到db、user等，都需要加一层cluster，一工作量大改动的地方多，层级深，多数代码都获取db，现有功能几乎都要改一遍，并且需要在db的锁的基础上嵌套一层cluster的锁。
+    - 代码里所有用到db、user等，都需要加一层cluster，一工作量大改动的地方多，层级深，多数代码都获取db，现有功能几乎都要改一遍，并且需要在db的锁的基础上嵌套一层cluster的锁。
 	
-	![Mou_icon](../resources/palo_meta.png)
+	![](https://github.com/baidu/palo/blob/master/docs/resources/palo_meta.png)
     
     综上这里采用了一种通过给db、user名加前缀的方式去隔离内部因为cluster之间db、user名字冲突的问题。
     
     如下，所有的sql输入涉及db名、user名的，都需要根据自己所在的cluster来拼写db、user的全名。
     
-    ![Mou_icon](../resources/cluster_namaspace.png)
+   ![](https://github.com/baidu/palo/blob/master/docs/resources/cluster_namaspace.png)
     
     采用这种方式以上两个问题不再有。元数据的组织方式也比较简单。即采用**图3**每个cluster记录下属于自己cluster的db、user，以及节点即可。
     
@@ -143,7 +143,7 @@ palo作为一款PB级别的在线报表与多维分析数据库，对外通过�
    
     只有root用户可以通过`SHOW PROC "/backends"`中cluster这一项查看集群内所有be的是否被使用。为空则为空闲，否则为使用中。`SHOW BACKENDS`只能看到所在cluster的节点。以下是be节点状态变化的示意图。 
     
-    ![Mou_icon](../resources/backend_state.png)
+    ![](https://github.com/baidu/palo/blob/master/docs/resources/backend_state.png)
     
 3. 创建集群
 
@@ -157,7 +157,7 @@ palo作为一款PB级别的在线报表与多维分析数据库，对外通过�
     
     为了兼容老版本palo内置了一个名字叫做default_cluster的集群，这个名字在创建集群的时候不能使用。
     
-    ![Mou_icon](../resources/user_authority.png)
+    ![](https://github.com/baidu/palo/blob/master/docs/resources/user_authority.png)
     
 4. 集群扩容
 
@@ -171,7 +171,7 @@ palo作为一款PB级别的在线报表与多维分析数据库，对外通过�
     
 	用户也可以直接使用 `ALTER CLUSTER DECOMMISSION BACKEND` 来指定BE，进行集群缩容。
 	
-	![Mou_icon](../resources/replica_recover.png)
+![](https://github.com/baidu/palo/blob/master/docs/resources/replica_recover.png)
     
 6. 建表
 
@@ -203,7 +203,7 @@ palo作为一款PB级别的在线报表与多维分析数据库，对外通过�
    
    Palo会定期检查集群内机器之间是否均衡、副本是否齐全、是否有多余的副本。db的迁移即借用了这个流程，在检查副本齐全的时候同时检查副本所在的be是否属于该cluster，如果不属于，则记入要恢复的副本。并且副本多余要删除的时候会优先删除cluster外的副本，然后再按照现有的策略选择：宕机的be的副本->clone的副本->版本落后的副本->负载高的host上的副本，直到副本没有多余。
    
-   ![Mou_icon](../resources/cluster_link_and_migrate_db.png)
+![](https://github.com/baidu/palo/blob/master/docs/resources/cluster_link_and_migrate_db.png)
 
 10. BE的进程隔离
 
