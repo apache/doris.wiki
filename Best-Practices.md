@@ -107,7 +107,7 @@ Rollup本质上可以理解为原始表(base table)的一个物化索引。建�
     ALTER TABLE session_data ADD ROLLUP rollup_brower(brower,province,ip,url) DUPLICATE KEY(brower,province);
     ```
 
-# # 2. 导入
+## 2. 导入
 Palo目前提供mini load和pull load两种导入方式, 通过指定导入label标示一批次的导入。Palo对单批次的导入会保证原子生效, 即使单次导入多张表也同样保证其原子性。
 - mini load : 通过http推的方式进行导入, 每次导入数据限制在1GB, 适合分钟级别的数据导入需求。
 - pull load : 通过拉的方式导入, 适合天级别的批量数据的导入。
