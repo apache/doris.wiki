@@ -5,7 +5,7 @@
 * '''Developer's Guide''' 
 ** [[OLAPEngine | OLAPEngine]]
 ** [[Multi Tenant | Multi Tenant]]
-** [[Metadata | Metadata-Design]]
+** [[Metadata-Design | Metadata]]
 * '''Operations'''
 ** [[Best Practices | Best Practices]]
 * '''Performance'''
