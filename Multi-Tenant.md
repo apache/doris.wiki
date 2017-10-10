@@ -74,7 +74,7 @@ palo作为一款PB级别的在线报表与多维分析数据库，对外通过�
     
 - 集群扩容、缩容
 
-	`ALTER CLUSTER MODIFY cluster_name PROPERTIES ("instance_num" = "10")`
+	`ALTER CLUSTER cluster_name PROPERTIES ("instance_num" = "10")`
  
  	当指定的实例个数多于cluster现有be的个数，则为扩容，如果少于则为缩容。
    
