@@ -8,5 +8,6 @@
 ** [[Metadata-Design | Metadata]]
 * '''Operations'''
 ** [[Best Practices | Best Practices]]
+** [[Deploy and Update 部署与升级 | DeployDoc]]
 * '''Performance'''
 ** [[TPC-DS Benchmark | TPC-DS Benchmark]]
