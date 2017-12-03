@@ -4,10 +4,10 @@
 * [[Palo FAQ | Palo FAQ]]
 * '''Developer's Guide''' 
 ** [[OLAPEngine | OLAPEngine]]
-** [[Multi Tenant | Multi Tenant]]
-** [[Metadata-Design | Metadata]]
+** [[Multi Tenant | Multi Tenant 多租户]]
+** [[Metadata-Design | Metadata 元数据]]
 * '''Operations'''
-** [[Best Practices | Best Practices]]
+** [[Best Practices | Best Practices 最佳实践]]
 ** [[DeployDoc | Deploy and Update 部署与升级 ]]
 * '''Performance'''
 ** [[TPC-DS Benchmark | TPC-DS Benchmark]]
