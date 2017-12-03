@@ -1,6 +1,7 @@
-# Palo 运维文档
+# Palo 部署和升级文档
 
-该文档主要介绍了部署 Palo 所需软硬件环境、建议的部署方式、集群扩容缩容、升级以及集群搭建到运行过程中的常见问题。
+该文档主要介绍了部署 Palo 所需软硬件环境、建议的部署方式、集群扩容缩容、升级以及集群搭建到运行过程中的常见问题。  
+在阅读本文档前，**强烈建议**先阅读 [安装编译文档](https://github.com/baidu/palo/blob/master/docs/admin_guide/install.md)
 
 ## 软硬件需求
 
@@ -138,7 +139,7 @@ BE 节点的扩容和缩容过程，不影响当前系统运行以及正在执�
 
 #### 增加 BE 节点
 
-BE 节点的增加方式同 [部署文档](https://github.com/baidu/palo/blob/master/docs/admin_guide/install.md) 中 **多 BE 部署** 一节中的方式相同。
+BE 节点的增加方式同 [安装编译文档](https://github.com/baidu/palo/blob/master/docs/admin_guide/install.md) 中 **多 BE 部署** 一节中的方式相同。
 
 > BE 扩容注意事项：  
 > 1. BE 扩容后，Palo 会自动根据负载情况，进行数据均衡，期间不影响使用。
