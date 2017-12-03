@@ -206,4 +206,213 @@ Palo 可以通过滚动升级的方式，平滑进行升级。建议按照以下
 	11. **以上 2-7 步的目的是防止测试环境的FE启动后，错误连接到线上环境中。**
 
 3. 升级准备
-	1. 在
+	1. 在完成数据正确性验证后，将 BE 和 FE 新版本的二进制文件分发到各自目录下。
+	2. 通常小版本升级，BE 只需升级 palo_be；而 FE 只需升级 palo-fe.jar。如果是大版本升级，则可能需要升级其他文件（包括但不限于 bin/ lib/ 等等）。
+
+4. 升级
+	1. 确认新版本的文件部署完成后。逐台重启 FE 和 BE 实例即可。
+	2. 建议逐台重启 FE 后，再逐台重启 BE。因为如果升级导致新旧 FE、BE 不兼容，从新 FE 发出的命令可能会导致旧的 BE 挂掉。但是因为已经部署了新的 BE 文件，BE 通过守护进程自动重启后，即已经是新的 BE 了。
+	3. 建议确认前一个实例启动成功后，在重启下一个实例。实例启动成功的标识，请参阅 **常见问题** 一节
+	
+## 前端页面
+
+Palo 可以通过 FE 的 http_port，在浏览器显示系统展示页面。使用浏览器登陆：
+
+```http://fe_host:http_port```
+
+然后输入 root 用户名及密码即可登录页面（该页面仅支持 root 用户登录）。以下简要介绍导航栏的各个标签页
+
+1. Palo（首页）
+
+	![](https://github.com/baidu/palo/blob/master/docs/resources/fe_page_index.png)
+	
+	首页主要展示一些版本信息和硬件信息（待完善）
+	
+2. System
+
+	![](https://github.com/baidu/palo/blob/master/docs/resources/fe_page_system.png)
+
+	System 页面主要展示各类元数据信息。下面按字母序分别介绍各个子条目的内容。
+	> 注：  
+	> 1. 点击任意表格的标题列，可以按照该列排序。  
+	> 2. 修改表格左上角 `records per page` 可以修改每页展示的条目。  
+	> 3. 在表格右上角的 `Search:` 中可以按关键词过滤表格。  
+	> 4. `Current path:` 后面的路径称为 *PROC*。如果无法通过浏览器显示页面，则可以在 mysql 客户端执行 `SHOW PROC '/current_path';` 来显示结果页的表格。
+	
+	1. access_resource
+	
+		![](https://github.com/baidu/palo/blob/master/docs/resources/fe_page_system_access.png)
+		
+		该页面展示系统内所有用户及其权限信息、以及每个用户最大连接数：`MaxConn`。该连接数表示一个用户在一台 FE 上的最大连接数量。
+		
+	2. backends
+	
+		![](https://github.com/baidu/palo/blob/master/docs/resources/fe_page_system_backends.png)
+		
+		* 该页面展示所有 BE 节点，包括 IP、host、各种端口、心跳信息、状态、数据分片数量、存储空间使用量等。
+		* `LastStartTime` 表示 BE 最近一次启动时间。该时间可以用于判断 **BE 是否重启过。**
+		* `LastHeartbeat` 表示 BE 最近一次收到心跳的时间。
+		* `SystemDecommissioned` 为 `true`，表示该 BE 正在从整个 Palo 集群中下线。下线完成后，BE 将会被彻底删除。
+		* `ClusterDecommissioned` 为 `true`，表示该 BE 正在从所属的 cluster 下线。下线完成后，BE 将会变成 free 状态，等待加入某一 cluster。
+		* `TabletNum` 表示该 BE 上数据分片的总数。`FreeSpace` 表示该 BE 剩余磁盘空间占比。通过这两个数值，可以查看整个集群的存储负载均衡情况。
+		* 点击第一列 `BanckendId` 可以在子页面中查看该 BE 的各个数据目录磁盘空间使用情况。
+		* 当数据分片数量较多时，该页面打开的时间可能会较长（10几秒）。
+
+	3. brokers
+
+		![](https://github.com/baidu/palo/blob/master/docs/resources/fe_page_system_brokers.png)
+		
+		* 该页面展示所有已添加的 brokers
+
+	4. dbs
+
+		![](https://github.com/baidu/palo/blob/master/docs/resources/fe_page_system_dbs.png)
+
+		* 该页面展示所有数据库的元信息。
+		* 顶级页面包括数据库名称、table 数量、quota（数据库数据量上限）。这里，包括后续子页面的 `LastConsistencyCheckTime` 表示对应元素一致性检查的时间。
+		* 点击第一列 `DbId` 可以进入子页面（后续所有子页面，都可以点击**第一列**进入下一级子页面）。
+		* **第一级**子页面（点击 `DbId` 后进入的页面，后面子页面层级类推）展示 Table 信息。其中 `State` 列，以及后续子页面出现的 `State` 列。在正常情况下都应为 **NORMAL**，如果对应的元素在进行 SchemaChange 或者 Rollup，则对应的状态应为 **SCHEMA_CHANGE** 或者 **ROLLUP**。假设 Table 的 `STATE` 列为 **X**，则后续的该 Table 的 Partition、Index 以及 Tablet 的状态都应为 **X**。而 Tablet 下的 Replica 状态可能为 **NORMAL**、**X** 或 **CLONE**。
+		* **第二级**子页面可以选择查看 **partitions** 或者 **index_schema**。后者展示 Base 表及其 Rollup 表的列信息。
+		* **第三级**子页面（**partitions** 页面）显示该表的所有 partition 信息，包括导入版本、分区列、Range 范围、分桶列、桶数、副本数、存储介质等信息。如果是单分区表，则可能没有分区列和 Range 信息。
+		* **第四级**子页面展示 partition 下所有 index（既 Base 表和 Rollup 表）。正常情况下，IndexId 最小的，既是 Base 表。
+		* **第五级**子页面展示一个 Index 下所有 tablet 的信息。包括其副本状态、所在 BE，大小、行数等。`CheckVersion` 和 `CheckVersionHash` 是最后一次一致性检查所检查的版本。
+		* **第六级**子页面即单个 tablet 的副本信息。
+
+	5. frontends
+	
+		![](https://github.com/baidu/palo/blob/master/docs/resources/fe_page_system_frontends.png)
+		
+		* 该页面展示所有 FE 节点。包括 Ip、edit\_log_port、角色、cluster id 等信息。
+		* `Join` 列表示是否已经通过 bdbje 加入集群。当通过 `ADD FRONTEND` 添加 FE，并且 FE 未启动前，该列应为 false。FE 正常启动并加入集群后，该列会变为 true。
+	
+	6. jobs
+
+		![](https://github.com/baidu/palo/blob/master/docs/resources/fe_page_system_jobs.png)
+		
+		* 点击 `jobs` 首先会看到 database 列表。点击某一 database，可以出现如上页面，既该 database 相关的 job 信息汇总页面。
+		* 汇总页面展示了所有类型的 job 的统计信息。**注意** Palo 通常会在一定时间后删除历史 job。所以 `Total` 展示的只是所有当前还未被删除的 job 的汇总数量。
+		* 点击 `JobType` 列可以进入各类作业的详细信息页。除了 `Clone` 作业，其他作业都有相应的 `SHOW XXXX`(比如 `SHOW LOAD`) 语句对应。页面所展示的信息与语句结果基本一致。
+		* `Clone` 作业是这些作业中唯一由系统、而不是用户触发的作业。如果 `Clone` 作业的状态为 `SUPPLEMENT`，表示该数据库有副本不齐的情况。如果为 `MIGRATION`，则表示正在进行负载均衡。
+
+	7. load\_error\_hub_url
+	
+		![](https://github.com/baidu/palo/blob/master/docs/resources/fe_page_system_error_hub.png)
+
+		* 该页面展示 load_error_hub 的信息。Palo 支持将 load 作业产生的错误信息集中存储到一个 error hub 中（既 mysql）。然后直接通过 `SHOW LOAD WARNINGS;` 语句查看错误信息。这里展示的就是 error hub 的配置信息。
+		
+	8. statistic
+	
+		![](https://github.com/baidu/palo/blob/master/docs/resources/fe_page_system_statistic.png)
+
+		* 该页面展示所有数据分片及副本的统计信息。包括每个 database 的 table 数量、partition 数量、index 数据量、分片（tablet）数量、副本（replica）数据量，以及数量总和。  
+		* IncompleteTabletNum 表示对应数据库中有多少 tablet 处于副本不齐的状态。  
+		* InconsistentTabletNum 表示对应数据库中有多少 tablet 处于副本不一致的状态。  
+		* 正常情况下，这两个数值应该为**零**。如果非零，可以点击对应的 **DbId**，子页面中会显示具体的副本不齐或者副本不一致的 tablet 的 id 列表。
+		* 通过 mysql 使用 root 用户登录，使用 `SHOW TABLET tablet_id;` 命令可以查看一个 tablet 的具体信息。也可以通过 `SHOW TABLET FROM table_name;` 查看一个 table 所有的数据分片
+	
+	9. tasks
+
+		![](https://github.com/baidu/palo/blob/master/docs/resources/fe_page_system_tasks.png)
+
+		* 该页面展示所有正在运行的 task 的信息。task 既对应 job 的子任务。该页面通常用于查看这些 task 是否**运行正常**，或者 task 是否有**堆积**。
+		* `FailedNum` 表示失败的 task 的数量。`TotalNum` 表示总数。
+		* 正常情况下，`FailedNum` 应该为**零**，表示没有失败的情况。`TotalNum` 应该维持在可接受的数量内，表示 task 没有堆积。
+		* 点击第一列（`TaskType`）可以查看正在运行的 task 分布在哪些 BE 上。
+		* 点击子页面的 `BackendId` 可以查看该类型的 task，在指定 BE 上，失败的 task 以及其重试次数。通常一个 task 对应的是一个 tablet，所以 `TaskSignature` 列即为 tablet id。可以前往该 BE，查看 BE 日志中有关该 tablet 的错误信息。
+
+3. logs
+
+	![](https://github.com/baidu/palo/blob/master/docs/resources/fe_page_logs.png)
+	
+	* 该页面展示最新的 10MB 的 fe.warn.log 日志内容。
+	* `ADD` 输入框可以动态的打开或关闭某个 java package 或文件的 DEBUG 日志。（仅限 FE）
+	* 比如想打开 Clone.java 这个文件中的 DEBUG 日志，则在 ADD 输入框中输入 `com.baidu.palo.clone.Clone`（既文件对应包的路径+文件名），然后点击 `ADD`，即可打开 Clone.java 这个文件中的 DEBUG 日志。DEBUG 日志在 fe.log 中，不在 fe.warn.log 中，所以该页面看不到 DEBUG 日志。
+	* 比如想打开 load 这个 pakage 下所有文件的 DEBUG 日志，则添加 `com.baidu.palo.load`（即仅包路径）即可。
+	* 在 `Delete` 输入框可以输入对应 `ADD` 的内容，即可删除（关闭）相应 DEBUG 日志。
+
+4. queries
+
+	![](https://github.com/baidu/palo/blob/master/docs/resources/fe_page_queries.png)
+
+	* 该页面显示最新 100 个 query 的详细信息。**注意**，只有在 mysql 中设置 **session 变量：`set is_report_success=true;`** 之后，后续的查询才会显示在这里。
+	* 对于 query 查询，`Query State` 为 EOF 即表示正常。
+	* 点击最后一列 `Profile`，可以查看该 query 的详细执行情况。
+
+5. sessions
+
+	![](https://github.com/baidu/palo/blob/master/docs/resources/fe_page_queries.png)
+	
+	* 该页面展示当前连接到这个 FE 的连接信息，包括 session id、用户、来自哪个主机等。
+	* 该页面的信息，可以通过执行 mysql 命令 `SHOW PROCESSLIST;` 查看。
+	* 如果需要杀死某个 session，可以通过 mysql 命令 `KILL session_id;` 执行。
+
+6. variables
+
+	* 该页面分为 `Configure Info` 和 `Variable Info` 两部分。
+	* `Configure Info` 展示了当前 FE 的配置信息。
+	* `Variable Info` 为当前 mysql 的(global)session variable 信息。
+	* `Configure Info` 中的配置项可以通过以下 http 接口动态修改而不用重启 FE：
+		`fe_host:http:port/api/_set_config?config_name=config_value`  
+		但参数是否能生效，要看具体的实现。并且这种修改方式，只作用于该 FE，且在 FE 重启后失效。
+		
+7. ha
+
+	* 该页面展示了 FE 高可用的一些信息。包括当前 FE 的角色、当前写入的 journal id、checkpoint、其他 FE 节点的信息。
+	* `Electable nodes` 中是所有 Follower（包括 Master）FE。
+	* `Observer nodes` 中是所有 Observer FE。
+	* `Checkpoint Info` 的 `last checkpoint version` 是当前 image（checkpoint） 中包含的最大的 journal id。而 `last checkpoint time` 是最新的 image 生成时间。默认每 100000 条日志生成一次 image。如果发现很久都没有生成新的 image 了，有可能是 **checkpoint 遇到了问题**。需要到 fe 的 fe.log 日志中，搜索由 `Checkpoint.java` 文件中打印出来的日志信息，查看具体问题。
+	* `Database names` 是 BDBJE 内部的 db 名称，和用户数据库名称无关。
+	* `Allowed Frontends` 包含所有当前的 FE 节点。
+	* `Removed Frontends` 包含所有曾经移除过的 FE 节点。这些节点对应的 ip:port 不能在重复使用。需要更换 ip 或者 port 后，才能重新加入。
+
+8. help
+
+	该页面用户搜索和展示各类语句帮助。
+	
+	* Help 是**唯一一个不需要 root 权限即可查看**的页面。 可以直接通过：
+	`fe_host:http_port/help` 访问。
+	* 在输入框中输入想要搜索的语句的关键词，比如 `load`，即可查找相关关键词对应的语法的帮助。
+		
+## 常见问题
+
+### 进程相关
+
+1. 如何确定 FE 进程启动成功
+	
+	FE 进程启动后，会首先加载元数据，根据 FE 角色的不同，在日志中会看到 ```transfer from UNKNOWN to MASTER/FOLLOWER/OBSERVER```。最终会看到 ```thrift server started``` 日志，并且可以通过 mysql 客户端连接到 FE，则表示 FE 启动成功。  
+	
+	> 注：如果在 fe.log 中查看不到启动失败的信息，也许在 fe.out 中可以看到。
+
+2. 如何确定 BE 进程启动成功
+
+	BE 进程启动后，如果之前有数据，则可能有数分钟不等的数据索引加载时间。  
+	
+	如果是 BE 的第一次启动，或者该 BE 尚未加入任何集群，则 BE 日志会定期滚动 ```master client, get client from cache failed.host: , port: 0, code: 7``` 字样。表示 BE 还未通过 FE 的心跳收到 Master 的地址，正在被动等待。这种错误日志，在 FE 中 ADD BACKEND 并发送心跳后，就会消失。  
+	
+	如果 BE 已经被加入集群，日志中应该每隔 5 秒滚动来自 FE 的心跳日志：```get heartbeat, host: xx.xx.xx.xx, port: 9020, cluster id: xxxxxx```，表示心跳正常。  
+	
+	其次，日志中应该每隔 10 秒滚动 ```finish report task success. return code: 0``` 的字样，表示 BE 向 FE 的通信正常。
+	
+	同时，如果有数据查询，应该能看到不停滚动的日志，并且有 ```execute time is xxx``` 日志，表示 BE 启动成功，并且查询正常。  
+	
+	> 注：如果在 be.INFO 中查看不到启动失败的信息，也许在 be.out 中可以看到。
+	
+3. 搭建系统后，如何确定 FE、BE 连通性正常
+	
+	首先确认 FE 和 BE 进程都已经单独正常启动，并确认已经通过 `ADD BACKEND` 或者 `ADD FOLLOWER/OBSERVER` 语句添加了所有节点。
+	
+	如果心跳正常，BE 的日志中会显示 ```get heartbeat, host: xx.xx.xx.xx, port: 9020, cluster id: xxxxxx```。如果心跳失败，在 FE 的日志中会出现 ```backend[10001] got Exception: org.apache.thrift.transport.TTransportException``` 类似的字样，或者其他 thrift 通信异常日志，表示 FE 向 10001 这个 BE 的心跳失败。这里需要检查 FE 向 BE host 的心跳端口的连通性。
+	
+	如果 BE 向 FE 的通信正常，则 BE 日志中会显示 ```finish report task success. return code: 0``` 的字样。否则会出现 ```master client, get client from cache failed``` 的字样。这种情况下，需要检查 BE 向 FE 的 rpc_port 的连通性。
+	
+4. Palo 各节点认证机制
+
+	除了 Master FE 以外，其余角色节点（Follower FE，Observer FE，Backend），都需要通过 `ALTER SYSTEM ADD` 语句先注册到集群，然后才能加入集群。
+	
+	Master FE 在第一次启动时，会在 palo-meta/image/VERSION 文件中生成一个 cluster_id。
+	
+	FE 在第一次加入集群时，会首先从 Master FE 获取这个文件。之后每次 FE 之间的重新连接（FE 重启），都会校验自身 cluster id 是否与已存在的其它 FE 的 cluster id 相同。如果不同，则该 FE 会自动退出。
+	
+	BE 在第一次接收到 Master FE 的心跳时，会从心跳中获取到 cluster id，并记录到数据目录的 `cluster_id` 文件中。之后的每次心跳都会比对 FE 发来的 cluster id。如果 cluster id 不相等，则 BE 会拒绝响应 FE 的心跳。
+	
+	心跳中同时会包含 Master FE 的 ip。当 FE 切主时，新的 Master FE 会携带自身的 ip 发送心跳给 BE，BE 会更新自身保存的 Master FE 的 ip。
