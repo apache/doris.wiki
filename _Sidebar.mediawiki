@@ -9,6 +9,7 @@
 * '''Operations'''
 ** [[Palo Install | Install 编译与安装]]
 ** [[Palo Deploy & Upgrade | Deploy & Upgrade 部署与升级 ]]
+** [[Getting start | Getting start 基础使用指南]]
 ** [[Best Practices | Best Practices 最佳实践]]
 * '''Performance'''
 ** [[TPC-DS Benchmark | TPC-DS Benchmark]]
