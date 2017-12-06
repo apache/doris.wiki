@@ -7,7 +7,8 @@
 ** [[Multi Tenant | Multi Tenant 多租户]]
 ** [[Metadata-Design | Metadata 元数据]]
 * '''Operations'''
-** [[Best Practices | Best Practices 最佳实践]]
+** [[Palo Install | Install 编译与安装]]
 ** [[Palo Deploy & Upgrade | Deploy & Upgrade 部署与升级 ]]
+** [[Best Practices | Best Practices 最佳实践]]
 * '''Performance'''
 ** [[TPC-DS Benchmark | TPC-DS Benchmark]]
