@@ -23,6 +23,7 @@ CMD "bin/start_fe.sh"
 ```
 
 # BE Dockerfile
+```
 FROM centos:7.2.1511
 
 RUN mkdir /home/palo/run/ -p
@@ -39,3 +40,4 @@ VOLUME ["/home/palo/run/be/conf", "/home/palo/run/be/log", "/home/palo/run/be/da
 WORKDIR /home/palo/run/be/
 
 CMD "bin/start_be.sh"
+```
