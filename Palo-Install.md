@@ -20,7 +20,7 @@ Palo 当前只能运行在 Linux 系统上，无论是编译还是部署，都�
 下载链接（20171130 update）：
 [palo-0.8.0_centos7.2.tar.gz](http://palo-opensource.gz.bcebos.com/palo-0.8.0_20171130_centos72_gcc485.tar.gz?authorization=bce-auth-v1%2F069fc2786e464e63a5f1183824ddb522%2F2017-11-30T09%3A35%3A41Z%2F-1%2Fhost%2Feaa8d393170b82d6ce7aafcf7f79b1320e715b00a5619db7c997273979cfb495), [palo-0.8.0_ubuntu16.04.tar.gz](http://palo-opensource.gz.bcebos.com/palo-0.8.0_20171130_ubuntu16.04_gcc540.tar.gz?authorization=bce-auth-v1%2F069fc2786e464e63a5f1183824ddb522%2F2017-11-30T09%3A36%3A11Z%2F-1%2Fhost%2Ff8de125e1a55187bce4ca68f2733a9237b7bc09ce4564ed27f36081da5216fe0)
 
-同时我们提供了 docker 镜像下载（20170822 update）：[palo-0.8.0-centos-docker.tar](http://palo-opensource.gz.bcebos.com/palo-0.8.0-centos-docker-20170822.tar?authorization=bce-auth-v1%2F069fc2786e464e63a5f1183824ddb522%2F2017-08-22T11%3A38%3A15Z%2F-1%2Fhost%2F1e56d3d3dbc51f0d36af792197130b85743792aae282a93aaa43515e5eba5dc6)
+同时我们提供了 docker 镜像下载（20171213 update）：[palo-fe-0.8.0-docker-image](http://palo-opensource.gz.bcebos.com/palo-fe-0.8.0-docker-image-20171213?authorization=bce-auth-v1%2F069fc2786e464e63a5f1183824ddb522%2F2017-12-13T05%3A44%3A07Z%2F-1%2Fhost%2Ff25e5dc66bf62fae2fee6cc8579747f8a01ad0f2e722adf5da3327e2212af05e), [palo-be-0.8.0-docker-image](http://palo-opensource.gz.bcebos.com/palo-be-0.8.0-docker-image-20171213?authorization=bce-auth-v1%2F069fc2786e464e63a5f1183824ddb522%2F2017-12-13T05%3A43%3A17Z%2F-1%2Fhost%2F99e78f00289c3c481832b7829c0f0884f463726f50fffbba18ae8c5fbea0ed62)
 
 docker 镜像的使用方式参见本文最后一节。
 
@@ -245,33 +245,57 @@ FE 分为 leader，follower 和 observer 三种角色。 默认一个集群，�
 
 ## 6. Docker 镜像
 
-请确保已安装 docker 并启动 docker 服务。
+我们以 CentOS 7.2 环境为例，介绍如何使用 Palo Docker 镜像快速部署Palo环境。  
 
-* 加载 Docker 镜像
+1. 安装并启动 Docker 服务
 
-    `docker load -i palo-0.8.0-centos-docker.tar`
+	`yum install docker`  
+	`service docker start`
 
-* 创建工作目录
+2. 加载 docker 镜像
 
-    `cd /your/workspace/ && mkdir -p fe/palo-meta fe/log be/data/ be/log`
+	`docker load i palo-fe-0.8.0-docker-image`  
+	`docker load i palo-be-0.8.0-docker-image`
 
-    以上目录分别用于存放 FE 元信息、FE 日志、BE 数据、BE 日志。
+3. 分别在 FE 和 BE 节点的宿主机上创建运行路径
 
-* 启动 container
+	* FE 需创建配置文件目录、元数据目录、日志目录
+		`cd /your/workspace/ && mkdir -p fe/conf fe/palo-meta fe/log`
+	
+	* BE 需创建配置文件目录、数据目录、日志目录
+		`cd /your/workspace/ && mkdir -p be/conf be/data be/log`
 
-    `docker run --privileged -p 9030:9030 -p 8030:8030 -p 9010:9010 -p 9020:9020 -p 9060:9060 -p 9070:9070 -p 8040:8040 -p 9050:9050 -v $PWD/fe/log:/home/palo/run/fe/log -v $PWD/fe/palo-meta:/home/palo/run/fe/palo-meta -v $PWD/be/log:/home/palo/run/be/log -v $PWD/be/data:/home/palo/run/be/data -d -i -t palo:0.8.0 /bin/bash`
+4. 准备配置文件
 
-    该命令将 FE 和 BE 所需的所有端口映射到宿主机对应端口，并将 FE 和 BE 所需的持久化目录（元信息、数据、日志）挂载到之前创建的工作目录下。
+	* 将 FE 和 BE 的配置文件拷贝到上一步中创建的各自的配置文件目录中。
+	* FE 和 BE 配置文件中需添加 **priority_networks** 配置
+		
+		> 因为 docker 服务启动后，会自动创建一个名为 docker0 的虚拟网桥，ip 通常是 172.7.0.1。该网桥地址会影响 Palo 正确识别自身可访问的 ip。  
+		> 通过添加 **priority_networks** 配置，可以协助 Palo 获取到正确的 ip 地址。  
+		> 举例说明：  
+		> 假设 FE 和 BE 所在宿主机的局域网 ip 分别为：192.168.0.1 和 192.168.0.2。那么，在 fe.conf 和 be.conf 中，都加入配置：`priority_networks=192.168.0.0/16`。则可保证 Palo 获取到指定网段的 ip 地址。
+		
+	* FE 默认配置文件点击[这里](https://github.com/baidu/palo/blob/master/conf/fe.conf)
+	* BE 默认配置文件点击[这里](https://github.com/baidu/palo/blob/master/conf/be.conf)  
+	* 默认配置文件中，不包含 priority_networks 配置。
 
-* Attach container
+5. 启动 container
 
-    执行 `docker ps -l` 获取 `CONTAINER_ID`。
+	* FE  
+    ```docker run --net=host -p 9030:9030 -p 8030:8030 -p 9010:9010 -p 9020:9020 -v /your/workspace/fe/log:/home/palo/run/fe/log -v /your/workspace/fe/palo-meta:/home/palo/run/fe/palo-meta -v /your/workspace/fe/conf:/home/palo/run/fe/conf/ -i -t -d -v /etc/localtime:/etc/localtime:ro palo-fe:0.8.0```
+    
+    * BE  
+    ```docker run --net=host --privileged -p 9050:9050 -p 8040:8040 -p 9060:9060 -p 9070:9070 -v /your/workspace/be/log:/home/palo/run/be/log -v /your/workspace/be/data:/home/palo/run/be/data -v /your/workspace/be/conf:/home/palo/run/be/conf/ -i -t -d -v /etc/localtime:/etc/localtime:ro palo-be:0.8.0```
+    
+    > 注：  
+    > 以上命令将 FE 和 BE 所需的所有端口映射到宿主机对应端口，并将 FE 和 BE 所需的持久化目录（配置、元信息、数据、日志）挂载到之前创建的工作目录下。  
+    > 必须使用 **host 网络模式**以确保 FE 和 BE，以及 BE 之间的连通性。  
 
-    执行 `docker attach CONTAINER_ID` 进入 container。之后按照前文所述，启动 FE 和 BE 即可。
+6. 确认系统正常
 
-* 退出 container
+	通过 mysql 客户端连接 FE。如果能够正确的添加 BE、建库、建表，则基本确认部署正确。  
+	具体确认部署正确的方法，请参阅 [Palo 部署和升级文档](https://github.com/baidu/palo/wiki/Palo-Deploy-%26-Upgrade) 中的 **常见问题**  
+	
+7. Dockerfile
 
-    若想保持 container 运行，执行 `ctrl + pq` 退出。
-
-    若需退出并关闭 container，执行 `ctrl + d`。
-
+	这里提供 [Dockerfile](https://github.com/baidu/palo/wiki/Dockerfile) 供参考。
