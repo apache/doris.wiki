@@ -76,7 +76,7 @@ Palo 各个实例直接通过网络进行通讯。以下表格展示了所有需
 
 ### 手动部署
 
-手动部署请参阅 [部署文档](https://github.com/baidu/palo/blob/master/docs/admin_guide/install.md)
+手动部署请参阅 [安装编译文档](https://github.com/baidu/palo/wiki/Palo-Install)
 
 **注：在生产环境中，所有实例都应使用守护进程启动，以保证进程退出后，会被自动拉起，如 [Supervisor](http://supervisord.org/)。如需使用守护进程启动，需要修改各个 start_xx.sh 脚本，去掉最后的 & 符号**
 
@@ -106,7 +106,7 @@ FE 节点的扩容和缩容过程，不影响当前系统运行。
 Palo 支持增加两种 FE 节点：Follower 和 Observer。具体说明见：
 [Palo 元数据设计文档](https://github.com/baidu/palo/wiki/Metadata-Design)
 
-FE 节点的增加方式同 [部署文档](https://github.com/baidu/palo/blob/master/docs/admin_guide/install.md) 中 **FE 高可用** 一节中的方式相同。
+FE 节点的增加方式同 [安装编译文档](https://github.com/baidu/palo/wiki/Palo-Install) 中 **FE 高可用** 一节中的方式相同。
 
 > FE 扩容注意事项：  
 > 1. Follower FE（包括 Master）的数量必须为奇数，建议最多部署 3 个组成高可用（HA）模式即可。  
@@ -139,7 +139,7 @@ BE 节点的扩容和缩容过程，不影响当前系统运行以及正在执�
 
 #### 增加 BE 节点
 
-BE 节点的增加方式同 [安装编译文档](https://github.com/baidu/palo/blob/master/docs/admin_guide/install.md) 中 **多 BE 部署** 一节中的方式相同。
+BE 节点的增加方式同 [安装编译文档](https://github.com/baidu/palo/wiki/Palo-Install) 中 **多 BE 部署** 一节中的方式相同。
 
 > BE 扩容注意事项：  
 > 1. BE 扩容后，Palo 会自动根据负载情况，进行数据均衡，期间不影响使用。
