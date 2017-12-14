@@ -1,7 +1,7 @@
 # Palo 部署和升级文档
 
 该文档主要介绍了部署 Palo 所需软硬件环境、建议的部署方式、集群扩容缩容、升级以及集群搭建到运行过程中的常见问题。  
-在阅读本文档前，**强烈建议**先阅读 [安装编译文档](https://github.com/baidu/palo/blob/master/docs/admin_guide/install.md)
+在阅读本文档前，**强烈建议**先阅读 [安装编译文档](https://github.com/baidu/palo/wiki/Palo-Install)
 
 ## 软硬件需求
 
