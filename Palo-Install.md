@@ -14,7 +14,7 @@ Palo 当前只能运行在 Linux 系统上，无论是编译还是部署，都�
 
 * 某些 Linux 发行版本不包含 `lsb_release` 命令。如果没有，Ubuntu 用户可以通过以下命令安装：`apt-get install lsb-release`；CentOS 用户可以通过以下命令安装：`yum install redhat-lsb`。
 
-* 某些 Linux 发行版本不包含 `update` 命令。如果没有，Ubuntu 用户可以通过以下命令安装：`apt-get install mlocate`；CentOS 用户可以通过以下命令安装：`yum install mlocate`。
+* 某些 Linux 发行版本不包含 `updatedb` 命令。如果没有，Ubuntu 用户可以通过以下命令安装：`apt-get install mlocate`；CentOS 用户可以通过以下命令安装：`yum install mlocate`。
 
 ## 2. 编译
 
