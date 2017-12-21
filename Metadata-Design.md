@@ -4,6 +4,7 @@
 
 * FE：Frontend，即 Palo 的前端节点。主要负责接收和返回客户端请求、元数据以及集群管理、查询计划生成等工作。
 * BE：Backend，即 Palo 的后端节点。主要负责数据存储与管理、查询计划执行等工作。
+* bdbje：[Oracle Berkeley DB Java Edition](http://www.oracle.com/technetwork/database/berkeleydb/overview/index-093405.html)。在 Palo 中，我们使用 bdbje 完成元数据操作日志的持久化、FE 高可用等功能。
 
 ## 整体架构
 
