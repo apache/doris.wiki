@@ -111,7 +111,7 @@ AGGREGATE KEY(`user_id`, `date`, `timestamp`, `city`, `age`, `sex`)
 前5列没有变化，从第6列 `last_visit_date` 开始：
 
 * `2017-10-01 07:00:00`：因为 `last_visit_date` 列的聚合方式为 REPLACE，所以 `2017-10-01 07:00:00` 替换了 `2017-10-01 06:00:00` 保存了下来。
-> 注：在同一个导入批次中的数据，对于 REPLACE 这种聚合方式，替换顺序不做保证。如在这个例子中，最终保存下来的，也有可能是 `2017-10-01 06:00:00`。而对于不同导入批次中的数据，可以保证，后一批次的数据会替换前一批次。
+	> 注：在同一个导入批次中的数据，对于 REPLACE 这种聚合方式，替换顺序不做保证。如在这个例子中，最终保存下来的，也有可能是 `2017-10-01 06:00:00`。而对于不同导入批次中的数据，可以保证，后一批次的数据会替换前一批次。
 
 * `35`：因为 `cost` 列的聚合类型为 SUM，所以由 20 + 15 累加获得 35。
 * `10`：因为 `max_dwell_time` 列的聚合类型为 MAX，所以 10 和 2 取最大值，获得 10。
@@ -169,7 +169,7 @@ AGGREGATE KEY(`user_id`, `date`, `timestamp`, `city`, `age`, `sex`)
 接示例1。假设现在表中已有数据如下：
 
 |user_id|date|city|age|sex|last\_visit\_date|cost|max\_dwell\_time|min\_dwell\_time|
-|---|---|---|---|---|---|---|---|---|---|
+|---|---|---|---|---|---|---|---|---|
 |10000|2017-10-01|北京|20|0|2017-10-01 07:00:00|35|10|2|
 |10001|2017-10-01|北京|30|1|2017-10-01 17:05:45|2|22|22|
 |10002|2017-10-02|上海|20|1|2017-10-02 12:59:12|200|5|5|
@@ -180,14 +180,14 @@ AGGREGATE KEY(`user_id`, `date`, `timestamp`, `city`, `age`, `sex`)
 我们再导入一批新的数据：
 
 |user_id|date|city|age|sex|last\_visit\_date|cost|max\_dwell\_time|min\_dwell\_time|
-|---|---|---|---|---|---|---|---|---|---|
+|---|---|---|---|---|---|---|---|---|
 |10004|2017-10-03|深圳|35|0|2017-10-03 11:22:00|44|19|19|
 |10005|2017-10-03|长沙|29|1|2017-10-03 18:11:02|3|1|1|
 
 那么当这批数据正确导入到 Palo 中后，Palo 中最终存储如下：
 
 |user_id|date|city|age|sex|last\_visit\_date|cost|max\_dwell\_time|min\_dwell\_time|
-|---|---|---|---|---|---|---|---|---|---|
+|---|---|---|---|---|---|---|---|---|
 |10000|2017-10-01|北京|20|0|2017-10-01 07:00:00|35|10|2|
 |10001|2017-10-01|北京|30|1|2017-10-01 17:05:45|2|22|22|
 |10002|2017-10-02|上海|20|1|2017-10-02 12:59:12|200|5|5|
@@ -403,9 +403,9 @@ ROLLUP 表的基本作用，在于在 Base 表的基础上，获得更粗粒度�
 
     当我们进行如下这些查询时:
 
-    `SELECT city, age, sum(cost), max(max_dwell_time), min(min_dwell_time) FROM table GROUP BY city, age;`  
-    `SELECT city, sum(cost), max(max_dwell_time), min(min_dwell_time) FROM table GROUP BY city;`  
-    `SELECT city, age, sum(cost), min(min_dwell_time) FROM table GROUP BY city, age;`  
+    * `SELECT city, age, sum(cost), max(max_dwell_time), min(min_dwell_time) FROM table GROUP BY city, age;`  
+    * `SELECT city, sum(cost), max(max_dwell_time), min(min_dwell_time) FROM table GROUP BY city;`  
+    * `SELECT city, age, sum(cost), min(min_dwell_time) FROM table GROUP BY city, age;`  
 
     Palo 会自动命中这个 ROLLUP 表。
 
