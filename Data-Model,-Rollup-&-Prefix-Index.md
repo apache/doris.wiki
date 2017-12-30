@@ -27,15 +27,15 @@ Palo 的数据模型主要分为3类:
 
 |ColumnName|Type|AggregationType|Comment|
 |---|---|---|---|
-|user_id|LARGEINT||用户id|
+|user\_id|LARGEINT||用户id|
 |date|DATE||数据灌入日期|
 |city|VARCHAR(20)||用户所在城市|
 |age|SMALLINT||用户年龄|
 |sex|TINYINT||用户性别|
 |last_visit_date|DATETIME|REPLACE|用户最后一次访问时间|
 |cost|BIGINT|SUM|用户总消费|
-|max_dwell_time|INT|MAX|用户最大停留时间|
-|min_dwell_time|INT|MIN|用户最小停留时间|
+|max\_dwell\_time|INT|MAX|用户最大停留时间|
+|min\_dwell\_time|INT|MIN|用户最小停留时间|
 
 如果转换成建表语句则如下（省略建表语句中的 Partition 和 Distribution 信息）
 
@@ -71,7 +71,7 @@ AGGREGATE KEY(`user_id`, `date`, `timestamp`, `city`, `age`, `sex`)
 
 假设我们有以下导入数据（原始数据）：
 
-|user_id|date|city|age|sex|last_visit_date|cost|max_dwell_time|min_dwell_time|
+|user\_id|date|city|age|sex|last\_visit\_date|cost|max\_dwell\_time|min\_dwell\_time|
 |---|---|---|---|---|---|---|---|---|
 |10000|2017-10-01|北京|20|0|2017-10-01 06:00:00|20|10|10|
 |10000|2017-10-01|北京|20|0|2017-10-01 07:00:00|15|2|2|
@@ -97,7 +97,7 @@ AGGREGATE KEY(`user_id`, `date`, `timestamp`, `city`, `age`, `sex`)
 
 那么当这批数据正确导入到 Palo 中后，Palo 中最终存储如下：
 
-|user_id|date|city|age|sex|last_visit_date|cost|max_dwell_time|min_dwell_time|
+|user\_id|date|city|age|sex|last\_visit\_date|cost|max\_dwell\_time|min\_dwell\_time|
 |---|---|---|---|---|---|---|---|---|---|
 |10000|2017-10-01|北京|20|0|2017-10-01 07:00:00|35|10|2|
 |10001|2017-10-01|北京|30|1|2017-10-01 17:05:45|2|22|22|
@@ -125,22 +125,22 @@ AGGREGATE KEY(`user_id`, `date`, `timestamp`, `city`, `age`, `sex`)
 
 |ColumnName|Type|AggregationType|Comment|
 |---|---|---|---|
-|user_id|LARGEINT||用户id|
+|user\_id|LARGEINT||用户id|
 |date|DATE||数据灌入日期|
 |timestamp|DATETIME||数据灌入时间，精确到秒|
 |city|VARCHAR(20)||用户所在城市|
 |age|SMALLINT||用户年龄|
 |sex|TINYINT||用户性别|
-|last_visit_date|DATETIME|REPLACE|用户最后一次访问时间|
+|last\_visit\_date|DATETIME|REPLACE|用户最后一次访问时间|
 |cost|BIGINT|SUM|用户总消费|
-|max_dwell_time|INT|MAX|用户最大停留时间|
-|min_dwell_time|INT|MIN|用户最小停留时间|
+|max\_dwell\_time|INT|MAX|用户最大停留时间|
+|min\_dwell\_time|INT|MIN|用户最小停留时间|
 
 即增加了一列 `timestamp`，记录精确到秒的数据灌入时间。
 
 导入数据如下：
 
-|user_id|date|timestamp|city|age|sex|last_visit_date|cost|max_dwell_time|min_dwell_time|
+|user_id|date|timestamp|city|age|sex|last\_visit\_date|cost|max\_dwell\_time|min\_dwell\_time|
 |---|---|---|---|---|---|---|---|---|---|
 |10000|2017-10-01|2017-10-01 08:00:05|北京|20|0|2017-10-01 06:00:00|20|10|10|
 |10000|2017-10-01|2017-10-01 09:00:05|北京|20|0|2017-10-01 07:00:00|15|2|2|
@@ -152,7 +152,7 @@ AGGREGATE KEY(`user_id`, `date`, `timestamp`, `city`, `age`, `sex`)
 
 那么当这批数据正确导入到 Palo 中后，Palo 中最终存储如下：
 
-|user_id|date|timestamp|city|age|sex|last_visit_date|cost|max_dwell_time|min_dwell_time|
+|user_id|date|timestamp|city|age|sex|last\_visit\_date|cost|max\_dwell\_time|min\_dwell\_time|
 |---|---|---|---|---|---|---|---|---|---|
 |10000|2017-10-01|2017-10-01 08:00:05|北京|20|0|2017-10-01 06:00:00|20|10|10|
 |10000|2017-10-01|2017-10-01 09:00:05|北京|20|0|2017-10-01 07:00:00|15|2|2|
@@ -168,7 +168,7 @@ AGGREGATE KEY(`user_id`, `date`, `timestamp`, `city`, `age`, `sex`)
 
 接示例1。假设现在表中已有数据如下：
 
-|user_id|date|city|age|sex|last_visit_date|cost|max_dwell_time|min_dwell_time|
+|user_id|date|city|age|sex|last\_visit\_date|cost|max\_dwell\_time|min\_dwell\_time|
 |---|---|---|---|---|---|---|---|---|---|
 |10000|2017-10-01|北京|20|0|2017-10-01 07:00:00|35|10|2|
 |10001|2017-10-01|北京|30|1|2017-10-01 17:05:45|2|22|22|
@@ -179,14 +179,14 @@ AGGREGATE KEY(`user_id`, `date`, `timestamp`, `city`, `age`, `sex`)
 
 我们再导入一批新的数据：
 
-|user_id|date|city|age|sex|last_visit_date|cost|max_dwell_time|min_dwell_time|
+|user_id|date|city|age|sex|last\_visit\_date|cost|max\_dwell\_time|min\_dwell\_time|
 |---|---|---|---|---|---|---|---|---|---|
 |10004|2017-10-03|深圳|35|0|2017-10-03 11:22:00|44|19|19|
 |10005|2017-10-03|长沙|29|1|2017-10-03 18:11:02|3|1|1|
 
 那么当这批数据正确导入到 Palo 中后，Palo 中最终存储如下：
 
-|user_id|date|city|age|sex|last_visit_date|cost|max_dwell_time|min_dwell_time|
+|user_id|date|city|age|sex|last\_visit\_date|cost|max\_dwell\_time|min\_dwell\_time|
 |---|---|---|---|---|---|---|---|---|---|
 |10000|2017-10-01|北京|20|0|2017-10-01 07:00:00|35|10|2|
 |10001|2017-10-01|北京|30|1|2017-10-01 17:05:45|2|22|22|
@@ -341,12 +341,12 @@ ROLLUP 表的基本作用，在于在 Base 表的基础上，获得更粗粒度�
     |sex|TINYINT||用户性别|
     |last_visit_date|DATETIME|REPLACE|用户最后一次访问时间|
     |cost|BIGINT|SUM|用户总消费|
-    |max_dwell_time|INT|MAX|用户最大停留时间|
-    |min_dwell_time|INT|MIN|用户最小停留时间|
+    |max\_dwell\_time|INT|MAX|用户最大停留时间|
+    |min\_dwell\_time|INT|MIN|用户最小停留时间|
 
     存储的数据如下：
 
-    |user_id|date|timestamp|city|age|sex|last_visit_date|cost|max_dwell_time|min_dwell_time|
+    |user_id|date|timestamp|city|age|sex|last\_visit\_date|cost|max\_dwell\_time|min\_dwell\_time|
     |---|---|---|---|---|---|---|---|---|---|
     |10000|2017-10-01|2017-10-01 08:00:05|北京|20|0|2017-10-01 06:00:00|20|10|10|
     |10000|2017-10-01|2017-10-01 09:00:05|北京|20|0|2017-10-01 07:00:00|15|2|2|
@@ -365,7 +365,7 @@ ROLLUP 表的基本作用，在于在 Base 表的基础上，获得更粗粒度�
 
     该 ROLLUP 只包含两列：user_id 和 cost。则创建完成后，该 ROLLUP  中存储的数据如下：
 
-    |user_id|cost|
+    |user\_id|cost|
     |---|---|
     |10000|35|
     |10001|2|
@@ -388,12 +388,12 @@ ROLLUP 表的基本作用，在于在 Base 表的基础上，获得更粗粒度�
     |city|VARCHAR(20)||用户所在城市|
     |age|SMALLINT||用户年龄|
     |cost|BIGINT|SUM|用户总消费|
-    |max_dwell_time|INT|MAX|用户最大停留时间|
-    |min_dwell_time|INT|MIN|用户最小停留时间|
+    |max\_dwell\_time|INT|MAX|用户最大停留时间|
+    |min\_dwell\_time|INT|MIN|用户最小停留时间|
 
     则创建完成后，该 ROLLUP 中存储的数据如下：
 
-    |city|age|cost|max_dwell_time|min_dwell_time|
+    |city|age|cost|max\_dwell\_time|min\_dwell\_time|
     |---|---|---|---|---|
     |北京|20|0|30|10|2|
     |北京|30|1|2|22|22|
@@ -433,8 +433,8 @@ ROLLUP 表的基本作用，在于在 Base 表的基础上，获得更粗粒度�
     |user_id|BIGINT|
     |age|INT|
     |message|VARCHAR(100)|
-    |max_dwell_time|DATETIME|
-    |min_dwell_time|DATETIME|
+    |max\_dwell\_time|DATETIME|
+    |min\_dwell\_time|DATETIME|
 
 2. 以下表结构的前缀索引为 user_name(20 Bytes)。即使没有达到 36 个字节，因为遇到 VARCHAR，所以直接截断，不再往后继续。
 
@@ -443,8 +443,8 @@ ROLLUP 表的基本作用，在于在 Base 表的基础上，获得更粗粒度�
     |user_name|VARCHAR(20)|
     |age|INT|
     |message|VARCHAR(100)|
-    |max_dwell_time|DATETIME|
-    |min_dwell_time|DATETIME|
+    |max\_dwell\_time|DATETIME|
+    |min\_dwell\_time|DATETIME|
 
 当我们的查询条件，是**前缀索引的前缀**时，可以极大的加快查询速度。比如在第一个例子中，我们执行如下查询：
 
@@ -464,21 +464,21 @@ Base 表结构如下：
 
 |ColumnName|Type|
 |---|---|
-|user_id|BIGINT|
+|user\_id|BIGINT|
 |age|INT|
 |message|VARCHAR(100)|
-|max_dwell_time|DATETIME|
-|min_dwell_time|DATETIME|
+|max\_dwell\_time|DATETIME|
+|min\_dwell\_time|DATETIME|
 
 我们可以在此基础上创建一个 ROLLUP 表：
 
 |ColumnName|Type|
 |---|---|
 |age|INT|
-|user_id|BIGINT|
+|user\_id|BIGINT|
 |message|VARCHAR(100)|
-|max_dwell_time|DATETIME|
-|min_dwell_time|DATETIME|
+|max\_dwell\_time|DATETIME|
+|min\_dwell\_time|DATETIME|
 
 可以看到，ROLLUP 和 Base 表的列完全一样，只是将 user_id 和 age 的顺序调换了。那么当我们进行如下查询时：
 
@@ -508,20 +508,20 @@ Base 表结构如下：
 
 |ColumnName|Type|AggregationType|Comment|
 |---|---|---|---|
-|user_id|LARGEINT||用户id|
+|user\_id|LARGEINT||用户id|
 |date|DATE||数据灌入日期|
 |cost|BIGINT|SUM|用户总消费|
 
 假设存储引擎中有如下两个已经导入完成的批次的数据：
 
 **batch 1**
-|user_id|date|cost|
+|user\_id|date|cost|
 |---|---|---|
 |10001|2017-11-20|50|
 |10002|2017-11-21|39|
 
 **batch 2**
-|user_id|date|cost|
+|user\_id|date|cost|
 |---|---|---|
 |10001|2017-11-20|1|
 |10001|2017-11-21|5|
@@ -529,7 +529,7 @@ Base 表结构如下：
 
 可以看到，用户 10001 分属在两个导入批次中的数据还没有聚合。但是为了保证用户只能查询到如下最终聚合后的数据：
 
-|user_id|date|cost(SUM)|
+|user\_id|date|cost(SUM)|
 |---|---|---|
 |10001|2017-11-20|51|
 |10001|2017-11-21|5|
@@ -556,14 +556,14 @@ Base 表结构如下：
 
 **batch 1**
 
-|user_id|date|cost|
+|user\_id|date|cost|
 |---|---|---|
 |10001|2017-11-20|50|
 |10002|2017-11-21|39|
 
 **batch 2**
 
-|user_id|date|cost|
+|user\_id|date|cost|
 |---|---|---|
 |10001|2017-11-20|1|
 |10001|2017-11-21|5|
@@ -571,7 +571,7 @@ Base 表结构如下：
 
 因为最终的聚合结果为：
 
-|user_id|date|cost|
+|user\_id|date|cost|
 |---|---|---|
 |10001|2017-11-20|51|
 |10001|2017-11-21|5|
@@ -586,7 +586,7 @@ Base 表结构如下：
 
 |ColumnName|Type|AggreateType|Comment|
 |---|---|---|
-|user_id|BIGINT||用户id|
+|user\_id|BIGINT||用户id|
 |date|DATE||数据灌入日期|
 |cost|BIGINT|SUM|用户总消费|
 |count|BIGINT|SUM|用于计算count|
