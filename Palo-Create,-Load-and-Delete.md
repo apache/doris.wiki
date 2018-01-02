@@ -70,7 +70,7 @@ PROPERTIES
 
 ### 列定义
 
-这里我们只以 AGGREGATE KEY 数据模型为例进行说明。更多数据模型参阅 [Palo 数据模型](TODO)。
+这里我们只以 AGGREGATE KEY 数据模型为例进行说明。更多数据模型参阅 [Palo 数据模型](https://github.com/baidu/palo/wiki/Data-Model%2C-Rollup-%26-Prefix-Index)。
 
 列的基本类型，可以通过在 mysql-client 中执行 `help create table;` 查看。
 
