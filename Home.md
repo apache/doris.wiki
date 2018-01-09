@@ -2,8 +2,6 @@ Welcome to the palo wiki!
 
 在右边栏您可以浏览 Palo 相关的 Wiki。
 
-Palo Wiki 的建议阅读顺序：
-
 1. [Install 编译与安装](https://github.com/baidu/palo/wiki/Palo-Install)
 
     该文档介绍了如何通过源码编译和安装 Palo，并介绍了最基本的部署方式，以及编译和部署过程中可能遇到的问题。同时提供了预编译版本的下载连接。这是您使用 Palo 的第一步。
@@ -43,3 +41,11 @@ Palo Wiki 的建议阅读顺序：
 10. [Multi Tenant 多租户](https://github.com/baidu/palo/wiki/Multi-Tenant)
 
     该文档详细介绍了 Palo 在多租户方面的设计与实现。不过该功能后续可能会被新的方案替换，所以这里建议这作为阅读了解，不建议使用在生产环境上。
+
+11. [SQL Reference SQL 手册](https://github.com/baidu/palo/wiki/Sql-Reference)
+
+    该文档包含了所有 Palo 支持的 SQL 语法。您可以在这里快速查找 SQL 语法功能。
+
+12. [Palo FAQ](https://github.com/baidu/palo/wiki/Palo-FAQ)
+
+    这里记录了 Palo 使用过程中可能遇到的各种问题，会不定期更新。如果您在使用过程中遇到问题，可以先在这里查看是否已经得到解决。
