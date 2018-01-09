@@ -1,3 +1,5 @@
+Welcome to the palo wiki!
+
 在右边栏您可以浏览 Palo 相关的 Wiki。
 
 Palo Wiki 的建议阅读顺序：
