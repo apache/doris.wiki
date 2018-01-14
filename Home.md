@@ -12,7 +12,7 @@ Welcome to the palo wiki!
 
 3. [Getting start 基础使用指南](https://github.com/baidu/palo/wiki/Getting-start)
 
-    该文档可能帮助您快速完整整个 Palo 使用流程。非常适合第一次使用 Palo 的用户进行上手体验。
+    该文档可能帮助您快速体验整个 Palo 使用流程。非常适合第一次使用 Palo 的用户进行上手体验。
 
 4. [Best Practices 最佳实践](https://github.com/baidu/palo/wiki/Best-Practices)
 
