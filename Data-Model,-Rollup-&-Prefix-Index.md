@@ -587,7 +587,7 @@ Base 表结构如下：
 因此，当业务上有频繁的 count(\*) 查询时，我们建议用户通过增加一个**值衡为 1 的，聚合类型为 SUM 的列来模拟 count(\*)**。如刚才的例子中的表结构，我们修改如下：
 
 |ColumnName|Type|AggreateType|Comment|
-|---|---|---|
+|---|---|---|---|
 |user\_id|BIGINT||用户id|
 |date|DATE||数据灌入日期|
 |cost|BIGINT|SUM|用户总消费|
