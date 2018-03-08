@@ -256,8 +256,8 @@ FE 分为 leader，follower 和 observer 三种角色。 默认一个集群，�
 
 2. 加载 docker 镜像
 
-	`docker load i palo-fe-0.8.0-docker-image`  
-	`docker load i palo-be-0.8.0-docker-image`
+	`docker load -i palo-fe-0.8.0-docker-image`  
+	`docker load -i palo-be-0.8.0-docker-image`
 
 3. 分别在 FE 和 BE 节点的宿主机上创建运行路径
 
