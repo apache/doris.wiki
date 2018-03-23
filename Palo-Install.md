@@ -18,9 +18,9 @@ Palo 当前只能运行在 Linux 系统上，无论是编译还是部署，都�
 
 ## 2. 编译
 
-默认提供了 Ubuntu 16.04, Centos 7.2 环境的预编译版本，可以直接下载使用。
-下载链接（20180104 update）：
-[palo-0.8.0_centos7.2.tar.gz](http://palo-opensource.gz.bcebos.com/palo-0.8.0_20180104_centos72_gcc485.tar.gz?authorization=bce-auth-v1%2F069fc2786e464e63a5f1183824ddb522%2F2018-01-05T08%3A09%3A21Z%2F-1%2Fhost%2Fc02db51d8a6e6de63e9773991bdcbcb36e668548644c47abbe403cb5a688eff5), [palo-0.8.0_ubuntu16.04.tar.gz](http://palo-opensource.gz.bcebos.com/palo-0.8.0_20180104_ubuntu16.04_gcc540.tar.gz?authorization=bce-auth-v1%2F069fc2786e464e63a5f1183824ddb522%2F2018-01-05T08%3A09%3A49Z%2F-1%2Fhost%2F81218cbff2e20aca22984d5439d526772226f369bfc48dd5a603cd9dca61e659)
+默认提供了基于 Centos 7.2 环境, gcc 4.8.5, jdk 1.8 的预编译版本，可以直接下载使用。(该版本已包含 static libc, 理论上可以运行于其他 Linux 发行版本)
+下载链接（20180323 update）：
+[palo-0.8.0-release-20180323.tar.gz](http://palo-opensource.gz.bcebos.com/palo-0.8.0-release-20180323.tar.gz?authorization=bce-auth-v1%2F069fc2786e464e63a5f1183824ddb522%2F2018-03-23T07%3A47%3A15Z%2F-1%2Fhost%2Fb3655151fa1f8b52100ea8a987f3de8743a1cdc84e50220482f7e46f6f5ec34c)
 
 同时我们提供了 docker 镜像下载（20171213 update）：[palo-fe-0.8.0-docker-image](http://palo-opensource.gz.bcebos.com/palo-fe-0.8.0-docker-image-20171213?authorization=bce-auth-v1%2F069fc2786e464e63a5f1183824ddb522%2F2017-12-13T05%3A44%3A07Z%2F-1%2Fhost%2Ff25e5dc66bf62fae2fee6cc8579747f8a01ad0f2e722adf5da3327e2212af05e), [palo-be-0.8.0-docker-image](http://palo-opensource.gz.bcebos.com/palo-be-0.8.0-docker-image-20171213?authorization=bce-auth-v1%2F069fc2786e464e63a5f1183824ddb522%2F2017-12-13T05%3A43%3A17Z%2F-1%2Fhost%2F99e78f00289c3c481832b7829c0f0884f463726f50fffbba18ae8c5fbea0ed62)
 
