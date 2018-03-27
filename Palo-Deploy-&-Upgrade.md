@@ -379,7 +379,15 @@ Palo 可以通过 FE 的 http_port，在浏览器显示系统展示页面。使�
 
 1. 如何确定 FE 进程启动成功
 	
-	FE 进程启动后，会首先加载元数据，根据 FE 角色的不同，在日志中会看到 ```transfer from UNKNOWN to MASTER/FOLLOWER/OBSERVER```。最终会看到 ```thrift server started``` 日志，并且可以通过 mysql 客户端连接到 FE，则表示 FE 启动成功。  
+	FE 进程启动后，会首先加载元数据，根据 FE 角色的不同，在日志中会看到 ```transfer from UNKNOWN to MASTER/FOLLOWER/OBSERVER```。最终会看到 ```thrift server started``` 日志，并且可以通过 mysql 客户端连接到 FE，则表示 FE 启动成功。
+
+	也可以通过如下连接查看是否启动成功：  
+	`http://fe_host:fe_http_port/api/bootstrap`
+
+	如果返回：  
+	`{"status":"OK","msg":"Success"}`
+
+	则表示启动成功，其余情况，则可能存在问题。
 	
 	> 注：如果在 fe.log 中查看不到启动失败的信息，也许在 fe.out 中可以看到。
 
@@ -394,6 +402,14 @@ Palo 可以通过 FE 的 http_port，在浏览器显示系统展示页面。使�
 	其次，日志中应该每隔 10 秒滚动 ```finish report task success. return code: 0``` 的字样，表示 BE 向 FE 的通信正常。
 	
 	同时，如果有数据查询，应该能看到不停滚动的日志，并且有 ```execute time is xxx``` 日志，表示 BE 启动成功，并且查询正常。  
+
+	也可以通过如下连接查看是否启动成功：  
+	`http://be_host:be_http_port/api/health`
+
+	如果返回：  
+	`{"status": "OK","msg": "To Be Added"}`
+
+	则表示启动成功，其余情况，则可能存在问题。
 	
 	> 注：如果在 be.INFO 中查看不到启动失败的信息，也许在 be.out 中可以看到。
 	
