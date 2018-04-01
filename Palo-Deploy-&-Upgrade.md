@@ -199,11 +199,10 @@ Palo 可以通过滚动升级的方式，平滑进行升级。建议按照以下
 	4. 在 fe.conf 添加配置：metadata\_failure_recovery=true
 	5. 拷贝线上环境 Master FE 的元数据目录 palo-meta 到测试环境
 	6. 将拷贝到测试环境中的 palo-meta/image/VERSION 文件中的 cluster_id 修改为 123456（即与第3步中相同）
-	7. 测试环境的 palo-meta/image/ROLE 文件中的，如果内容为 FOLLOWER，改为 OBSERVER。
-	8. 在测试环境中，运行 sh bin/start_fe.sh 启动 FE
-	9. 通过 FE 日志 fe.log 观察是否启动成功。
-	10. 如果启动成功，运行 sh bin/stop_fe.sh 停止测试环境的 FE 进程。
-	11. **以上 2-7 步的目的是防止测试环境的FE启动后，错误连接到线上环境中。**
+	7. 在测试环境中，运行 sh bin/start_fe.sh 启动 FE
+	8. 通过 FE 日志 fe.log 观察是否启动成功。
+	9. 如果启动成功，运行 sh bin/stop_fe.sh 停止测试环境的 FE 进程。
+	10. **以上 2-6 步的目的是防止测试环境的FE启动后，错误连接到线上环境中。**
 
 3. 升级准备
 	1. 在完成数据正确性验证后，将 BE 和 FE 新版本的二进制文件分发到各自目录下。
