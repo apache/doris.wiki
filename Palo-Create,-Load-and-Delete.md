@@ -195,7 +195,7 @@ Palo 支持两层的数据划分。第一层是 Partition，仅支持 Range 的�
 
 	Pull Load 是通过部署的 Broker 进程来读取外部数据导入 Palo 的。用户通过 mysql-client 提交 load 命令。FE 收到请求后，直接生成 load 作业并开始调度。Broker 进程仅仅负责从外部数据源（如 hdfs、baidu object storage 等）读取数据并传递给 BE 进程。之后的 ETL 以及 LOADING 等工作都由 BE 完成。
 
-	在 Pull Load 的命令中使用通配符，匹配多个文件。但是通配符必须匹配的文件而不能是目录。
+	在 Pull Load 的命令中使用通配符，匹配多个文件。但是通配符必须匹配到文件而不能是目录。
 
 	Pull Load 每批次的导入数据量受限于多台 BE 的 ETL 处理能力。对于非压缩的导入文件，导入作业会分散到多个 BE 执行，每个 BE 负责处理一部分数据。而对于压缩文件，可能因为无法拆分，只能通过一个 BE 进行处理。
 
