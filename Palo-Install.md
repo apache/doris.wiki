@@ -30,6 +30,8 @@ Palo 当前只能运行在 Linux 系统上，无论是编译还是部署，都�
 
 为防止从官网下载第三方库失败，我们提前打包了palo所需的第三方库，下载地址如下: [palo-thirdparty.tar.gz](http://palo-opensource.gz.bcebos.com/palo-thirdparty.tar.gz?authorization=bce-auth-v1%2F069fc2786e464e63a5f1183824ddb522%2F2017-08-11T13%3A18%3A14Z%2F-1%2Fhost%2Fec3d7693a3ab4fe76fb23f8e77dff40624bde867cab75d3842e719816cbd1d2b)。下载解压完成之后，需将palo-thirdparty目录下的全部文件拷贝到thirdparty/src目录下。
 
+2018-05-15号之后版本，请下载新版本的第三方库（加入 leveldb 和 brpc）[palo-thirdparty-20180515.tar.gz](http://palo-opensource.gz.bcebos.com/palo-thirdparty-20180515.tar.gz?authorization=bce-auth-v1%2F069fc2786e464e63a5f1183824ddb522%2F2018-05-15T12%3A44%3A50Z%2F-1%2Fhost%2F1518aa9b5239598fea4d848345ad2c2d2c20c2bc4fae76f62ec419c891c73b07)
+
 运行`sh thirdparty/build-thirdparty.sh`编译第三方库。
 
 **注意**：`build-thirdparty.sh` 依赖 thirdparty 目录下的其它两个脚本，其中 `vars.sh` 定义了一些编译第三方库时依赖的环境变量；`download-thirdparty.sh` 负责完成从官网下载所需第三方依赖库。
