@@ -289,7 +289,7 @@ Palo 目前可以通过两种方式删除数据：`DELETE FROM` 语句和 `ALTER
 	
 	当遇到这个错误是，通常是 BE 在创建数据分片时遇到了问题。可以参照以下步骤排查：
 	
-	1. 在 fe.log 中，查找对应时间点的 `Failed to create partition` 日志。在该日志中，会出现一系列类似 `{10001-10010}` 字样的数字对儿。数字对儿的第一个数字表示 Backend ID，第二个数字表示 Tablet ID。如如上这个数字对儿，表示 ID 为 10001 的 Backend 上，创建 ID 为 10010 的 Tablet 失败了。
+	1. 在 fe.log 中，查找对应时间点的 `Failed to create partition` 日志。在该日志中，会出现一系列类似 `{10001-10010}` 字样的数字对儿。数字对儿的第一个数字表示 Backend ID，第二个数字表示 Tablet ID。如上这个数字对，表示 ID 为 10001 的 Backend 上，创建 ID 为 10010 的 Tablet 失败了。
 	2. 前往对应 Backend 的 be.INFO 日志，查找对应时间段内，tablet id 相关的日志，可以找到错误信息。
 	3. 以下罗列一些常见的 tablet 创建失败错误，包括但不限于：
 		* BE 没有收到相关 task，此时无法在 be.INFO 中找到 tablet id 相关日志。或者 BE 创建成功，但汇报失败。以上问题，请参阅 [Palo 部署与升级文档](https://github.com/baidu/palo/wiki/Palo-Deploy-%26-Upgrade) 检查 FE 和 BE 的连通性。
@@ -322,7 +322,7 @@ Palo 目前可以通过两种方式删除数据：`DELETE FROM` 语句和 `ALTER
 	
 	1. ETL 阶段作业堆积（不常见）。通常现象是，所有提交的导入作业，ETL 的进度一直为 0%。这种情况通常是因为1）作业提交 ETL task 失败，如配置的 broker 参数不正确，FE 和 BE 的连通性不正常等。2）提交 ETL task 的线程被占用。FE 内部默认有 3 个线程负责提交 ELT task。在某些情况下，如网络问题，导致线程被长时间占用。以上两种情况，通常都可以通过查看 fe.log 发现相关异常日志。
 	
-	2. LOADING 阶段阻塞（可能出现）。通常现象是，大部分提交的导入作业，ETL 的进度为 100%，但是 LOAD 进度一直为 0%。由前文描述，同一个表的 LOADING 是串行的。所以这种情况，通常是因为同一张表的某个导入作业，卡在了 LOADING 阶段（通常是 BE 在下载 ETL 生成的文件时出现了问题）。可以通过 `show load where state='loading';` 来查找卡主的导入作业，获得 job id。然后通过 FE web 页面的 `jobs` 进入相关页面，查看具体哪些 BE 上的 LOADING 没有完成，然后前往对应 BE 的 be.INFO 中，查看相关日志。当然，通过直接 cancel 掉卡主的导入作业并重新提交，通常也可以解决问题。
+	2. LOADING 阶段阻塞（可能出现）。通常现象是，大部分提交的导入作业，ETL 的进度为 100%，但是 LOAD 进度一直为 0%。由前文描述，同一个表的 LOADING 是串行的。所以这种情况，通常是因为同一张表的某个导入作业，卡在了 LOADING 阶段（通常是 BE 在下载 ETL 生成的文件时出现了问题）。可以通过 `show load where state='loading';` 来查找卡住的导入作业，获得 job id。然后通过 FE web 页面的 `jobs` 进入相关页面，查看具体哪些 BE 上的 LOADING 没有完成，然后前往对应 BE 的 be.INFO 中，查看相关日志。当然，通过直接 cancel 掉卡主的导入作业并重新提交，通常也可以解决问题。
 
 	3. QUORUM\_FINIHSED 阶段堆积。通常现象是，可以看到大量 QUORUM\_FINIHSED 状态的导入作业。该问题通常是因为某一台 BE 宕机或磁盘损坏，导致副本缺失。而副本恢复机制还没有及时对这些副本进行补齐。Palo 设计为当一个导入作业在处于 QUORUM\_FINIHSED 状态长达 4 小时后，会强制启动对应副本的恢复流程，来减少作业堆积。但如果导入作业提交频率很高，可能需要手动调整副本恢复的参数以期更快的进行副本恢复。
 
