@@ -172,7 +172,7 @@ Palo支持支持单分区和复合分区两种建表方式。
 这个表的schema如下：
 
 - siteid：类型是INT（4字节）, 默认值为10
-- cidy_code：类型是SMALLINT（2字节）
+- citycode：类型是SMALLINT（2字节）
 - username：类型是VARCHAR, 最大长度为32, 默认值为空字符串
 - pv：类型是BIGINT（8字节）, 默认值是0; 这是一个指标列, Palo内部会对指标列做聚合操作, 这个列的聚合方法是求和（SUM）
 
@@ -198,7 +198,7 @@ PROPERTIES("replication_num" = "1");
 
 - event_day：类型是DATE，无默认值
 - siteid：类型是INT（4字节）, 默认值为10
-- cidy_code：类型是SMALLINT（2字节）
+- citycode：类型是SMALLINT（2字节）
 - username：类型是VARCHAR, 最大长度为32, 默认值为空字符串
 - pv：类型是BIGINT（8字节）, 默认值是0; 这是一个指标列, Palo 内部会对指标列做聚合操作, 这个列的聚合方法是求和（SUM）
 
