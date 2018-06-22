@@ -58,7 +58,7 @@ AGGREGATE KEY(`user_id`, `date`, `timestamp`, `city`, `age`, `sex`)
 ```
 
 可以看到，这是一个典型的用户信息和访问行为的事实表。  
-在一般星型模型中，用户信息和访问行为一般分别存放在维度表和实时表中。这里我们为了更加方便的解释 Palo 的数据模型，将两部分信息统一存放在一张表中。
+在一般星型模型中，用户信息和访问行为一般分别存放在维度表和事实表中。这里我们为了更加方便的解释 Palo 的数据模型，将两部分信息统一存放在一张表中。
 
 表中的列按照是否设置了 `AggregationType`，分为 Key (维度列) 和 Value（指标列）。没有设置 `AggregationType` 的，如 `user_id`、`date`、`age` ... 等称为 **Key**，而设置了 `AggregationType` 的称为 **Value**。
 
