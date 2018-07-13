@@ -3410,7 +3410,7 @@ unix_timestamp()和from_unixtime()经常结合使用，将时间戳类型转换�
 
 返回类型：timestamp
 
-**weeksofyear(timestamp date)**
+**weekofyear(timestamp date)**
 
 功能：获得一年中的第几周
 
