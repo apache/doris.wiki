@@ -3432,6 +3432,11 @@ unix_timestamp()和from_unixtime()经常结合使用，将时间戳类型转换�
 
 返回类型：timestamp
 
+**quarter(timestamp date)**
+
+功能：返回指定的日期所属季度
+返回类型：int
+
 **year(string date)**
 
 功能：返回字符串所表达的日期的年字段
