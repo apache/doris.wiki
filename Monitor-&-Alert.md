@@ -8,7 +8,7 @@
 
 Palo 使用 [Prometheus](https://prometheus.io/) 和 [Grafana](https://grafana.com/) 进项监控项的采集和展示。
 
-![](/Users/chenmingyu/Workspace/palo2_trunk/docs/resources/dashboard_overview.png)
+![](https://github.com/baidu/palo/blob/master/docs/resources/dashboard_overview.png)
 
 1. Prometheus
     
@@ -88,7 +88,7 @@ jvm_heap_size_bytes{type="used"} 10113221064
 
 整个监控如下图所示：
 
-![](/Users/chenmingyu/Workspace/palo2_trunk/docs/resources/monitor_arch.png)
+![](https://github.com/baidu/palo/blob/master/docs/resources/monitor_arch.png)
 
 1. 黄色部分为 Promethus 相关组件。Promethus Server 为 Promethus 的主进程，目前 Promethus 通过 Pull 的方式访问 Palo 节点的监控接口，然后将时序数据存入 TSDB 中（TSDB包含在 Promethus 进程中，无需单独部署）。Promethus 也支持通过搭建 [Push Gateway](https://github.com/prometheus/pushgateway) 的方式，允许被监控系统将监控数据通过 Push 的方式推到 Push Gataway, 再由 Promethus Server 通过 Pull 的方式同 Push Gateway 中获取数据。
 2. [Alert Manager](https://github.com/prometheus/alertmanager) 为 Promethus 报警组件，需单独部署（暂不支持，可参照官方文档自行搭建）。通过 Alert Manager，用户可以配置报警策略，接收邮件、短信等报警。
@@ -231,7 +231,7 @@ Data source is working`，即表示数据源可用。
 
 1. 顶栏
 
-    ![](/Users/chenmingyu/Workspace/palo2_trunk/docs/resources/dashboard_navibar.png)
+    ![](https://github.com/baidu/palo/blob/master/docs/resources/dashboard_navibar.png)
     
     * 左上角为 Dashboard 名称。
     * 右上角显示当前监控时间范围，可以下啦选择不同的时间范围，还可以指定定时刷新页面。
@@ -243,7 +243,7 @@ Data source is working`，即表示数据源可用。
     
 2. Row
 
-    ![](/Users/chenmingyu/Workspace/palo2_trunk/docs/resources/dashboard_row.png)
+    ![](https://github.com/baidu/palo/blob/master/docs/resources/dashboard_row.png)
 
     Grafana 中，Row 的概念，即一组图表的集合。如上图中的 Overview、Cluster Overview 即两个不同的 Row。可以通过点击 Row，对 Row 进行折叠。当前 Dashboard 有如下 Rows（持续更新中）：
     
@@ -256,7 +256,7 @@ Data source is working`，即表示数据源可用。
 
 3. 图表
 
-    ![](/Users/chenmingyu/Workspace/palo2_trunk/docs/resources/dashboard_panel.png)
+    ![](https://github.com/baidu/palo/blob/master/docs/resources/dashboard_panel.png)
 
     一个典型的图标分为以下几部分：
     
