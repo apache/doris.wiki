@@ -42,10 +42,14 @@ Welcome to the palo wiki!
 
     该文档详细介绍了 Palo 在多租户方面的设计与实现。不过该功能后续可能会被新的方案替换，所以这里建议这作为阅读了解，不建议使用在生产环境上。
 
-11. [SQL Reference SQL 手册](https://github.com/baidu/palo/wiki/Sql-Reference)
+11. [Monitor & Alert 监控和报警](https://github.com/baidu/palo/wiki/Monitor-%26-Alert)
+
+    该文档介绍了如何配置 Palo 的监控报警。
+
+12. [SQL Reference SQL 手册](https://github.com/baidu/palo/wiki/Sql-Reference)
 
     该文档包含了所有 Palo 支持的 SQL 语法。您可以在这里快速查找 SQL 语法功能。
 
-12. [Palo FAQ](https://github.com/baidu/palo/wiki/Palo-FAQ)
+13. [Palo FAQ](https://github.com/baidu/palo/wiki/Palo-FAQ)
 
     这里记录了 Palo 使用过程中可能遇到的各种问题，会不定期更新。如果您在使用过程中遇到问题，可以先在这里查看是否已经得到解决。
