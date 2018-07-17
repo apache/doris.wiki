@@ -13,6 +13,7 @@
 ** [[Getting start | Getting start 基础使用指南]]
 ** [[Best Practices | Best Practices 最佳实践]]
 ** [[Palo Create, Load and Delete | Palo Create, Load & Delete 建表、导入和删除]]
+** [[Monitor & Alert | Monitor & Alert 监控和报警]]
 ** [[Sql Reference | SQL Reference SQL 手册]]
 * '''Performance'''
 ** [[TPC-DS Benchmark | TPC-DS Benchmark]]
