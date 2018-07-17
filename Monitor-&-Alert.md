@@ -24,13 +24,13 @@ Palo 使用 [Prometheus](https://prometheus.io/) 和 [Grafana](https://grafana.c
 
 ## 监控数据
 
-Palo 的监控数据通过 Frontend 和 Backend 的 http 接口向外暴露。监控数据以 Key-Value 的文本形式对外数据，每个 Key 还可能有不同的 Label 加以区分。当用户搭建好 Palo 后，可以在浏览器，通过以下接口访问到节点的监控数据：
+Palo 的监控数据通过 Frontend 和 Backend 的 http 接口向外暴露。监控数据以 Key-Value 的文本形式对外展现。每个 Key 还可能有不同的 Label 加以区分。当用户搭建好 Palo 后，可以在浏览器，通过以下接口访问到节点的监控数据：
 
 * Frontend: `fe_host:fe_http_port/metrics`
 * Backend: `be_host:be_web_server_port/metrics`
 * Broker: 暂不提供
 
-用户将看到如下监控项（示例为 FE 部分监控项）：
+用户将看到如下监控项结果（示例为 FE 部分监控项）：
 
     ```
     # HELP  jvm_heap_size_bytes jvm heap stat
@@ -82,18 +82,18 @@ jvm_heap_size_bytes{type="committed"} 19785285632
 jvm_heap_size_bytes{type="used"} 10113221064
 ```
 
-1. "#" 开头的行为注释行。其中 HELP 为该监控项的描述说明；TYPE 表示该监控项的数据类型，示例总为 Gauge，级标量数据。还有 Counter、Histogram 等数据类型。具体可见 [Prometheus 官方文档](https://prometheus.io/docs/practices/instrumentation/#counter-vs.-gauge,-summary-vs.-histogram) 。
+1. "#" 开头的行为注释行。其中 HELP 为该监控项的描述说明；TYPE 表示该监控项的数据类型，示例中为 Gauge，即标量数据。还有 Counter、Histogram 等数据类型。具体可见 [Prometheus 官方文档](https://prometheus.io/docs/practices/instrumentation/#counter-vs.-gauge,-summary-vs.-histogram) 。
 2. `jvm_heap_size_bytes` 即监控项的名称（Key）；`type="max"` 即为一个名为 `type` 的 Label，值为 `max`。一个监控项可以有多个 Label。
 3. 最后的数字，如 `41661235200`，即为监控数值。
 
 ## 监控架构
 
-整个监控如下图所示：
+整个监控架构如下图所示：
 
 ![](https://github.com/baidu/palo/blob/master/docs/resources/monitor_arch.png)
 
-1. 黄色部分为 Promethus 相关组件。Promethus Server 为 Promethus 的主进程，目前 Promethus 通过 Pull 的方式访问 Palo 节点的监控接口，然后将时序数据存入 TSDB 中（TSDB包含在 Promethus 进程中，无需单独部署）。Promethus 也支持通过搭建 [Push Gateway](https://github.com/prometheus/pushgateway) 的方式，允许被监控系统将监控数据通过 Push 的方式推到 Push Gataway, 再由 Promethus Server 通过 Pull 的方式同 Push Gateway 中获取数据。
-2. [Alert Manager](https://github.com/prometheus/alertmanager) 为 Promethus 报警组件，需单独部署（暂不支持，可参照官方文档自行搭建）。通过 Alert Manager，用户可以配置报警策略，接收邮件、短信等报警。
+1. 黄色部分为 Prometheus 相关组件。Prometheus Server 为 Prometheus 的主进程，目前 Prometheus 通过 Pull 的方式访问 Palo 节点的监控接口，然后将时序数据存入时序数据库 TSDB 中（TSDB 包含在 Prometheus 进程中，无需单独部署）。Prometheus 也支持通过搭建 [Push Gateway](https://github.com/prometheus/pushgateway) 的方式，允许被监控系统将监控数据通过 Push 的方式推到 Push Gateway, 再由 Prometheus Server 通过 Pull 的方式从 Push Gateway 中获取数据。
+2. [Alert Manager](https://github.com/prometheus/alertmanager) 为 Prometheus 报警组件，需单独部署（暂不提供方案，可参照官方文档自行搭建）。通过 Alert Manager，用户可以配置报警策略，接收邮件、短信等报警。
 3. 绿色部分为 Grafana 相关组件。Grafana Server 为 Grafana 的主进程。启动后，用户可以通过 Web 页面对 Grafana 进行配置，包括数据源的设置、用户设置、Dashboard 绘制等。这里也是最终用户查看监控数据的地方。
 
 
@@ -101,13 +101,13 @@ jvm_heap_size_bytes{type="used"} 10113221064
 
 请在完成 Palo 的部署后，开始搭建监控系统。
 
-### Promethus
+### Prometheus
 
-1. 在 [Promethus 官网](https://prometheus.io/download/) 下载最新版本的 Promethus。这里我们以 2.3.2-linux-amd64 版本为例。
+1. 在 [Prometheus 官网](https://prometheus.io/download/) 下载最新版本的 Prometheus。这里我们以 2.3.2-linux-amd64 版本为例。
 2. 在准备运行监控服务的机器上，解压下载后的 tar 文件。
 3. 打开配置文件 promethues.yml。这里我们提供一个示例配置并加以说明：
  
-    这里我们使用最简单的静态文件的方式进行监控配置。Prometheus支持多种 [服务发现](https://prometheus.io/docs/prometheus/latest/configuration/configuration/) 方式，可以动态的感知节点的加入和删除。
+    这里我们使用最简单的静态文件的方式进行监控配置。Prometheus 支持多种 [服务发现](https://prometheus.io/docs/prometheus/latest/configuration/configuration/) 方式，可以动态的感知节点的加入和删除。
  
     ```
     # my global config
@@ -126,9 +126,9 @@ jvm_heap_size_bytes{type="used"} 10113221064
     # Here it's Prometheus itself.
     scrape_configs:
       # The job name is added as a label `job=<job_name>` to any timeseries scraped from this config.
-      - job_name: 'PALO_CLUSTER' # 每一个 Palo 集群，我们组成一个 job。这里可以给 job 去一个名字，作为 Palo 集群的名字。
-        metrics_path: '/metrics' # 这里指定获取监控项的 restful api。配合下面的 targets 中的 host:port，Promethus 最终会通过 host:port/metrics_path 来采集监控项。
-        static_configs: # 这里开始分别配置 FE 和 BE的目标地址。所有的 FE 和 BE 都分别写入各自的 group 中。
+      - job_name: 'PALO_CLUSTER' # 每一个 Palo 集群，我们称为一个 job。这里可以给 job 取一个名字，作为 Palo 集群在监控系统中的名字。
+        metrics_path: '/metrics' # 这里指定获取监控项的 restful api。配合下面的 targets 中的 host:port，Prometheus 最终会通过 host:port/metrics_path 来采集监控项。
+        static_configs: # 这里开始分别配置 FE 和 BE 的目标地址。所有的 FE 和 BE 都分别写入各自的 group 中。
           - targets: ['fe_host1:8030', 'fe_host2:8030', 'fe_host3:8030']
             labels:
               group: fe # 这里配置了 fe 的 group，该 group 中包含了 3 个 Frontends
@@ -137,7 +137,7 @@ jvm_heap_size_bytes{type="used"} 10113221064
             labels:
               group: be # 这里配置了 be 的 group，该 group 中包含了 3 个 Backends
     
-      - job_name: 'PALO_CLUSTER_2' # 我们可以在一个 Promethus 中监控多个 Palo 集群，这里开始另一个 Palo 集群的配置。配置同上，以下略。
+      - job_name: 'PALO_CLUSTER_2' # 我们可以在一个 Prometheus 中监控多个 Palo 集群，这里开始另一个 Palo 集群的配置。配置同上，以下略。
         metrics_path: '/metrics'
         static_configs: 
           - targets: ['fe_host1:8030', 'fe_host2:8030', 'fe_host3:8030']
@@ -160,7 +160,7 @@ jvm_heap_size_bytes{type="used"} 10113221064
     
 5. 停止 Promethues
     
-    （目前没有发现正式的进程停止方式，直接 kill -9 即可）
+    目前没有发现正式的进程停止方式，直接 kill -9 即可。当然也可以将 Prometheus 设为一种 service，以 service 的方式启停。
     
 6. 访问 Prometheus
 
@@ -203,7 +203,7 @@ jvm_heap_size_bytes{type="used"} 10113221064
     
 5. 停止 Grafana
 
-    （目前没有发现正式的进程停止方式，直接 kill -9 即可）
+    目前没有发现正式的进程停止方式，直接 kill -9 即可。当然也可以将 Grafana 设为一种 service，以 service 的方式启停。
     
 6. 访问 Grafana
 
@@ -217,12 +217,11 @@ jvm_heap_size_bytes{type="used"} 10113221064
     
     1. Name: 数据源的名称，自定义，比如 palo_monitor_data_source
     2. Type: 选择 Prometheus
-    3. URL: 天线 Prometheus 的 web 地址，如 http://host:8181
+    3. URL: 填写 Prometheus 的 web 地址，如 http://host:8181
     4. Access: 这里我们选择 Server 方式，即通过 Grafana 进程所在服务器，访问 Prometheus。
-    5. 其余选项默认即可
-    6. 点击最下方 `Save & Test`，如果显示 `
-Data source is working`，即表示数据源可用。
-    7. 确认数据源可用后，点击左边导航栏的 + 号，开始添加 Dashboard。这里我们已经准备好了 Palo 的 Dashboard 模板，[点击这里](http://palo-opensource.gz.bcebos.com/Palo%20Overview-20180716.json?authorization=bce-auth-v1%2F069fc2786e464e63a5f1183824ddb522%2F2018-07-16T00%3A33%3A36Z%2F-1%2Fhost%2Fe903d22243379f9125c846aae76be84d3f46a11a3206893f9e15026308e43aa2) 下载模板的 json 文件。下载完成后，点击上方的 `New dshboard`->`Import dashboard`->`Upload .json File`，将下载的 json 文件导入。
+    5. 其余选项默认即可。
+    6. 点击最下方 `Save & Test`，如果显示 `Data source is working`，即表示数据源可用。
+    7. 确认数据源可用后，点击左边导航栏的 + 号，开始添加 Dashboard。这里我们已经准备好了 Palo 的 Dashboard 模板（本文档开头）。下载完成后，点击上方的 `New dashboard`->`Import dashboard`->`Upload .json File`，将下载的 json 文件导入。
     8. 导入后，可以命名 Dashboard，默认是 `Palo Overview`。同时，需要选择数据源，这里选择之前创建的 `palo_monitor_data_source`
     9. 点击 `Import`，即完成导入。之后，可以看到 Palo 的 Dashboard 展示。
 
@@ -238,12 +237,12 @@ Data source is working`，即表示数据源可用。
     ![](https://github.com/baidu/palo/blob/master/docs/resources/dashboard_navibar.png)
     
     * 左上角为 Dashboard 名称。
-    * 右上角显示当前监控时间范围，可以下啦选择不同的时间范围，还可以指定定时刷新页面。
+    * 右上角显示当前监控时间范围，可以下拉选择不同的时间范围，还可以指定定时刷新页面间隔。
     * cluster\_name: 即 Prometheus 配置文件中的各个 job\_name，代表一个 Palo 集群。选择不同的 cluster，下方的图表将展示对应集群的监控信息。
     * fe_master: 对应集群的 Master Frontend 节点。
     * fe_instance: 对应集群的所有 Frontend 节点。选择不同的 Frontend，下方的图表将展示对应 Frontend 的监控信息。
     * be_instance: 对应集群的所有 Backend 节点。选择不同的 Backend，下方的图表将展示对应 Backend 的监控信息。
-    * interval: 有些图表展示了速率相关的监控项，这里可选择以多大间隔进行采样计算速率（15s间隔可能导致一些图标无法显示）。
+    * interval: 有些图表展示了速率相关的监控项，这里可选择以多大间隔进行采样计算速率（注：15s 间隔可能导致一些图表无法显示）。
     
 2. Row
 
@@ -264,8 +263,9 @@ Data source is working`，即表示数据源可用。
 
     一个典型的图标分为以下几部分：
     
-    1. 鼠标选定左上角的 i 图标，可以查看该图表的说明。
+    1. 鼠标悬停左上角的 i 图标，可以查看该图表的说明。
     2. 点击下方的图例，可以单独查看某一监控项。再次点击，则显示所有。
-    3. 标题的 [] 中显示选定的集群名称。
-    4. 一些数值对应左边的Y轴，一些对应右边的，可以通过图例末尾的 `-right` 区分。
-    5. 点击图表名称->`Edit`，可以对图表进行编辑。
+    3. 在图表中拖拽可以选定时间范围。
+    4. 标题的 [] 中显示选定的集群名称。
+    5. 一些数值对应左边的Y轴，一些对应右边的，可以通过图例末尾的 `-right` 区分。
+    6. 点击图表名称->`Edit`，可以对图表进行编辑。
