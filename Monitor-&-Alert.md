@@ -4,6 +4,8 @@
 
 [Dashborad 模板点击下载](http://palo-opensource.gz.bcebos.com/Palo%20Overview-20180716.json?authorization=bce-auth-v1%2F069fc2786e464e63a5f1183824ddb522%2F2018-07-17T01%3A24%3A35Z%2F-1%2Fhost%2F830502ccbba6d13882ae781ba9b13cd07a0d27addb56ab05262a49e833e4110c)
 
+欢迎提供更优的 dashboard。
+
 ## 组件
 
 Palo 使用 [Prometheus](https://prometheus.io/) 和 [Grafana](https://grafana.com/) 进项监控项的采集和展示。
@@ -104,7 +106,9 @@ jvm_heap_size_bytes{type="used"} 10113221064
 1. 在 [Promethus 官网](https://prometheus.io/download/) 下载最新版本的 Promethus。这里我们以 2.3.2-linux-amd64 版本为例。
 2. 在准备运行监控服务的机器上，解压下载后的 tar 文件。
 3. 打开配置文件 promethues.yml。这里我们提供一个示例配置并加以说明：
-
+ 
+    这里我们使用最简单的静态文件的方式进行监控配置。Prometheus支持多种 [服务发现](https://prometheus.io/docs/prometheus/latest/configuration/configuration/) 方式，可以动态的感知节点的加入和删除。
+ 
     ```
     # my global config
     global:
