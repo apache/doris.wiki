@@ -204,6 +204,10 @@ broker 以插件的形式，独立于 Palo 部署。如果需要从第三方存�
 
     在 thirdparty/build-thirdparty.sh 中确认没有注释掉 build_openssl。同时注释掉 build_thrift。之后重新执行：`sh build-thirdparty.sh`
 
+* 编译 ncurse:  error: expected ')' before 'int'
+
+    参考：https://stackoverflow.com/questions/37475222/ncurses-6-0-compilation-error-error-expected-before-int
+
 * 编译 Palo FE 和 BE：[bits/c++config.h] 或 [cstdef] 找不到
 
     在 be/CMakeLists.txt 中修改对应的 CLANG_BASE_FLAGS 中设置的 include 路径。可以通过命令：`locate c++config.h` 确认头文件的地址。
