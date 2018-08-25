@@ -2,7 +2,7 @@
 
 本文档主要介绍 Palo 的监控项及如何采集、展示监控项。以及如何配置报警（TODO）
 
-[Dashborad 模板点击下载](http://palo-opensource.gz.bcebos.com/Palo%20Overview-20180716.json?authorization=bce-auth-v1%2F069fc2786e464e63a5f1183824ddb522%2F2018-07-17T01%3A24%3A35Z%2F-1%2Fhost%2F830502ccbba6d13882ae781ba9b13cd07a0d27addb56ab05262a49e833e4110c)
+[Dashborad 模板点击下载（20180825 更新）](http://palo-opensource.gz.bcebos.com/Palo%20Overview-20180823.json?authorization=bce-auth-v1%2F069fc2786e464e63a5f1183824ddb522%2F2018-08-25T08%3A23%3A01Z%2F-1%2Fhost%2F992d396973c3afa54448d4eb2be5b64a3c41654dca0165ba613a5dfd662cae55)
 
 欢迎提供更优的 dashboard。
 
