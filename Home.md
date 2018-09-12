@@ -48,7 +48,7 @@ Welcome to the palo wiki!
 
 12. [Privilege 权限管理](https://github.com/baidu/palo/wiki/Privilege)
 
-    该文档减少了如何配置 Palo 的权限系统。
+    该文档介绍了如何配置 Palo 的权限系统。
 
 13. [SQL Reference SQL 手册](https://github.com/baidu/palo/wiki/Sql-Reference)
 
