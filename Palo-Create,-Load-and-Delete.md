@@ -298,6 +298,8 @@ Palo 目前可以通过两种方式删除数据：`DELETE FROM` 语句和 `ALTER
 		* 预分配内存失败。可能是表中一行的字节长度超过了 100KB。
 		* `Too many open files`。打开的文件句柄数超过了 Linux 系统限制。需修改 Linux 系统的句柄数限制。
 
+	也可以通过在 fe.conf 中设置 tablet_create_timeout_second=xxx 来延长超时时间。默认是1秒，单位是秒。
+
 3. 建表命令长时间不返回结果。
 
 	Palo 的建表命令是同步命令。该命令的超时时间目前设置的比较简单，即（tablet num * replication num）秒。如果创建较多的数据分片，并且其中有分片创建失败，则可能导致等待较长超时后，才会返回错误。
