@@ -71,7 +71,7 @@ Palo 目前支持以下几种权限
 
     删除数据库、表的权限。
 
-## 其他说明
+## 一些说明
 
 1. Palo 初始化时，会自动创建如下用户和角色：
 
@@ -127,3 +127,6 @@ Palo 目前支持以下几种权限
     
     登陆后，可以通过 SET PASSWORD 命令重置密码。
 
+6. 任何用户都不能重置 root 用户的密码，除了 root 用户自己。
+
+7. ADMIN_PRIV 和 GRANT_PRIV 权限只能 `GRANT ON *.*` 或 `REVOKE FROM *.*`。因为对于指定的库和表，这两个权限没有意义。同时，拥有 GRANT_PRIV 其实等同于拥有 ADMIN_PRIV，因为 GRANT_PRIV 有授予任意权限的权限。请谨慎使用。
