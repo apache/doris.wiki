@@ -32,7 +32,7 @@ Palo 当前只能运行在 Linux 系统上，无论是编译还是部署，都�
 
 2018-05-15号之后版本，请下载新版本的第三方库（加入 leveldb 和 brpc）[palo-thirdparty-20180515.tar.gz](http://palo-opensource.gz.bcebos.com/palo-thirdparty-20180515.tar.gz?authorization=bce-auth-v1%2F069fc2786e464e63a5f1183824ddb522%2F2018-05-15T12%3A44%3A50Z%2F-1%2Fhost%2F1518aa9b5239598fea4d848345ad2c2d2c20c2bc4fae76f62ec419c891c73b07)
 
-2018-07-17号之后的版本，请在下更新版本的第三方库(更新llvm，gperftools，libevent；加入 java-brpc，) [palo-thirdparty-20180716.tar.gz](http://palo-opensource.gz.bcebos.com/palo-thirdparty-20180716.tar.gz?authorization=bce-auth-v1%2F069fc2786e464e63a5f1183824ddb522%2F2018-07-17T00%3A54%3A24Z%2F-1%2Fhost%2F83bea5b16555d463bb6ce84288676fc6699ac24dda544250d1342867239ddddc)
+2018-07-17号之后的版本，请在下更新版本的第三方库(更新llvm，gperftools，libevent；加入 java-brpc，) [palo-thirdparty-20180927.tar.gz](http://palo-opensource.gz.bcebos.com/palo-thirdparty-20180927.tar.gz?authorization=bce-auth-v1/069fc2786e464e63a5f1183824ddb522/2018-09-27T02:03:00Z/-1/host/d049d39d29749caad0d1d1cbbd66fda409415bbd97baa06e6358f88531bd6619)
 
 第三方库下载后，将解压后的 palo-thirdparty/ 下的所有文件拷贝纸 thirdparty/src/ 目录下（src目录如没有，自行创建）
 
