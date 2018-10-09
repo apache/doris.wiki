@@ -62,7 +62,7 @@ Palo 主要包括 Frontend（FE）和 Backend（BE）两个进程。其中 FE �
 
 * 拷贝 FE 部署文件到指定节点
 
-    将源码编译生成的 output 下的 fe 文件夹拷贝到要部署 FE 的节点的一个账户根目录下的fe目录下。
+    将源码编译生成的 output 下的 fe 文件夹拷贝到 FE 的节点指定部署路径下。
 
 * 配置 FE
 
@@ -81,7 +81,7 @@ Palo 主要包括 Frontend（FE）和 Backend（BE）两个进程。其中 FE �
 
 * 拷贝 BE 部署文件到所有要部署BE的节点
 
-    将源码编译生成的 output 下的 be 文件夹拷贝到要部署 BE 的节点的一个账户根目录下的be目录下。
+    将源码编译生成的 output 下的 be 文件夹拷贝到 BE 的节点的指定部署路径下。
 
 * 修改所有 BE 的配置
 
