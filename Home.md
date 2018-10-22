@@ -50,10 +50,14 @@ Welcome to the palo wiki!
 
     该文档介绍了如何配置 Palo 的权限系统。
 
-13. [SQL Reference SQL 手册](https://github.com/baidu/palo/wiki/Sql-Reference)
+13. [Backup & Restore 备份恢复](https://github.com/apache/incubator-doris/wiki/Backup-&-Restore)
+
+    该文档介绍了如何使用 Palo 的备份恢复功能和一些注意事项。
+
+14. [SQL Reference SQL 手册](https://github.com/baidu/palo/wiki/Sql-Reference)
 
     该文档包含了所有 Palo 支持的 SQL 语法。您可以在这里快速查找 SQL 语法功能。
 
-14. [Palo FAQ](https://github.com/baidu/palo/wiki/Palo-FAQ)
+15. [Palo FAQ](https://github.com/baidu/palo/wiki/Palo-FAQ)
 
     这里记录了 Palo 使用过程中可能遇到的各种问题，会不定期更新。如果您在使用过程中遇到问题，可以先在这里查看是否已经得到解决。
