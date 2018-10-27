@@ -4,7 +4,9 @@
 
 您可以前往 [release](https://github.com/baidu/palo/releases) 页面下载最新的已编译完成的 release 版本直接进行使用。部署方式直接跳至 **3. 部署** 章节查看。release 预编译版本已包含 static libc, 理论上可以运行于任意 Linux 发行版本。如无法使用，请按照本文档自行编译。
 
-自 0.8.2.1 版本起，Release 版本也会在 http://doris.incubator.apache.org/downloads.html 同步。
+* 自 0.8.2 版本起，Apache 官方 Release 版本会在 http://doris.incubator.apache.org/downloads.html 同步。
+
+* 每个 tag 都在 `tags/download_url.md` 提供对应 tag 版本的 预编译二进制包。
 
 同时我们提供了 docker 镜像下载（20171213 update）：[palo-fe-0.8.0-docker-image](http://palo-opensource.gz.bcebos.com/palo-fe-0.8.0-docker-image-20171213?authorization=bce-auth-v1%2F069fc2786e464e63a5f1183824ddb522%2F2017-12-13T05%3A44%3A07Z%2F-1%2Fhost%2Ff25e5dc66bf62fae2fee6cc8579747f8a01ad0f2e722adf5da3327e2212af05e), [palo-be-0.8.0-docker-image](http://palo-opensource.gz.bcebos.com/palo-be-0.8.0-docker-image-20171213?authorization=bce-auth-v1%2F069fc2786e464e63a5f1183824ddb522%2F2017-12-13T05%3A43%3A17Z%2F-1%2Fhost%2F99e78f00289c3c481832b7829c0f0884f463726f50fffbba18ae8c5fbea0ed62)
 
