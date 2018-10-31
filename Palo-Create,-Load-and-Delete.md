@@ -187,7 +187,7 @@ Palo 支持两层的数据划分。第一层是 Partition，仅支持 Range 的�
 
 6. Palo 目前不支持如 `update` 或 `insert` 等操作单条数据的 DML 语句。
 
-	> 注：Palo 支持 `insert into xxx select xxx;` 以及 `create table xxx as select xxx` 两个语句，即从可访问的数据源读取数据后插入到指定表中。但实现上，仍是一个 load 任务，执行后，会由系统产生一个 label，通过 `show load where label='xxx';` 可以查看进度。
+	> 注：Palo 支持 `insert into xxx select xxx;`，即从可访问的数据源读取数据后插入到指定表中。但实现上，仍是一个 load 任务，执行后，会由系统产生一个 label，通过 `show load where label='xxx';` 可以查看进度。
 	
 ### Pull Load & Mini Load
 
