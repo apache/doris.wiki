@@ -1,14 +1,14 @@
 
 # 基础使用指南
 
-Palo采用mysql协议进行通信，用户可通过mysql client或者JDBC连接到Palo集群。选择mysql client版本时建议采用5.1之后的版本，因为5.1之前不能支持长度超过16个字符的用户名。本文以mysql client为例，通过一个完整的流程向用户展示Palo的基本使用方法。
+Doris采用mysql协议进行通信，用户可通过mysql client或者JDBC连接到Doris集群。选择mysql client版本时建议采用5.1之后的版本，因为5.1之前不能支持长度超过16个字符的用户名。本文以mysql client为例，通过一个完整的流程向用户展示Doris的基本使用方法。
 
 ## 1. 创建用户
 
 #### 1.1 Root用户登录与密码修改
 
-Palo内置root用户，密码默认为空，启动完Palo程序之后，可以通过root用户连接到Palo集群。
-假如mysql客户端和Palo FE程序部署在同一台机器，使用默认端口，下面命令即可登录Palo。
+Doris内置root用户，密码默认为空，启动完Doris程序之后，可以通过root用户连接到Doris集群。
+假如mysql客户端和Doris FE程序部署在同一台机器，使用默认端口，下面命令即可登录Doris。
 ```
 mysql -h 127.0.0.1 -P9030 -uroot
 ```
@@ -18,15 +18,15 @@ mysql -h 127.0.0.1 -P9030 -uroot
 set password for 'root' = PASSWORD('root');
 ```
 
-#### 1.2 创建cluster (可选，如果需要使用palo的多租户功能)
-如果需要使用多租户功能，则在部署的时候需要按照[安装文档](https://github.com/baidu/palo/blob/master/docs/admin_guide/install.md)3.2节中提示的方法添加be。在多租户模式下，用户以及相关的数据库都在cluster之下。修改完root用户密码之后，紧接着需要创建cluster，创建cluster时会为cluster创建一个superuser用户，创建cluster的命令如下:
+#### 1.2 创建cluster (可选，如果需要使用doris的多租户功能)
+如果需要使用多租户功能，则在部署的时候需要按照[安装文档](https://github.com/apache/incubator-doris/blob/master/docs/admin_guide/install.md)3.2节中提示的方法添加be。在多租户模式下，用户以及相关的数据库都在cluster之下。修改完root用户密码之后，紧接着需要创建cluster，创建cluster时会为cluster创建一个superuser用户，创建cluster的命令如下:
 
 ```
 CREATE CLUSTER example_cluster PROPERTIES("instance_num"="1") IDENTIFIED BY 'superuser';
 ```
 上述命令创建了一个example_cluster的cluster，密码为superuser的superuser用户，properties中的instance_num表示这个cluster运行在一个BE节点之上。
 
-此时可使用root用户登录Palo，并进入example_cluster。
+此时可使用root用户登录Doris，并进入example_cluster。
 ```
 mysql -h 127.0.0.1 -P9030 -uroot -proot
 enter example_cluster;
@@ -60,12 +60,12 @@ mysql -h FE_HOST -P QUERY_PORT -uUSERNAME -pPASSWORD
 - USERNAME: 用户名。
 - PASSWORD: 创建用户时指定的密码。
 
-使用root登录Palo集群。
+使用root登录Doris集群。
 ```
 mysql -h 127.0.0.1 -P9030 -uroot -proot
 ```
 
-使用test登录Palo集群。
+使用test登录Doris集群。
 
 ```
 mysql -h 127.0.0.1 -P9030 -utest -ptest
@@ -88,20 +88,20 @@ mysql -h FE_HOST -P QUERY_PORT -uUSERNAME@CLUSTER_NAME -pPASSWORD
 - CLUSTER_NAME: 创建的cluster名称。
 - PASSWORD: 创建用户时指定的密码。
 
-使用root登录Palo集群，并进入example_cluster。
+使用root登录Doris集群，并进入example_cluster。
 ```
 mysql -h 127.0.0.1 -P9030 -uroot@example_cluster -proot
 
 ```
-当然，root账户依然可以采用先登录Palo集群，后enter到指定cluster的方式；而其他用户登录必须显示指名cluster的名称。
+当然，root账户依然可以采用先登录Doris集群，后enter到指定cluster的方式；而其他用户登录必须显示指名cluster的名称。
 
-使用superuser登录Palo集群，并进入example_cluster。
+使用superuser登录Doris集群，并进入example_cluster。
 
 ```
 mysql -h 127.0.0.1 -P9030 -usuperuser@example_cluster -psuperuser
 ```
 
-使用test登录Palo集群，并进入example_cluster。
+使用test登录Doris集群，并进入example_cluster。
 ```
 mysql -h 127.0.0.1 -P9030 -utest@example_cluster -ptest
 ```
@@ -110,7 +110,7 @@ mysql -h 127.0.0.1 -P9030 -utest@example_cluster -ptest
 
 #### 2.1 创建数据库
 
-Palo中只有root账户和superuser账户有权限建立数据库，使用root或superuser用户登录，建立example_db数据库:
+Doris中只有root账户和superuser账户有权限建立数据库，使用root或superuser用户登录，建立example_db数据库:
 
     CREATE DATABASE example_db;
 
@@ -147,7 +147,7 @@ grant all on example_db to test;
 
     USE example_db;
 
-Palo支持支持单分区和复合分区两种建表方式。
+Doris支持支持单分区和复合分区两种建表方式。
 
 在复合分区中：
 
@@ -174,7 +174,7 @@ Palo支持支持单分区和复合分区两种建表方式。
 - siteid：类型是INT（4字节）, 默认值为10
 - citycode：类型是SMALLINT（2字节）
 - username：类型是VARCHAR, 最大长度为32, 默认值为空字符串
-- pv：类型是BIGINT（8字节）, 默认值是0; 这是一个指标列, Palo内部会对指标列做聚合操作, 这个列的聚合方法是求和（SUM）
+- pv：类型是BIGINT（8字节）, 默认值是0; 这是一个指标列, Doris内部会对指标列做聚合操作, 这个列的聚合方法是求和（SUM）
 
 建表语句如下:
 ```
@@ -200,7 +200,7 @@ PROPERTIES("replication_num" = "1");
 - siteid：类型是INT（4字节）, 默认值为10
 - citycode：类型是SMALLINT（2字节）
 - username：类型是VARCHAR, 最大长度为32, 默认值为空字符串
-- pv：类型是BIGINT（8字节）, 默认值是0; 这是一个指标列, Palo 内部会对指标列做聚合操作, 这个列的聚合方法是求和（SUM）
+- pv：类型是BIGINT（8字节）, 默认值是0; 这是一个指标列, Doris 内部会对指标列做聚合操作, 这个列的聚合方法是求和（SUM）
 
 我们使用event_day列作为分区列，建立3个分区: p1, p2, p3
 
@@ -267,7 +267,7 @@ PROPERTIES("replication_num" = "1");
 
 **注意事项**：
 
-- 上述表通过设置replication_num建的都是单副本的表，Palo建议用户采用默认的3副本设置,以保证高可用。
+- 上述表通过设置replication_num建的都是单副本的表，Doris建议用户采用默认的3副本设置,以保证高可用。
 - 可以对复合分区表动态的增删分区。详见'HELP ALTER TABLE'中 PARTITION相关部分。
 - 数据导入可以导入指定的partition。详见'HELP LOAD'。
 - 可以动态修改表的Schema。
@@ -276,7 +276,7 @@ PROPERTIES("replication_num" = "1");
 
 #### 2.4 导入数据
 
-Palo 支持两种数据导入方式：
+Doris 支持两种数据导入方式：
 
 - 小批量导入：针对小批量数据的导入。详见'HELP MINI LOAD'
 - 批量导入：支持读取HDFS文件，部署不同broker可以读取不同版本HDFS数据。详见 'HELP LOAD'
@@ -287,7 +287,7 @@ Palo 支持两种数据导入方式：
 
 小批量导入: 主要用于让用户可以不依赖HDFS，导入本地目录文件。
 
-小批量导入是Palo中唯一不使用mysql-client执行的命令，采用http协议完成通信。**小批量导入的端口是fe.conf中配置的http port。**
+小批量导入是Doris中唯一不使用mysql-client执行的命令，采用http协议完成通信。**小批量导入的端口是fe.conf中配置的http port。**
 
 示例1：以 "table1_20170707"为Label，使用本地文件table1_data导入table1表。
 
@@ -315,7 +315,7 @@ curl --location-trusted -u test:test -T table2_data http://127.0.0.1:8030/api/ex
 
 **注意事项**:
 - 小批量导入单批次导入的数据量限制为1GB，用户如果要导入大量数据，需要自己手动拆分成多个小于1GB的文件，分多个批次导入，或者采用批量导入。
-- 每一批导入数据都需要取一个Label，Label 最好是一个和一批数据有关的字符串，方便阅读和管理。Palo基于Label 保证在一个Database内，同一批数据只可导入成功一次。失败任务的Label可以重用。
+- 每一批导入数据都需要取一个Label，Label 最好是一个和一批数据有关的字符串，方便阅读和管理。Doris基于Label 保证在一个Database内，同一批数据只可导入成功一次。失败任务的Label可以重用。
 - 该方式可以支持用户同时向多个表进行导入，并且多表间原子生效。用法请参阅：'HELP MULTI LOAD'。
 - 导入label建议采用表名+时间的方式。
 - 如果使用了多租户上面的用户名的格式需要是test@example_cluster
@@ -354,7 +354,7 @@ PROPERTIES
 
 **注意事项**:
 
-- 该方式导入Palo的源数据文件必须在HDFS上，并且部署过broker。
+- 该方式导入Doris的源数据文件必须在HDFS上，并且部署过broker。
 - Label 的使用同小批量导入。
 - timeout表示本次导入的超时时间。
 - max_filter_ratio表示本次导入可以过滤的不符合规范的数据比例。
@@ -372,8 +372,8 @@ PROPERTIES
 
 - State：导入状态
     1.  **pending** 导入任务尚未被调度执行
-    2.  **etl** 正在执行 ETL 计算, Palo 内部状态
-    3.  **loading** 正在进行加载, Palo 内部状态
+    2.  **etl** 正在执行 ETL 计算, Doris 内部状态
+    3.  **loading** 正在进行加载, Doris 内部状态
     4.  **finished** 导入任务成功完成
     5.  **cancelled** 导入任务被取消或者失败
 - Progress：导入进度
@@ -407,7 +407,7 @@ PROPERTIES
 #### 2.6 取消导入任务
 
 使用CANCEL LOAD命令取消一个正在执行的导入任务。
-被取消的任务数据不会导入Palo。
+被取消的任务数据不会导入Doris。
 已经处于cancelled或finished状态的任务无法被取消。
 
 示例：取消当前数据库中Label为"table1_20170707"的任务
@@ -624,7 +624,7 @@ exec_mem_limit的单位是byte，可以通过set命令改变exec_mem_limit的值
 
 #### 2.2 查询超时
 
-当前默认查询时间设置为最长为300秒，如果一个查询在300 秒内没有完成，则查询会被 Palo系统cancel掉。用户可以通过这个参数来定制自己应用的超时时间，实现类似 wait(timeout) 的阻塞方式。
+当前默认查询时间设置为最长为300秒，如果一个查询在300 秒内没有完成，则查询会被 Doris系统cancel掉。用户可以通过这个参数来定制自己应用的超时时间，实现类似 wait(timeout) 的阻塞方式。
 
 查看当前超时设置:
 
@@ -684,12 +684,12 @@ exec_mem_limit的单位是byte，可以通过set命令改变exec_mem_limit的值
 
 **第一种**
 
-自己在应用层代码进行重试和负载均衡。比如发现一个连接挂掉，就自动在其他连接上进行重试。应用层代码重试需要应用自己配置多个palo前端节点地址。
+自己在应用层代码进行重试和负载均衡。比如发现一个连接挂掉，就自动在其他连接上进行重试。应用层代码重试需要应用自己配置多个doris前端节点地址。
 
 
 **第二种**
 
-如果使用 mysql jdbc connector 来连接Palo，可以使用 jdbc 的自动重试机制:
+如果使用 mysql jdbc connector 来连接Doris，可以使用 jdbc 的自动重试机制:
 
     jdbc:mysql://[host:port],[host:port].../[database][?propertyName1][=propertyValue1][&propertyName2][=propertyValue2]...
 
@@ -701,6 +701,6 @@ exec_mem_limit的单位是byte，可以通过set命令改变exec_mem_limit的值
 
 **注意事项**:
 
-- 无论你是否使用Palo，还是普通的mysql，应用都需要对连接进行错误检测，并且出错后要进行重试。
+- 无论你是否使用Doris，还是普通的mysql，应用都需要对连接进行错误检测，并且出错后要进行重试。
 - 第一种：在有failover时，需要重试其他节点。
 - 第二种和第三种：failover 时，也只需要简单重试，不需要在应用层明确地选择重试节点。
