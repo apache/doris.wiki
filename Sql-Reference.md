@@ -1,8 +1,8 @@
 # SQL 手册
 
-Palo提供在线和离线的SQL手册。
+Doris提供在线和离线的SQL手册。
 
-在线的SQL手册通过连接Palo后使用help命令查看。如查看如何创建数据库。
+在线的SQL手册通过连接Doris后使用help命令查看。如查看如何创建数据库。
 
 	mysql> help create database;
 	Name: 'CREATE DATABASE'
@@ -23,7 +23,7 @@ Palo提供在线和离线的SQL手册。
 
 范围: [-128, 127]
 
-转换: Palo可以自动将该类型转换成更大的整型或者浮点类型。使用CAST()函数可以将其转换成CHAR。
+转换: Doris可以自动将该类型转换成更大的整型或者浮点类型。使用CAST()函数可以将其转换成CHAR。
 
 举例:
 
@@ -42,7 +42,7 @@ Palo提供在线和离线的SQL手册。
 
 范围: [-32768, 32767]
 
-转换: Palo可以自动将该类型转换成更大的整型或者浮点类型。使用CAST()函数可以将其转换成TINYINT，CHAR。
+转换: Doris可以自动将该类型转换成更大的整型或者浮点类型。使用CAST()函数可以将其转换成TINYINT，CHAR。
 
 举例:
 
@@ -69,7 +69,7 @@ Palo提供在线和离线的SQL手册。
 
 范围: [-2147483648, 2147483647]
 
-转换: Palo可以自动将该类型转换成更大的整型或者浮点类型。使用CAST()函数可以将其转换成TINYINT，SMALLINT，CHAR
+转换: Doris可以自动将该类型转换成更大的整型或者浮点类型。使用CAST()函数可以将其转换成TINYINT，SMALLINT，CHAR
 
 举例:
 
@@ -88,7 +88,7 @@ Palo提供在线和离线的SQL手册。
 
 范围: [-9223372036854775808, 9223372036854775807]
 
-转换: Palo可以自动将该类型转换成更大的整型或者浮点类型。使用CAST()函数可以将其转换成TINYINT，SMALLINT，INT，CHAR
+转换: Doris可以自动将该类型转换成更大的整型或者浮点类型。使用CAST()函数可以将其转换成TINYINT，SMALLINT，INT，CHAR
 
 举例:
 
@@ -107,7 +107,7 @@ Palo提供在线和离线的SQL手册。
 
 范围: [-2^127, 2^127-1]
 
-转换: Palo可以自动将该类型转换成浮点类型。使用CAST()函数可以将其转换成TINYINT，SMALLINT，INT，BIGINT，CHAR
+转换: Doris可以自动将该类型转换成浮点类型。使用CAST()函数可以将其转换成TINYINT，SMALLINT，INT，BIGINT，CHAR
 
 举例:
 
@@ -126,7 +126,7 @@ Palo提供在线和离线的SQL手册。
 
 范围: -3.40E+38 ~ +3.40E+38。
 
-转换: Palo会自动将FLOAT类型转换成DOUBLE类型。用户可以使用CAST()将其转换成TINYINT, SMALLINT, INT, BIGINT, STRING, TIMESTAMP。
+转换: Doris会自动将FLOAT类型转换成DOUBLE类型。用户可以使用CAST()将其转换成TINYINT, SMALLINT, INT, BIGINT, STRING, TIMESTAMP。
 
 **DOUBLE数据类型**
 
@@ -134,7 +134,7 @@ Palo提供在线和离线的SQL手册。
 
 范围: -1.79E+308 ~ +1.79E+308。
 
-转换: Palo不会自动将DOUBLE类型转换成其他类型。用户可以使用CAST()将其转换成TINYINT, SMALLINT, INT, BIGINT, STRING, TIMESTAMP。用户可以使用指数符号来描述DOUBLE 类型，或通过STRING转换获得。
+转换: Doris不会自动将DOUBLE类型转换成其他类型。用户可以使用CAST()将其转换成TINYINT, SMALLINT, INT, BIGINT, STRING, TIMESTAMP。用户可以使用指数符号来描述DOUBLE 类型，或通过STRING转换获得。
 
 **DECIMAL数据类型**
 
@@ -245,7 +245,7 @@ scale: 0 ~ 9
 
 # 字面常量
 
-Palo中的每种数据类型都会对应着一种该类型的Literal。用户可以在SQL语句中指定Literal，比如在select的list中，where从句中以及函数的参数中。
+Doris中的每种数据类型都会对应着一种该类型的Literal。用户可以在SQL语句中指定Literal，比如在select的list中，where从句中以及函数的参数中。
 
 **数字字面常量**
 
@@ -285,7 +285,7 @@ Palo中的每种数据类型都会对应着一种该类型的Literal。用户可
 
 **日期字面常量**
 
-Palo会自动将CHAR类型字面常量转成时间类型字面常量。Palo接受的时间类型字面常量的输入格式为成YYYY-MM-DD HH:MM:SS.ssssss，或者只包含日期。其中上述格式中小数点后面的数字(毫秒数)可带可不带。例如，用户可以指定时间类型为‘2010-01-01’，或者'2010-01-01 10:10:10'。
+Doris会自动将CHAR类型字面常量转成时间类型字面常量。Doris接受的时间类型字面常量的输入格式为成YYYY-MM-DD HH:MM:SS.ssssss，或者只包含日期。其中上述格式中小数点后面的数字(毫秒数)可带可不带。例如，用户可以指定时间类型为‘2010-01-01’，或者'2010-01-01 10:10:10'。
 
 # SQL操作符
 
@@ -326,7 +326,7 @@ SQL操作符是一系列用于比较的函数，这些操作符广泛的用于se
 
 **In操作符**
 
-in操作符会和VALUE集合进行比较，如果可以匹配该集合中任何一元素，则返回TRUE。参数和VALUE集合必须是可比较的。所有使用in操作符的表达式都可以写成用OR连接的等值比较，但是IN的语法更简单些，更精准，更容易让Palo进行优化。
+in操作符会和VALUE集合进行比较，如果可以匹配该集合中任何一元素，则返回TRUE。参数和VALUE集合必须是可比较的。所有使用in操作符的表达式都可以写成用OR连接的等值比较，但是IN的语法更简单些，更精准，更容易让Doris进行优化。
 
 举例：
 
@@ -481,7 +481,7 @@ in操作符会和VALUE集合进行比较，如果可以匹配该集合中任何�
 
 说明：
 
-在导入的时候，Palo会自动把相同key列对应的value列按照指定的聚合方法合并（针对聚合模型）。比如，Palo中有一张表包含三列：k1，k2和v，其中v是int类型的value列，聚合方法是SUM，k1和k2是key列。假如原本有数据如下
+在导入的时候，Doris会自动把相同key列对应的value列按照指定的聚合方法合并（针对聚合模型）。比如，Doris中有一张表包含三列：k1，k2和v，其中v是int类型的value列，聚合方法是SUM，k1和k2是key列。假如原本有数据如下
 
 	 | k1  | k2  | v   |
 	 |-----|-----|-----|
@@ -497,7 +497,7 @@ in操作符会和VALUE集合进行比较，如果可以匹配该集合中任何�
 	 | 2   | 2   | 10  |
 	 | 3   | 1   | 5   |
 
-导入以后，Palo中的数据如下
+导入以后，Doris中的数据如下
 
 	 | k1  | k2  | v   |
 	 |-----|-----|-----|
@@ -512,9 +512,9 @@ in操作符会和VALUE集合进行比较，如果可以匹配该集合中任何�
 
 说明：
 
-ENGINE默认为olap，也就是由Palo提供存储支持，也可以选择mysql，broker。
+ENGINE默认为olap，也就是由Doris提供存储支持，也可以选择mysql，broker。
 
-mysql类型用来存储维表，由用户自己维护，方便修改。查询的时候，Palo可以自动实现mysql表和olap表的连接操作。使用mysql类型，需要提供以下properties信息
+mysql类型用来存储维表，由用户自己维护，方便修改。查询的时候，Doris可以自动实现mysql表和olap表的连接操作。使用mysql类型，需要提供以下properties信息
     
     PROPERTIES (    
      "host" = "mysql_server_host",    
@@ -525,7 +525,7 @@ mysql类型用来存储维表，由用户自己维护，方便修改。查询的
      "table" = "table_name"   
      )
 
- “table”条目中的“table_name”是mysql中的真实表名。而CREATE TABLE语句中的table_name是该mysql表在Palo中的名字，二者可以不同。
+ “table”条目中的“table_name”是mysql中的真实表名。而CREATE TABLE语句中的table_name是该mysql表在Doris中的名字，二者可以不同。
 
 broker类型表示表的访问需要通过指定的broker, 需要在 properties 提供以下信息
 
@@ -563,7 +563,7 @@ key_type支持一下类型：
 
 -	UNIQUE KEY：key列相同的记录，value列按导入顺序进行覆盖，适合按key列进行增删改查的点查询业务。
 
--	DUPLICATE KEY:key列相同的记录，同时存在于Palo中，适合存储明细数据或者数据无聚合特性的业务场景。
+-	DUPLICATE KEY:key列相同的记录，同时存在于Doris中，适合存储明细数据或者数据无聚合特性的业务场景。
 
 
 **partition_desc**
@@ -636,7 +636,7 @@ key_type支持一下类型：
 
 -	Partition和Distribution的说明：
 
-	-	Palo支持复合分区，第一级称为Partition，对应建表语句中的partition_desc从句；第二级称为Distribution，对应建表语句中的distribution_desc从句。Partition是可选的，如果建表时没有指定Partition，系统会自动创建唯一的一个Partition。Distribution必须显式指定。在以下场景中推荐创建Partition：
+	-	Doris支持复合分区，第一级称为Partition，对应建表语句中的partition_desc从句；第二级称为Distribution，对应建表语句中的distribution_desc从句。Partition是可选的，如果建表时没有指定Partition，系统会自动创建唯一的一个Partition。Distribution必须显式指定。在以下场景中推荐创建Partition：
 
 	-	历史数据删除需求：如有删除历史数据的需求（比如仅保留最近N天的数据）。使用复合分区，可以通过删除历史分区来达到目的。
 
@@ -644,163 +644,6 @@ key_type支持一下类型：
 
 	-	如有按时间维度进行数据划分、导入、查询、删除、历史数据回溯等业务需求，推荐使用复合分区功能。
 
-
--   合理的表模式：
-
-Palo中使用类似前缀索引的结构来提高查询性能。数据在Palo内部是按照key列排序的，并且组织为一个个Data Block。每个Data Block的第一行的前几列会被用作这个Data Block的索引，在数据导入时创建。该索引可以帮助Palo快速过滤一些Data Block。考虑到索引大小等因素，Palo最多使用一行的前36个字节作为索引，遇到VARCHAR类型则会中断，并且VARCHAR类型最多只使用字符串的前20个字节。下面举例说明。
-
-表1的schema：
-
-![](http://doc.bce.baidu.com/bce-documentation/PALO/image3-17.png?responseContentDisposition=attachment)
-
-前三列的长度和为（4+8+24=）36，正好36字节，所以前三列被用作前缀索引。
-
-表2的schema：
-
-![](http://doc.bce.baidu.com/bce-documentation/PALO/image3-18.png?responseContentDisposition=attachment)
-
-前两列的长度为（4+8=）12，没有达到36，但是第三列为varchar，所以前三列被用作索引，其中k3只去前20字节。
-
-表3的schema：
-
-![](http://doc.bce.baidu.com/bce-documentation/PALO/image3-19.png?responseContentDisposition=attachment)
-
-该表第一列是varchar类型，所以只有k3列的前20字节作为索引。
-
-表4的schema：
-
-![](http://doc.bce.baidu.com/bce-documentation/PALO/image3-20.png?responseContentDisposition=attachment)
-
-前四列的长度和为（8+8+8+8=）32，如果加上第五列（8个字节），就会超过36字节。所以只有前四列被用作索引。
-
-如果对于表2和表3执行同样的语句：
-
-    SELECT * from tbl WHERE k1 = 12345;
-
-表2的性能会明显由于表3，因为在表2中可以用到k1索引，而表3只有k3作为索引，该查询会进行扫全表的操作。因此，在建表时，应该尽量将频繁使用，选择度高的列放在前面，尽量不要将varchar类型放在前几列，尽量使用整型作为索引列。
-
-举例：
-
-1.创建一个olap表，使用Random分桶，使用列存，相同key的记录进行聚合
- 
-	CREATE TABLE example_db.table_random    
-    (    
-    k1 TINYINT,    
-    k2 DECIMAL(10, 2) DEFAULT "10.5",    
-    v1 CHAR(10) REPLACE,   
-    v2 INT SUM  
-    )   
-    ENGINE=olap
-	AGGREGATE KEY(k1, k2)   
-    DISTRIBUTED BY RANDOM BUCKETS 32    
-    PROPERTIES ("storage_type"="column");
-
- 2.创建一个olap表，使用Hash分桶，使用行存，相同key的记录进行覆盖。设置初始存储介质和存放到期时间。
-     
-	 CREATE TABLE example_db.table_hash    
-     (    
-     k1 BIGINT,    
-     k2 LARGEINT,    
-     v1 VARCHAR(2048),   
-     v2 SMALLINT DEFAULT "10"   
-     )   
-     ENGINE=olap
-	 UNIQUE KEY(k1, k2)   
-     DISTRIBUTED BY HASH (k1, k2) BUCKETS 32   
-     PROPERTIES(   
-     "storage_type"="row"，    
-     "storage_medium" = "SSD",    
-     "storage_cooldown_time" = "2015-06-04 00:00:00"    
-     );
-
- 3.创建一个olap表，使用Key Range分区，使用Hash分桶。默认使用列存。相同key的记录同时存在。设置初始存储介质和存放到期时间。
-
-     CREATE TABLE example_db.table_range    
-     (    
-     k1 DATE,    
-     k2 INT,    
-     k3 SMALLINT,   
-     v1 VARCHAR(2048),   
-     v2 DATETIME DEFAULT "2014-02-04 15:36:00"   
-     )    
-     ENGINE=olap
-	 DUPLICATE KEY(k1, k2, k3)    
-     PARTITION BY RANGE (k1)   
-     (    
-     PARTITION p1 VALUES LESS THAN ("2014-01-01")   
-     ("storage_medium" = "SSD", "storage_cooldown_time" = "2015-06-04 00:00:00"),    
-     PARTITION p2 VALUES LESS THAN ("2014-06-01")   
-     ("storage_medium" = "SSD", "storage_cooldown_time" = "2015-06-04 00:00:00"),    
-     PARTITION p3 VALUES LESS THAN ("2014-12-01")    
-     )    
-     DISTRIBUTED BY HASH(k2) BUCKETS 32;
-
- 说明：
-
- 这个语句会将数据划分成如下3个分区：
-    
-     ( { MIN }, {"2014-01-01"} )    
-     [ {"2014-01-01"}, {"2014-06-01"} )   
-     [ {"2014-06-01"}, {"2014-12-01"} )
-
- 不在这些分区范围内的数据将视为非法数据被过滤
-
- 4.创建一个 mysql 表
-
-     CREATE TABLE example_db.table_mysql   
-     (    
-     k1 DATE,    
-     k2 INT,   
-     k3 SMALLINT,    
-     k4 VARCHAR(2048),    
-     k5 DATETIME    
-     )    
-     ENGINE=mysql    
-     PROPERTIES    
-     (   
-     "host" = "127.0.0.1",    
-     "port" = "8239",    
-     "user" = "mysql_user",    
-     "password" = "mysql_passwd",    
-     "database" = "mysql_db_test",    
-     "table" = "mysql_table_test"    
-     )
-
-5.创建一个数据文件存储在HDFS上的 broker 外部表, 数据使用 "|" 分割，"\n" 换行
-
-	CREATE EXTERNAL TABLE example_db.table_broker 
-	(
-	k1 DATE,
-	k2 INT,
-	k3 SMALLINT,
-	k4 VARCHAR(2048),
-	k5 DATETIME
-	)
-	ENGINE=broker
-	PROPERTIES (
-		"broker_name" = "hdfs",
-		"path" = "hdfs://hdfs_host:hdfs_port/data1,hdfs://hdfs_host:hdfs_port/data2,hdfs://hdfs_host:hdfs_port/data3%2c4",
-		"column_separator" = "|",
-		"line_delimiter" = "\n"
-	)
-	BROKER PROPERTIES (
-		"username" = "hdfs_user",
-		"password" = "hdfs_password"
-	)
-
-6.创建一个含有HLL列的表
-
-	CREATE TABLE example_db.example_table
-	(
-	k1 TINYINT,
-	k2 DECIMAL(10, 2) DEFAULT "10.5",
-	v1 HLL HLL_UNION,
-	v2 HLL HLL_UNION
-	)
-	ENGINE=olap
-	AGGREGATE KEY(k1, k2)
-	DISTRIBUTED BY RANDOM BUCKETS 32
-	PROPERTIES ("storage_type"="column");
 
 ### Drop Database
 
@@ -902,7 +745,7 @@ Alter_clause分为partition、rollup、schema change和rename四种。
 
 **rollup支持的操作**
 
-rollup index类似于物化视图。建表完成之后，这张表中没有rollup index，只有一个base index，这个index的name和表名相同。用户可以为一张表建立一个或多个rollup index，每个rollup index包含base index中key和value列的一个子集，Palo会为这个子集生成独立的数据，用来提升查询性能。如果一个查询涉及到的列全部包含在一个rollup index中，Palo会选择扫瞄这个rollup index而不是全部的数据。用户可以根据自己应用的特点选择创建rollup index,rollup支持的操作：
+rollup index类似于物化视图。建表完成之后，这张表中没有rollup index，只有一个base index，这个index的name和表名相同。用户可以为一张表建立一个或多个rollup index，每个rollup index包含base index中key和value列的一个子集，Doris会为这个子集生成独立的数据，用来提升查询性能。如果一个查询涉及到的列全部包含在一个rollup index中，Doris会选择扫瞄这个rollup index而不是全部的数据。用户可以根据自己应用的特点选择创建rollup index,rollup支持的操作：
 
 ***创建 rollup index***
 
@@ -1241,7 +1084,7 @@ load_label是当前导入批次的标签，由用户指定，需要保证在一�
 
     	-	fmt: 日期格式，形如%Y%m%d%H%M%S (年月日时分秒)
 
-		-	column: column_list中的列，即输入文件中的列。存储内容应为数字型的时间戳。如果没有column_list，则按照palo表的列顺序默认输入文件的列。
+		-	column: column_list中的列，即输入文件中的列。存储内容应为数字型的时间戳。如果没有column_list，则按照doris表的列顺序默认输入文件的列。
 
 	-	time_format(output_fmt, input_fmt, column) 日期格式转化
 
@@ -1249,13 +1092,13 @@ load_label是当前导入批次的标签，由用户指定，需要保证在一�
 
  		-	input_fmt: 转化前column列的日期格式，形如%Y%m%d%H%M%S (年月日时分秒)
 
- 		-	column: column_list中的列，即输入文件中的列。存储内容应为input_fmt格式的日期字符串。如果没有column_list，则按照palo表的列顺序默认输入文件的列。
+ 		-	column: column_list中的列，即输入文件中的列。存储内容应为input_fmt格式的日期字符串。如果没有column_list，则按照doris表的列顺序默认输入文件的列。
 
  	-	alignment_timestamp(precision, column) 将时间戳对齐到指定精度
 
  		-	precision: year|month|day|hour
 
- 		-	column: column_list中的列，即输入文件中的列。存储内容应为数字型的时间戳。 如果没有column_list，则按照palo表的列顺序默认输入文件的列。
+ 		-	column: column_list中的列，即输入文件中的列。存储内容应为数字型的时间戳。 如果没有column_list，则按照doris表的列顺序默认输入文件的列。
 
  		-	注意：对齐精度为year、month的时候，只支持20050101~20191231范围内的时间戳。
 
@@ -1301,7 +1144,7 @@ load_label是当前导入批次的标签，由用户指定，需要保证在一�
 
      LOAD LABEL example_db.label1    
      (    
-     DATA INFILE("hdfs://hdfs_host:hdfs_port/user/palo/data/input/file")   
+     DATA INFILE("hdfs://hdfs_host:hdfs_port/user/doris/data/input/file")   
      INTO TABLE my_table   
      )
 	 WITH BROKER hdfs ("username"="hdfs_user", "password"="hdfs_password")   
@@ -1315,11 +1158,11 @@ load_label是当前导入批次的标签，由用户指定，需要保证在一�
 
      LOAD LABEL example_db.label2
      (   
-     DATA INFILE("hdfs://hdfs_host:hdfs_port/user/palo/data/input/file1")    
+     DATA INFILE("hdfs://hdfs_host:hdfs_port/user/doris/data/input/file1")    
      INTO TABLE my_table_1    
      COLUMNS TERMINATED BY ","    
      (k1, k3, k2, v1, v2),    
-     DATA INFILE("hdfs://hdfs_host:hdfs_port/user/palo/data/input/file2")    
+     DATA INFILE("hdfs://hdfs_host:hdfs_port/user/doris/data/input/file2")    
      INTO TABLE my_table_2    
      COLUMNS TERMINATED BY "\t"   
      (k1, k2, k3, v2, v1)    
@@ -1330,7 +1173,7 @@ load_label是当前导入批次的标签，由用户指定，需要保证在一�
 
      LOAD LABEL example_db.label3   
      (   
-     DATA INFILE("hdfs://hdfs_host:hdfs_port/user/palo/data/input/*")    
+     DATA INFILE("hdfs://hdfs_host:hdfs_port/user/doris/data/input/*")    
      NEGATIVE    
      INTO TABLE my_table    
      COLUMNS TERMINATED BY "\\x01"    
@@ -1341,7 +1184,7 @@ load_label是当前导入批次的标签，由用户指定，需要保证在一�
 
      LOAD LABEL example_db.label4   
      (    
-     DATA INFILE("hdfs://hdfs_host:hdfs_port/user/palo/data/input/old_file")    
+     DATA INFILE("hdfs://hdfs_host:hdfs_port/user/doris/data/input/old_file")    
      NEGATIVE    
      INTO TABLE my_table    
      COLUMNS TERMINATED BY "\t"   
@@ -1352,7 +1195,7 @@ load_label是当前导入批次的标签，由用户指定，需要保证在一�
 
      LOAD LABEL example_db.label5    
      (   
-     DATA INFILE("hdfs://hdfs_host:hdfs_port/user/palo/data/input/file")    
+     DATA INFILE("hdfs://hdfs_host:hdfs_port/user/doris/data/input/file")    
      INTO TABLE my_table    
      PARTITION (p1, p2)    
      COLUMNS TERMINATED BY ","    
@@ -1376,7 +1219,7 @@ load_label是当前导入批次的标签，由用户指定，需要保证在一�
 
 	 LOAD LABEL example_db.label6
      (
-     DATA INFILE("hdfs://hdfs_host:hdfs_port/user/palo/data/input/file")
+     DATA INFILE("hdfs://hdfs_host:hdfs_port/user/doris/data/input/file")
      INTO TABLE my_table
      PARTITION (p1, p2)
      COLUMNS TERMINATED BY ","
@@ -1395,7 +1238,7 @@ load_label是当前导入批次的标签，由用户指定，需要保证在一�
 
 	 LOAD LABEL example_db.label7
      (
-     DATA INFILE("hdfs://hdfs_host:hdfs_port/user/palo/data/input/file")
+     DATA INFILE("hdfs://hdfs_host:hdfs_port/user/doris/data/input/file")
      INTO TABLE my_table
      PARTITION (p1, p2)
      COLUMNS TERMINATED BY ","
@@ -1408,7 +1251,7 @@ load_label是当前导入批次的标签，由用户指定，需要保证在一�
 
      LOAD LABEL example_db.label8
      (
-     DATA INFILE("hdfs://hdfs_host:hdfs_port/user/palo/data/input/file")
+     DATA INFILE("hdfs://hdfs_host:hdfs_port/user/doris/data/input/file")
      INTO TABLE `my_table`
      PARTITION (p1, p2)
      COLUMNS TERMINATED BY ","
@@ -1423,7 +1266,7 @@ load_label是当前导入批次的标签，由用户指定，需要保证在一�
 ### 小批量导入
 
 
-小批量导入是Palo新提供的一种导入方式，这种导入方式可以使用户不依赖 Hadoop，从而完成导入。此种导入方式提交任务并不是通过MySQL客户端，而是通过http协议来完成的。用户通过http协议将导入描述和数据一同发送给Palo，Palo在接收任务成功后，会立即返回给用户成功信息，但是此时，数据并未真正导入。用户需要通过 'SHOW LOAD' 命令来查看具体的导入结果。
+小批量导入是Doris新提供的一种导入方式，这种导入方式可以使用户不依赖 Hadoop，从而完成导入。此种导入方式提交任务并不是通过MySQL客户端，而是通过http协议来完成的。用户通过http协议将导入描述和数据一同发送给Doris，Doris在接收任务成功后，会立即返回给用户成功信息，但是此时，数据并未真正导入。用户需要通过 'SHOW LOAD' 命令来查看具体的导入结果。
 
 语法：
 
@@ -1581,11 +1424,11 @@ Cancel load用于撤销指定load label的导入作业。这是一个异步操�
 
 ## SELECT语句
 
-Select语句由select，from，where，group by，having，order by，union等部分组成，Palo的查询语句基本符合SQL92标准，下面详细介绍支持的select用法。
+Select语句由select，from，where，group by，having，order by，union等部分组成，Doris的查询语句基本符合SQL92标准，下面详细介绍支持的select用法。
 
 ### 连接(Join)
 
-连接操作是合并2个或多个表的数据，然后返回其中某些表中的某些列的结果集。目前Palo支持inner join，outer join，semi join，anti join, cross join。在inner join条件里除了支持等值join，还支持不等值join，为了性能考虑，推荐使用等值join。其它join只支持等值join。
+连接操作是合并2个或多个表的数据，然后返回其中某些表中的某些列的结果集。目前Doris支持inner join，outer join，semi join，anti join, cross join。在inner join条件里除了支持等值join，还支持不等值join，为了性能考虑，推荐使用等值join。其它join只支持等值join。
 
 语法：
 
@@ -1612,7 +1455,7 @@ Select语句由select，from，where，group by，having，order by，union等�
 
 **Self-Join**
 
-Palo支持self-joins，即自己和自己join。例如同一张表的不同列进行join。实际上没有特殊的语法标识self-join。self-join中join两边的条件都来自同一张表，我们需要给他们分配不同的别名。
+Doris支持self-joins，即自己和自己join。例如同一张表的不同列进行join。实际上没有特殊的语法标识self-join。self-join中join两边的条件都来自同一张表，我们需要给他们分配不同的别名。
 
 举例：
 
@@ -1729,7 +1572,7 @@ having从句不是过滤表中的行数据，而是过滤聚合函数产出的�
 
 ### Limit
 
-Limit从句用于限制返回结果的最大行数。设置返回结果的最大行数可以帮助Palo优化内存的使用。该从句主要应用如下场景：
+Limit从句用于限制返回结果的最大行数。设置返回结果的最大行数可以帮助Doris优化内存的使用。该从句主要应用如下场景：
 
 -	返回top-N的查询结果。
 
@@ -1878,7 +1721,7 @@ distinct可以和聚合函数(通常是count函数)一同使用，count(disitnct
 	 mysql> -- Counts the unique combinations of values from multiple columns.
 	 mysql> select count(distinct tiny_column, int_column) from big_table limit 2;
 
-Palo支持多个聚合函数同时使用distinct
+Doris支持多个聚合函数同时使用distinct
 
 	 mysql> -- Count the unique value from multiple aggregation function separately.
 	 mysql> select count(distinct tiny_column, int_column), count(distinct varchar_column) from big_table;
@@ -2160,7 +2003,7 @@ Palo支持多个聚合函数同时使用distinct
 
 ### Create user
 
-该语句用来创建一个用户，需要管理员权限。如果在非default_cluster下create user，用户在登录连接palo和mini load等使用到用户名时，用户名将为user_name@cluster_name。如果在default_cluster下create user，用户在登录连接palo和mini load等使用到用户名时，用户名中不需要添加@cluster_name，即直接为user_name。
+该语句用来创建一个用户，需要管理员权限。如果在非default_cluster下create user，用户在登录连接doris和mini load等使用到用户名时，用户名将为user_name@cluster_name。如果在default_cluster下create user，用户在登录连接doris和mini load等使用到用户名时，用户名中不需要添加@cluster_name，即直接为user_name。
 
 语法：
 
@@ -2170,7 +2013,7 @@ Palo支持多个聚合函数同时使用distinct
 
 说明：
 
-CREATE USER命令可用于创建一个palo用户，使用这个命令需要使用者必须有管理员权限。SUPERUSER用于指定需要创建的用户是个超级用户
+CREATE USER命令可用于创建一个doris用户，使用这个命令需要使用者必须有管理员权限。SUPERUSER用于指定需要创建的用户是个超级用户
 
 举例：
 
@@ -2409,31 +2252,6 @@ CREATE USER命令可用于创建一个palo用户，使用这个命令需要使�
 
 	 DROP CLUSTER [IF EXISTS] cluster_name;
 
-# 白名单管理
-**白名单格式**  
-白名单有3种格式：  
-1、ip： 127.0.0.1  
-2、ip 和\*的组合(相当于掩码)： 127.1.\*.\* 或者 127.0.1.*  
-3、hostName：hostname.beijing
-
-**添加白名单**  
-多个白名单之间用逗号隔开 
-    
-    ALTER USER user_name ADD WHITELIST  "ip1, ip2"; 
-
-**删除白名单**
-
-    ALTER USER jack DELETE WHITELIST  "ip1, ip2, ip3"
-
-**显示白名单**
-
-    SHOW WHITELIST
-
-**权限**  
-1、不添加白名单，默认所有ip可以访问   
-一旦添加白名单，只能白名单允许的ip才能访问   
-2、superuser可以设置普通用户的白名单  
-普通用户（有写权限）只能修改自己的白名单
 
 # 内置函数
 
@@ -2973,7 +2791,7 @@ CREATE USER命令可用于创建一个palo用户，使用这个命令需要使�
 
 **cast(expr as type)**
 
-转换函数通常会和其他函数一同使用，显示的将expression转换成指定的参数类型。Palo对于函数的参数类型有严格的数据类型定义。例如Palo不会自动将bigtint转换成int类型，或者其余可能会损失精度或者产生溢出的转换。用户使用cast函数可以把列值或者字面常量转换成函数参数需要的其他类型。
+转换函数通常会和其他函数一同使用，显示的将expression转换成指定的参数类型。Doris对于函数的参数类型有严格的数据类型定义。例如Doris不会自动将bigtint转换成int类型，或者其余可能会损失精度或者产生溢出的转换。用户使用cast函数可以把列值或者字面常量转换成函数参数需要的其他类型。
 
 举例：
 
@@ -2987,7 +2805,7 @@ CREATE USER命令可用于创建一个palo用户，使用这个命令需要使�
 
 ## 日期和时间函数
 
-Palo支持的时间类型是TIMESTAMP，包括DATE和DATETIME两种类型。TIMESTAMP包含date和time两部分，日期和时间函数可以抽取出单个字段，如hour(), minute()。通常这些函数的返回值是整型。格式化日期的函数(如date_add())的返回值是字符串类型。用户可以通过加上或减去时间间隔来改变时间类型的值。时间间隔通常作为date_add()和date_sub()的第二个参数。Palo支持如下的日期和时间函数。
+Doris支持的时间类型是TIMESTAMP，包括DATE和DATETIME两种类型。TIMESTAMP包含date和time两部分，日期和时间函数可以抽取出单个字段，如hour(), minute()。通常这些函数的返回值是整型。格式化日期的函数(如date_add())的返回值是字符串类型。用户可以通过加上或减去时间间隔来改变时间类型的值。时间间隔通常作为date_add()和date_sub()的第二个参数。Doris支持如下的日期和时间函数。
 
 **add_months(timestamp date, int months)**
 
@@ -3899,7 +3717,7 @@ unix_timestamp()和from_unixtime()经常结合使用，将时间戳类型转换�
 
 ## json解析函数 ##
 
-palo目前支持3个json解析函数
+doris目前支持3个json解析函数
 
 -	get_json_int（string，string）
 	
@@ -4074,7 +3892,7 @@ Window从句用来为分析函数指定一个运算范围，以当前行为准�
 
 ### Function使用举例
 
-本节介绍Palo中可以用作分析函数的方法。
+本节介绍Doris中可以用作分析函数的方法。
 
 #### AVG()
 
@@ -4414,7 +4232,7 @@ RANK()函数用来表示排名，与DENSE_RANK()不同的是，RANK()会出现�
 	| 9 | odd | 16 |
 
 # 注释
-Palo支持SQL注释
+Doris支持SQL注释
 
 -   单行注释： 以--开头的语句会被识别成注释并且被忽略掉。单行注释可以独立成行或者出现在其他语句的部分语句或者完整语句之后。
 
