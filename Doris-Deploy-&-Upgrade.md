@@ -1,13 +1,13 @@
-# Palo 部署和升级文档
+# Doris 部署和升级文档
 
-该文档主要介绍了部署 Palo 所需软硬件环境、建议的部署方式、集群扩容缩容、升级以及集群搭建到运行过程中的常见问题。  
-在阅读本文档前，**强烈建议**先阅读 [安装编译文档](https://github.com/baidu/palo/wiki/Palo-Install)
+该文档主要介绍了部署 Doris 所需软硬件环境、建议的部署方式、集群扩容缩容、升级以及集群搭建到运行过程中的常见问题。  
+在阅读本文档前，**强烈建议**先阅读 [安装编译文档](https://github.com/apache/incubator-doris/wiki/Doris-Install)
 
 ## 软硬件需求
 
 ### 概述
 
-Palo 作为一款开源的 MPP 架构 OLAP 数据库，能够运行在绝大多数主流的商用服务器上。为了能够充分运用 MPP 架构的并发优势，以及 Palo 的高可用特性，我们建议 Palo 的部署遵循以下需求：
+Doris 作为一款开源的 MPP 架构 OLAP 数据库，能够运行在绝大多数主流的商用服务器上。为了能够充分运用 MPP 架构的并发优势，以及 Doris 的高可用特性，我们建议 Doris 的部署遵循以下需求：
 
 #### Linux 操作系统版本需求
 
@@ -44,13 +44,13 @@ Palo 作为一款开源的 MPP 架构 OLAP 数据库，能够运行在绝大多�
 > 4. 测试环境也可以仅适用一个 BE 进行测试。实际生产环境，BE 实例数量直接决定了整体查询延迟。
 
 > 注2：FE 节点的数量
-> 1. FE 角色分为 Follower 和 Observer，（Leader 为 Follower 组中选举出来的一种角色，以下统称 Follower，具体含义见[元数据设计文档](https://github.com/baidu/palo/wiki/Metadata-Design)）
+> 1. FE 角色分为 Follower 和 Observer，（Leader 为 Follower 组中选举出来的一种角色，以下统称 Follower，具体含义见[元数据设计文档](https://github.com/apache/incubator-doris/wiki/Metadata-Design)）
 > 2. FE 节点数据至少为1（1 个 Follower）。当部署 1 个 Follower 和 1 个 Observer 时，可以实现读高可用。当部署 3 个 Follower 时，可以实现读写高可用（HA）。
 > 3. Follower 的数量**必须**为奇数，Observer 数量随意。
 > 4. 根据以往经验，当集群可用性要求很高是（比如提供在线业务），可以部署 3 个 Follower 和 1-3 个 Observer。如果是离线业务，建议部署 1 个 Follower 和 1-3 个 Observer。
 
-* **通常我们建议 10 ~ 100 台左右的机器，来充分发挥 Palo 的性能（其中 3 台部署 FE（HA），剩余的部署 BE）**  
-* **当然，Palo的性能与节点数量及配置正相关。在最少4台机器（一台 FE，三台 BE，其中一台 BE 混部一个 Observer FE 提供元数据备份），以及较低配置的情况下，依然可以平稳的运行 Palo。**  
+* **通常我们建议 10 ~ 100 台左右的机器，来充分发挥 Doris 的性能（其中 3 台部署 FE（HA），剩余的部署 BE）**  
+* **当然，Doris的性能与节点数量及配置正相关。在最少4台机器（一台 FE，三台 BE，其中一台 BE 混部一个 Observer FE 提供元数据备份），以及较低配置的情况下，依然可以平稳的运行 Doris。**  
 * **不建议 FE 和 BE 混部，可能会造成资源竞争。**
 
 #### Broker 部署
@@ -59,7 +59,7 @@ Broker 是用于访问外部数据源（如 hdfs）的进程。通常，在每�
 
 #### 网络需求
 
-Palo 各个实例直接通过网络进行通讯。以下表格展示了所有需要的端口
+Doris 各个实例直接通过网络进行通讯。以下表格展示了所有需要的端口
 
 | 实例名称 | 端口名称 | 默认端口 | 通讯方向 | 说明 | 
 |---|---|---|---| ---|
@@ -79,7 +79,7 @@ Palo 各个实例直接通过网络进行通讯。以下表格展示了所有需
 
 #### IP 绑定
 
-因为有多网卡的存在，或因为安装过 docker 等环境导致的虚拟网卡的存在，同一个主机可能存在多个不同的 ip。当前 Palo 并不能自动识别可用 IP。所以当遇到部署主机上有多个 IP 时，必须通过 priority\_networks 配置项来强制指定正确的 IP。
+因为有多网卡的存在，或因为安装过 docker 等环境导致的虚拟网卡的存在，同一个主机可能存在多个不同的 ip。当前 Doris 并不能自动识别可用 IP。所以当遇到部署主机上有多个 IP 时，必须通过 priority\_networks 配置项来强制指定正确的 IP。
 
 priority\_networks 是 FE 和 BE 都有的一个配置，配置项需写在 fe.conf 和 be.conf 中。该配置项用于在 FE 或 BE 启动时，告诉进程应该绑定哪个IP。示例如下：
 
@@ -105,7 +105,7 @@ BROKER 当前没有，也不需要 priority\_networks 这个选项。Broker 的�
 
 ### 手动部署
 
-手动部署请参阅 [安装编译文档](https://github.com/baidu/palo/wiki/Palo-Install)
+手动部署请参阅 [安装编译文档](https://github.com/apache/incubator-doris/wiki/Doris-Install)
 
 **注：在生产环境中，所有实例都应使用守护进程启动，以保证进程退出后，会被自动拉起，如 [Supervisor](http://supervisord.org/)。如需使用守护进程启动，需要修改各个 start_xx.sh 脚本，去掉最后的 & 符号**
 
@@ -114,7 +114,7 @@ BROKER 当前没有，也不需要 priority\_networks 这个选项。Broker 的�
 
 ## 扩容缩容
 
-Palo 可以很方便的扩容和缩容 FE、BE、Broker 实例。
+Doris 可以很方便的扩容和缩容 FE、BE、Broker 实例。
 
 ### FE 扩容和缩容
 
@@ -126,16 +126,16 @@ Palo 可以很方便的扩容和缩容 FE、BE、Broker 实例。
 
 也可以通过前端页面连接：```http://fe_hostname:fe_http_port/frontend``` 或者 ```http://fe_hostname:fe_http_port/system?path=//frontends``` 来查看 FE 节点的情况。
 
-以上方式，都需要 Palo 的 root 用户权限。
+以上方式，都需要 Doris 的 root 用户权限。
 
 FE 节点的扩容和缩容过程，不影响当前系统运行。
 
 #### 增加 FE 节点
 
-Palo 支持增加两种 FE 节点：Follower 和 Observer。具体说明见：
-[Palo 元数据设计文档](https://github.com/baidu/palo/wiki/Metadata-Design)
+Doris 支持增加两种 FE 节点：Follower 和 Observer。具体说明见：
+[Doris 元数据设计文档](https://github.com/apache/incubator-doris/wiki/Metadata-Design)
 
-FE 节点的增加方式同 [安装编译文档](https://github.com/baidu/palo/wiki/Palo-Install) 中 **FE 高可用** 一节中的方式相同。
+FE 节点的增加方式同 [安装编译文档](https://github.com/apache/incubator-doris/wiki/Doris-Install) 中 **FE 高可用** 一节中的方式相同。
 
 > FE 扩容注意事项：  
 > 1. Follower FE（包括 Master）的数量必须为奇数，建议最多部署 3 个组成高可用（HA）模式即可。  
@@ -162,16 +162,16 @@ FE 节点的增加方式同 [安装编译文档](https://github.com/baidu/palo/w
 
 也可以通过前端页面连接：```http://fe_hostname:fe_http_port/backend``` 或者 ```http://fe_hostname:fe_http_port/system?path=//backends``` 来查看 BE 节点的情况。
 
-以上方式，都需要 Palo 的 root 用户权限。
+以上方式，都需要 Doris 的 root 用户权限。
 
 BE 节点的扩容和缩容过程，不影响当前系统运行以及正在执行的任务，并且不会影响当前系统的性能。数据均衡会自动进行。根据集群现有数据量的大小，集群会在几个小时到1天不等的时间内，恢复到负载均衡的状态。集群负载情况，可以参见 **前端页面** 一节中， **system** 小节的 **backends** 介绍。
 
 #### 增加 BE 节点
 
-BE 节点的增加方式同 [安装编译文档](https://github.com/baidu/palo/wiki/Palo-Install) 中 **多 BE 部署** 一节中的方式相同。
+BE 节点的增加方式同 [安装编译文档](https://github.com/apache/incubator-doris/wiki/Doris-Install) 中 **多 BE 部署** 一节中的方式相同。
 
 > BE 扩容注意事项：  
-> 1. BE 扩容后，Palo 会自动根据负载情况，进行数据均衡，期间不影响使用。
+> 1. BE 扩容后，Doris 会自动根据负载情况，进行数据均衡，期间不影响使用。
 
 #### 删除 BE 节点
 
@@ -188,15 +188,15 @@ DECOMMISSION 语句如下：
 ```ALTER SYSTEM DECOMMISSION BACKEND "be_host:be_heartbeat_service_port";```
 
 > DECOMMISSION 命令说明：  
-> 1. 该命令用于安全删除 BE 节点。命令下发后，Palo 会尝试将该 BE 上的数据向其他 BE 节点迁移，当所有数据都迁移完成后，Palo 会自动删除该节点。  
+> 1. 该命令用于安全删除 BE 节点。命令下发后，Doris 会尝试将该 BE 上的数据向其他 BE 节点迁移，当所有数据都迁移完成后，Doris 会自动删除该节点。  
 > 2. 该命令是一个异步操作。执行后，可以通过 ```SHOW PROC '/backends';``` 看到该 BE 节点的 isDecommission 状态为 true。表示该节点正在进行下线。  
 > 3. 该命令**不一定执行成功**。比如剩余 BE 存储空间不足以容纳下线 BE 上的数据，或者剩余机器数量不满足最小副本数时，该命令都无法完成，并且 BE 会一直处于 isDecommission 为 true 的状态。  
 > 4. DECOMMISSION 的进度，可以通过 ```SHOW PROC '/backends';``` 中的 TabletNum 查看，如果正在进行，TabletNum 将不断减少。  
 > 5. 该操作可以通过:  
 > 		```CANCEL ALTER SYSTEM DECOMMISSION BACKEND "be_host:be_heartbeat_service_port";```  
-> 	命令取消。取消后，该 BE 上的数据将维持当前剩余的数据量。后续 Palo 重新进行负载均衡
+> 	命令取消。取消后，该 BE 上的数据将维持当前剩余的数据量。后续 Doris 重新进行负载均衡
 
-**对于多租户部署环境下，BE 节点的扩容和缩容，请参阅 [多租户设计文档](https://github.com/baidu/palo/wiki/Multi-Tenant)。**
+**对于多租户部署环境下，BE 节点的扩容和缩容，请参阅 [多租户设计文档](https://github.com/apache/incubator-doris/wiki/Multi-Tenant)。**
 
 ### Broker 扩容缩容
 
@@ -208,9 +208,9 @@ Broker 实例的数量没有硬性要求。通常每台物理机部署一个即�
 
 Broker 是无状态的进程，可以随意启停。当然，停止后，正在其上运行的作业会失败，重试即可。
 
-## Palo 升级
+## Doris 升级
 
-Palo 可以通过滚动升级的方式，平滑进行升级。建议按照以下步骤进行安全升级。
+Doris 可以通过滚动升级的方式，平滑进行升级。建议按照以下步骤进行安全升级。
 
 > 注：  
 > 1. 以下方式均建立在高可用部署的情况下。即数据 3 副本，FE 高可用情况下。  
@@ -244,21 +244,21 @@ Palo 可以通过滚动升级的方式，平滑进行升级。建议按照以下
 	
 ## 前端页面
 
-Palo 可以通过 FE 的 http_port，在浏览器显示系统展示页面。使用浏览器登陆：
+Doris 可以通过 FE 的 http_port，在浏览器显示系统展示页面。使用浏览器登陆：
 
 ```http://fe_host:http_port```
 
 然后输入 root 用户名及密码即可登录页面（该页面仅支持 root 用户登录）。以下简要介绍导航栏的各个标签页
 
-1. Palo（首页）
+1. Doris（首页）
 
-	![](https://github.com/baidu/palo/blob/master/docs/resources/fe_page_index.png)
+	![](https://github.com/apache/incubator-doris/blob/master/docs/resources/fe_page_index.png)
 	
 	首页主要展示一些版本信息和硬件信息（待完善）
 	
 2. System
 
-	![](https://github.com/baidu/palo/blob/master/docs/resources/fe_page_system.png)
+	![](https://github.com/apache/incubator-doris/blob/master/docs/resources/fe_page_system.png)
 
 	System 页面主要展示各类元数据信息。下面按字母序分别介绍各个子条目的内容。
 	> 注：  
@@ -269,18 +269,18 @@ Palo 可以通过 FE 的 http_port，在浏览器显示系统展示页面。使�
 	
 	1. access_resource
 	
-		![](https://github.com/baidu/palo/blob/master/docs/resources/fe_page_system_access.png)
+		![](https://github.com/apache/incubator-doris/blob/master/docs/resources/fe_page_system_access.png)
 		
 		该页面展示系统内所有用户及其权限信息、以及每个用户最大连接数：`MaxConn`。该连接数表示一个用户在一台 FE 上的最大连接数量。
 		
 	2. backends
 	
-		![](https://github.com/baidu/palo/blob/master/docs/resources/fe_page_system_backends.png)
+		![](https://github.com/apache/incubator-doris/blob/master/docs/resources/fe_page_system_backends.png)
 		
 		* 该页面展示所有 BE 节点，包括 IP、host、各种端口、心跳信息、状态、数据分片数量、存储空间使用量等。
 		* `LastStartTime` 表示 BE 最近一次启动时间。该时间可以用于判断 **BE 是否重启过。**
 		* `LastHeartbeat` 表示 BE 最近一次收到心跳的时间。
-		* `SystemDecommissioned` 为 `true`，表示该 BE 正在从整个 Palo 集群中下线。下线完成后，BE 将会被彻底删除。
+		* `SystemDecommissioned` 为 `true`，表示该 BE 正在从整个 Doris 集群中下线。下线完成后，BE 将会被彻底删除。
 		* `ClusterDecommissioned` 为 `true`，表示该 BE 正在从所属的 cluster 下线。下线完成后，BE 将会变成 free 状态，等待加入某一 cluster。
 		* `TabletNum` 表示该 BE 上数据分片的总数。`FreeSpace` 表示该 BE 剩余磁盘空间占比。通过这两个数值，可以查看整个集群的存储负载均衡情况。
 		* 点击第一列 `BanckendId` 可以在子页面中查看该 BE 的各个数据目录磁盘空间使用情况。
@@ -288,13 +288,13 @@ Palo 可以通过 FE 的 http_port，在浏览器显示系统展示页面。使�
 
 	3. brokers
 
-		![](https://github.com/baidu/palo/blob/master/docs/resources/fe_page_system_brokers.png)
+		![](https://github.com/apache/incubator-doris/blob/master/docs/resources/fe_page_system_brokers.png)
 		
 		* 该页面展示所有已添加的 brokers
 
 	4. dbs
 
-		![](https://github.com/baidu/palo/blob/master/docs/resources/fe_page_system_dbs.png)
+		![](https://github.com/apache/incubator-doris/blob/master/docs/resources/fe_page_system_dbs.png)
 
 		* 该页面展示所有数据库的元信息。
 		* 顶级页面包括数据库名称、table 数量、quota（数据库数据量上限）。这里，包括后续子页面的 `LastConsistencyCheckTime` 表示对应元素一致性检查的时间。
@@ -308,29 +308,29 @@ Palo 可以通过 FE 的 http_port，在浏览器显示系统展示页面。使�
 
 	5. frontends
 	
-		![](https://github.com/baidu/palo/blob/master/docs/resources/fe_page_system_frontends.png)
+		![](https://github.com/apache/incubator-doris/blob/master/docs/resources/fe_page_system_frontends.png)
 		
 		* 该页面展示所有 FE 节点。包括 Ip、edit\_log_port、角色、cluster id 等信息。
 		* `Join` 列表示是否已经通过 bdbje 加入集群。当通过 `ADD FRONTEND` 添加 FE，并且 FE 未启动前，该列应为 false。FE 正常启动并加入集群后，该列会变为 true。
 	
 	6. jobs
 
-		![](https://github.com/baidu/palo/blob/master/docs/resources/fe_page_system_jobs.png)
+		![](https://github.com/apache/incubator-doris/blob/master/docs/resources/fe_page_system_jobs.png)
 		
 		* 点击 `jobs` 首先会看到 database 列表。点击某一 database，可以出现如上页面，既该 database 相关的 job 信息汇总页面。
-		* 汇总页面展示了所有类型的 job 的统计信息。**注意** Palo 通常会在一定时间后删除历史 job。所以 `Total` 展示的只是所有当前还未被删除的 job 的汇总数量。
+		* 汇总页面展示了所有类型的 job 的统计信息。**注意** Doris 通常会在一定时间后删除历史 job。所以 `Total` 展示的只是所有当前还未被删除的 job 的汇总数量。
 		* 点击 `JobType` 列可以进入各类作业的详细信息页。除了 `Clone` 作业，其他作业都有相应的 `SHOW XXXX`(比如 `SHOW LOAD`) 语句对应。页面所展示的信息与语句结果基本一致。
 		* `Clone` 作业是这些作业中唯一由系统、而不是用户触发的作业。如果 `Clone` 作业的状态为 `SUPPLEMENT`，表示该数据库有副本不齐的情况。如果为 `MIGRATION`，则表示正在进行负载均衡。
 
 	7. load\_error\_hub_url
 	
-		![](https://github.com/baidu/palo/blob/master/docs/resources/fe_page_system_error_hub.png)
+		![](https://github.com/apache/incubator-doris/blob/master/docs/resources/fe_page_system_error_hub.png)
 
-		* 该页面展示 load_error_hub 的信息。Palo 支持将 load 作业产生的错误信息集中存储到一个 error hub 中（既 mysql）。然后直接通过 `SHOW LOAD WARNINGS;` 语句查看错误信息。这里展示的就是 error hub 的配置信息。
+		* 该页面展示 load_error_hub 的信息。Doris 支持将 load 作业产生的错误信息集中存储到一个 error hub 中（既 mysql）。然后直接通过 `SHOW LOAD WARNINGS;` 语句查看错误信息。这里展示的就是 error hub 的配置信息。
 		
 	8. statistic
 	
-		![](https://github.com/baidu/palo/blob/master/docs/resources/fe_page_system_statistic.png)
+		![](https://github.com/apache/incubator-doris/blob/master/docs/resources/fe_page_system_statistic.png)
 
 		* 该页面展示所有数据分片及副本的统计信息。包括每个 database 的 table 数量、partition 数量、index 数据量、分片（tablet）数量、副本（replica）数据量，以及数量总和。  
 		* IncompleteTabletNum 表示对应数据库中有多少 tablet 处于副本不齐的状态。  
@@ -340,7 +340,7 @@ Palo 可以通过 FE 的 http_port，在浏览器显示系统展示页面。使�
 	
 	9. tasks
 
-		![](https://github.com/baidu/palo/blob/master/docs/resources/fe_page_system_tasks.png)
+		![](https://github.com/apache/incubator-doris/blob/master/docs/resources/fe_page_system_tasks.png)
 
 		* 该页面展示所有正在运行的 task 的信息。task 既对应 job 的子任务。该页面通常用于查看这些 task 是否**运行正常**，或者 task 是否有**堆积**。
 		* `FailedNum` 表示失败的 task 的数量。`TotalNum` 表示总数。
@@ -350,17 +350,17 @@ Palo 可以通过 FE 的 http_port，在浏览器显示系统展示页面。使�
 
 3. logs
 
-	![](https://github.com/baidu/palo/blob/master/docs/resources/fe_page_logs.png)
+	![](https://github.com/apache/incubator-doris/blob/master/docs/resources/fe_page_logs.png)
 	
 	* 该页面展示最新的 10MB 的 fe.warn.log 日志内容。
 	* `ADD` 输入框可以动态的打开或关闭某个 java package 或文件的 DEBUG 日志。（仅限 FE）
-	* 比如想打开 Clone.java 这个文件中的 DEBUG 日志，则在 ADD 输入框中输入 `com.baidu.palo.clone.Clone`（既文件对应包的路径+文件名），然后点击 `ADD`，即可打开 Clone.java 这个文件中的 DEBUG 日志。DEBUG 日志在 fe.log 中，不在 fe.warn.log 中，所以该页面看不到 DEBUG 日志。
-	* 比如想打开 load 这个 pakage 下所有文件的 DEBUG 日志，则添加 `com.baidu.palo.load`（即仅包路径）即可。
+	* 比如想打开 Clone.java 这个文件中的 DEBUG 日志，则在 ADD 输入框中输入 `org.apache.doris.clone.Clone`（既文件对应包的路径+文件名），然后点击 `ADD`，即可打开 Clone.java 这个文件中的 DEBUG 日志。DEBUG 日志在 fe.log 中，不在 fe.warn.log 中，所以该页面看不到 DEBUG 日志。
+	* 比如想打开 load 这个 pakage 下所有文件的 DEBUG 日志，则添加 `org.apache.doris.load`（即仅包路径）即可。
 	* 在 `Delete` 输入框可以输入对应 `ADD` 的内容，即可删除（关闭）相应 DEBUG 日志。
 
 4. queries
 
-	![](https://github.com/baidu/palo/blob/master/docs/resources/fe_page_queries.png)
+	![](https://github.com/apache/incubator-doris/blob/master/docs/resources/fe_page_queries.png)
 
 	* 该页面显示最新 100 个 query 的详细信息。**注意**，只有在 mysql 中设置 **session 变量：`set is_report_success=true;`** 之后，后续的查询才会显示在这里。
 	* 对于 query 查询，`Query State` 为 EOF 即表示正常。
@@ -368,7 +368,7 @@ Palo 可以通过 FE 的 http_port，在浏览器显示系统展示页面。使�
 
 5. sessions
 
-	![](https://github.com/baidu/palo/blob/master/docs/resources/fe_page_queries.png)
+	![](https://github.com/apache/incubator-doris/blob/master/docs/resources/fe_page_queries.png)
 	
 	* 该页面展示当前连接到这个 FE 的连接信息，包括 session id、用户、来自哪个主机等。
 	* 该页面的信息，可以通过执行 mysql 命令 `SHOW PROCESSLIST;` 查看。
@@ -449,7 +449,7 @@ Palo 可以通过 FE 的 http_port，在浏览器显示系统展示页面。使�
 	
 	如果 BE 向 FE 的通信正常，则 BE 日志中会显示 ```finish report task success. return code: 0``` 的字样。否则会出现 ```master client, get client from cache failed``` 的字样。这种情况下，需要检查 BE 向 FE 的 rpc_port 的连通性。
 	
-4. Palo 各节点认证机制
+4. Doris 各节点认证机制
 
 	除了 Master FE 以外，其余角色节点（Follower FE，Observer FE，Backend），都需要通过 `ALTER SYSTEM ADD` 语句先注册到集群，然后才能加入集群。
 	
@@ -463,6 +463,6 @@ Palo 可以通过 FE 的 http_port，在浏览器显示系统展示页面。使�
 
 	> **priority\_network**  
 	> priority\_network 是 FE 和 BE 都有一个配置，其主要目的是在多网卡的情况下，协助 FE 或 BE 识别自身 ip 地址。priority\_network 采用 CIDR 表示法：[RFC 4632](https://tools.ietf.org/html/rfc4632)  
-	> 当确认 FE 和 BE 连通性正常后，如果仍然出现建表 Timeout 的情况，并且 FE 的日志中有 `backend does not found. host: xxx.xxx.xxx.xxx` 字样的错误信息。则表示 Palo 自动识别的 IP 地址有问题，需要手动设置 priority\_network 参数。  
+	> 当确认 FE 和 BE 连通性正常后，如果仍然出现建表 Timeout 的情况，并且 FE 的日志中有 `backend does not found. host: xxx.xxx.xxx.xxx` 字样的错误信息。则表示 Doris 自动识别的 IP 地址有问题，需要手动设置 priority\_network 参数。  
 	> 出现这个问题的主要原因是：当用户通过 `ADD BACKEND` 语句添加 BE 后，FE 会识别该语句中指定的是 hostname 还是 IP。如果是 hostname，则 FE 会自动将其转换为 IP 地址并存储到元数据中。当 BE 在汇报任务完成信息时，会携带自己的 IP 地址。而如果 FE 发现 BE 汇报的 IP 地址和元数据中不一致时，就会出现如上错误。  
 	> 这个错误的解决方法：1）分别在 FE 和 BE 设置 **priority\_network** 参数。通常 FE 和 BE 都处于一个网段，所以该参数设置为相同即可。2）在 `ADD BACKEND` 语句中直接填写 BE 正确的 IP 地址而不是 hostname，以避免 FE 获取到错误的 IP 地址。
