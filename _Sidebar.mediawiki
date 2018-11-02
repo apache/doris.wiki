@@ -1,18 +1,18 @@
 '''Contents'''
 * [[Home | Home]]
-* [[Palo-Overview | Overview]]
-* [[Palo FAQ | Palo FAQ]]
+* [[Doris-Overview | Overview]]
+* [[Doris FAQ | Doris FAQ]]
 * '''Developer's Guide''' 
 ** [[Data Model, Rollup & Prefix Index | Data Model, Rollup & Prefix Index 数据模型、ROLLUP和前缀索引]]
 ** [[OLAPEngine | OLAPEngine]]
 ** [[Multi Tenant | Multi Tenant 多租户]]
 ** [[Metadata-Design | Metadata 元数据]]
 * '''Operations'''
-** [[Palo Install | Install 编译与安装]]
-** [[Palo Deploy & Upgrade | Deploy & Upgrade 部署与升级 ]]
+** [[Doris Install | Install 编译与安装]]
+** [[Doris Deploy & Upgrade | Deploy & Upgrade 部署与升级 ]]
 ** [[Getting start | Getting start 基础使用指南]]
 ** [[Best Practices | Best Practices 最佳实践]]
-** [[Palo Create, Load and Delete | Palo Create, Load & Delete 建表、导入和删除]]
+** [[Doris Create, Load and Delete | Doris Create, Load & Delete 建表、导入和删除]]
 ** [[Privilege | Privilege 权限管理]]
 ** [[Backup & Restore | Backup & Restore 备份恢复]]
 ** [[Monitor & Alert | Monitor & Alert 监控和报警]]
