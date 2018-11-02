@@ -2,7 +2,9 @@
 
 本文档主要介绍 Palo 的监控项及如何采集、展示监控项。以及如何配置报警（TODO）
 
-[Dashborad 模板点击下载（20181025 更新）](http://palo-opensource.gz.bcebos.com/Palo%20Overview-20181025.json?authorization=bce-auth-v1/069fc2786e464e63a5f1183824ddb522/2018-10-26T09:26:00Z/-1/host/ff7ee65395e8281407c941d19f4781cf4735b045aaa69ffc4d035f0a1de12b41)
+[Dashborad 模板点击下载（20181028 更新）](http://palo-opensource.gz.bcebos.com/Palo Overview-20181028.json?authorization=bce-auth-v1/069fc2786e464e63a5f1183824ddb522/2018-11-02T08:50:20Z/-1/host/386077f0d0157ba049aa4ef5779c9d9f07095dbefb7e2c8a036ba6014cccea45)
+
+Dashboard 模板会不定期更新。更新模板的方式见最后一小节。
 
 欢迎提供更优的 dashboard。
 
@@ -269,3 +271,14 @@ jvm_heap_size_bytes{type="used"} 10113221064
     4. 标题的 [] 中显示选定的集群名称。
     5. 一些数值对应左边的Y轴，一些对应右边的，可以通过图例末尾的 `-right` 区分。
     6. 点击图表名称->`Edit`，可以对图表进行编辑。
+
+## Dashboard 更新
+
+1. 点击 Grafana 左边栏的 `+`，点击 `Dashboard`。
+2. 点击左上角的 `New dashboard`，在点击右侧出现的 `Import dashboard`。
+3. 点击 `Upload .json File`，选择最新的模板文件。
+4. 选择数据源
+5. 点击 `Import(Overwrite)`，完成模板更新。
+
+
+
