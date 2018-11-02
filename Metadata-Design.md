@@ -1,16 +1,16 @@
-# Palo 元数据设计文档
+# Doris 元数据设计文档
 
 ## 名词解释
 
-* FE：Frontend，即 Palo 的前端节点。主要负责接收和返回客户端请求、元数据以及集群管理、查询计划生成等工作。
-* BE：Backend，即 Palo 的后端节点。主要负责数据存储与管理、查询计划执行等工作。
-* bdbje：[Oracle Berkeley DB Java Edition](http://www.oracle.com/technetwork/database/berkeleydb/overview/index-093405.html)。在 Palo 中，我们使用 bdbje 完成元数据操作日志的持久化、FE 高可用等功能。
+* FE：Frontend，即 Doris 的前端节点。主要负责接收和返回客户端请求、元数据以及集群管理、查询计划生成等工作。
+* BE：Backend，即 Doris 的后端节点。主要负责数据存储与管理、查询计划执行等工作。
+* bdbje：[Oracle Berkeley DB Java Edition](http://www.oracle.com/technetwork/database/berkeleydb/overview/index-093405.html)。在 Doris 中，我们使用 bdbje 完成元数据操作日志的持久化、FE 高可用等功能。
 
 ## 整体架构
 
-![](https://github.com/baidu/palo/blob/master/docs/resources/palo_architecture.jpg)
+![](https://github.com/apache/incubator-doris/blob/master/docs/resources/palo_architecture.jpg)
 
-如上图，Palo 的整体架构分为两层。多个 FE 组成第一层，提供 FE 的横向扩展和高可用。多个 BE 组成第二层，负责数据存储于管理。本文主要介绍 FE 这一层中，元数据的设计与实现方式。
+如上图，Doris 的整体架构分为两层。多个 FE 组成第一层，提供 FE 的横向扩展和高可用。多个 BE 组成第二层，负责数据存储于管理。本文主要介绍 FE 这一层中，元数据的设计与实现方式。
 
 1. FE 节点分为 follower 和 observer 两类。各个 FE 之间，通过 bdbje（[BerkeleyDB Java Edition](http://www.oracle.com/technetwork/database/database-technologies/berkeleydb/overview/index-093405.html)）进行 leader 选举，数据同步等工作。
 
@@ -22,15 +22,15 @@
 
 ## 元数据结构
 
-Palo 的元数据是全内存的。每个 FE 内存中，都维护一个完整的元数据镜像。在百度内部，一个包含2500张表，100万个分片（300万副本）的集群，元数据在内存中仅占用约 2GB。（当然，查询所使用的中间对象、各种作业信息等内存开销，需要根据实际情况估算。但总体依然维持在一个较低的内存开销范围内。）
+Doris 的元数据是全内存的。每个 FE 内存中，都维护一个完整的元数据镜像。在百度内部，一个包含2500张表，100万个分片（300万副本）的集群，元数据在内存中仅占用约 2GB。（当然，查询所使用的中间对象、各种作业信息等内存开销，需要根据实际情况估算。但总体依然维持在一个较低的内存开销范围内。）
 
 同时，元数据在内存中整体采用树状的层级结构存储，并且通过添加辅助结构，能够快速访问各个层级的元数据信息。
 
-下图是 Palo 元信息所存储的内容。
+下图是 Doris 元信息所存储的内容。
 
-![](https://github.com/baidu/palo/blob/master/docs/resources/metadata_contents.png)
+![](https://github.com/apache/incubator-doris/blob/master/docs/resources/metadata_contents.png)
 
-如上图，Palo 的元数据主要存储4类数据：
+如上图，Doris 的元数据主要存储4类数据：
 
 1. 用户数据信息。包括数据库、表的Schema、分片信息等。
 2. 各类作业信息。如导入作业，Clone作业、SchemaChange作业等。
@@ -39,7 +39,7 @@ Palo 的元数据是全内存的。每个 FE 内存中，都维护一个完整�
 
 ## 数据流
 
-![](https://github.com/baidu/palo/blob/master/docs/resources/metadata_stream.png)
+![](https://github.com/apache/incubator-doris/blob/master/docs/resources/metadata_stream.png)
 
 元数据的数据流具体过程如下：
 
@@ -65,7 +65,7 @@ Palo 的元数据是全内存的。每个 FE 内存中，都维护一个完整�
 
 	* 	`image.[logid]` 是最新的 image 文件。后缀 `logid` 表明 image 所包含的最后一条日志的 id。
 	*  `image.ckpt` 是正在写入的 image 文件，如果写入成功，会重命名为 `image.[logid]`，并替换掉就的 image 文件。
-	*  `VERSION` 文件中记录着 `cluster_id`。`cluster_id` 唯一标识一个 Palo 集群。是在 leader 第一次启动时随机生成的一个 32 位整型。也可以通过 fe 配置项 `cluster_id` 来指定一个 cluster id。
+	*  `VERSION` 文件中记录着 `cluster_id`。`cluster_id` 唯一标识一个 Doris 集群。是在 leader 第一次启动时随机生成的一个 32 位整型。也可以通过 fe 配置项 `cluster_id` 来指定一个 cluster id。
 	*  `ROLE` 文件中记录的 FE 自身的角色。只有 `FOLLOWER` 和 `OBSERVER` 两种。其中 `FOLLOWER` 表示 FE 为一个可选举的节点。（注意：即使是 leader 节点，其角色也为 `FOLLOWER`）
 
 ### 启动流程
