@@ -1,13 +1,13 @@
 # 多租户设计	
 
 ## 背景
-palo作为一款PB级别的在线报表与多维分析数据库，对外通过开放云提供云端的数据库服务，并且对于每个云上的客户都单独部署了一套物理集群。对内，一套物理集群部署了多个业务，对于隔离性要求比较高的业务单独搭建了集群。针对以上存在几点问题：
+Doris作为一款PB级别的在线报表与多维分析数据库，对外通过开放云提供云端的数据库服务，并且对于每个云上的客户都单独部署了一套物理集群。对内，一套物理集群部署了多个业务，对于隔离性要求比较高的业务单独搭建了集群。针对以上存在几点问题：
 
 - 部署多套物理集群维护代价大（升级、功能上线、bug修复）。
 - 一个用户的查询或者查询引起的bug经常会影响其他用户。
 - 实际生产环境单机只能部署一个BE进程。而多个BE可以更好的解决胖节点问题。并且对于join、聚合操作可以提供更高的并发度。
 
-综合以上三点，palo需要新的多租户方案，既能做到较好的资源隔离和故障隔离，同时也能减少维护的代价，满足共有云和私有云的需求。
+综合以上三点，Doris需要新的多租户方案，既能做到较好的资源隔离和故障隔离，同时也能减少维护的代价，满足共有云和私有云的需求。
 
 ## 设计原则
 
@@ -17,9 +17,9 @@ palo作为一款PB级别的在线报表与多维分析数据库，对外通过�
 
 ## 名词解释
 
-- FE: Frontend，即 Palo 中用于元数据管理即查询规划的模块。
-- BE: Backend，即 Palo 中用于存储和查询数据的模块。
-- Master: FE 的一种角色。一个Palo集群只有一个Master，其他的FE为Observer或者Follower。
+- FE: Frontend，即 Doris 中用于元数据管理即查询规划的模块。
+- BE: Backend，即 Doris 中用于存储和查询数据的模块。
+- Master: FE 的一种角色。一个Doris集群只有一个Master，其他的FE为Observer或者Follower。
 - instance：一个 BE 进程及时一个 instance。
 - host：单个物理机
 - cluster：即一个集群，由多个instance组成。
@@ -40,10 +40,10 @@ palo作为一款PB级别的在线报表与多维分析数据库，对外通过�
 1. cluster表示一个虚拟的集群，由多个BE的instance组成。多个cluster共享FE。
 2. 一个host上可以启动多个instance。cluster创建时，选取任意指定数量的instance，组成一个cluster。
 3. 创建cluster的同时，会创建一个名为superuser的账户，隶属于该cluster。superuser可以对cluster进行管理、创建数据库、分配权限等。
-4. Palo启动后，汇创建一个默认的cluster：default_cluster。如果用户不希望使用多cluster的功能，则会提供这个默认的cluster，并隐藏多cluster的其他操作细节。
+4. Doris启动后，汇创建一个默认的cluster：default_cluster。如果用户不希望使用多cluster的功能，则会提供这个默认的cluster，并隐藏多cluster的其他操作细节。
 
 具体架构如下图：
-![](https://github.com/baidu/palo/blob/master/docs/resources/multi_tenant_arch.png)
+![](https://github.com/apache/incubator-doris/blob/master/docs/resources/multi_tenant_arch.png)
  
 ## SQL 接口
 
@@ -116,19 +116,19 @@ palo作为一款PB级别的在线报表与多维分析数据库，对外通过�
 
 	为了引入多租户，需要对系统内的cluster之间的命名空间进行隔离。
     
-   palo现有的元数据采用的是image + journal 的方式(元数据的设计见相关文档)。palo会把涉及元数据的操作的记录为一个 journal （操作日志），然后定时的按照**图1**的方式写成image，加载的时候按照写入的顺序读即可。但是这样就带来一个问题已经写入的格式不容易修改，比如记录数据分布的元数据格式为：database+table+tablet+replica 嵌套，如果按照以往的方式要做cluster之间的命名空间隔离，则需要在database上增加一层cluster，内部元数据的层级变为:cluster+database+table+tablet+replica，如**图2**所示。但加一层带来的问题有：
+   Doris现有的元数据采用的是image + journal 的方式(元数据的设计见相关文档)。Doris会把涉及元数据的操作的记录为一个 journal （操作日志），然后定时的按照**图1**的方式写成image，加载的时候按照写入的顺序读即可。但是这样就带来一个问题已经写入的格式不容易修改，比如记录数据分布的元数据格式为：database+table+tablet+replica 嵌套，如果按照以往的方式要做cluster之间的命名空间隔离，则需要在database上增加一层cluster，内部元数据的层级变为:cluster+database+table+tablet+replica，如**图2**所示。但加一层带来的问题有：
    
     - 增加一层带来的元数据改动，不兼容，需要按照图2的方式cluster＋db＋table＋tablet＋replica层级写,这样就改变了以往的元数据组织方式，老版本的升级会比较麻烦，比较理想的方式是按照图3在现有元数据的格式下顺序写入cluster的元数据。
 
     - 代码里所有用到db、user等，都需要加一层cluster，一工作量大改动的地方多，层级深，多数代码都获取db，现有功能几乎都要改一遍，并且需要在db的锁的基础上嵌套一层cluster的锁。
 	
-	![](https://github.com/baidu/palo/blob/master/docs/resources/palo_meta.png)
+	![](https://github.com/apache/incubator-doris/blob/master/docs/resources/palo_meta.png)
     
     综上这里采用了一种通过给db、user名加前缀的方式去隔离内部因为cluster之间db、user名字冲突的问题。
     
     如下，所有的sql输入涉及db名、user名的，都需要根据自己所在的cluster来拼写db、user的全名。
     
-   ![](https://github.com/baidu/palo/blob/master/docs/resources/cluster_namaspace.png)
+   ![](https://github.com/apache/incubator-doris/blob/master/docs/resources/cluster_namaspace.png)
     
     采用这种方式以上两个问题不再有。元数据的组织方式也比较简单。即采用**图3**每个cluster记录下属于自己cluster的db、user，以及节点即可。
     
@@ -143,7 +143,7 @@ palo作为一款PB级别的在线报表与多维分析数据库，对外通过�
    
     只有root用户可以通过`SHOW PROC "/backends"`中cluster这一项查看集群内所有be的是否被使用。为空则为空闲，否则为使用中。`SHOW BACKENDS`只能看到所在cluster的节点。以下是be节点状态变化的示意图。 
     
-    ![](https://github.com/baidu/palo/blob/master/docs/resources/backend_state.png)
+    ![](https://github.com/apache/incubator-doris/blob/master/docs/resources/backend_state.png)
     
 3. 创建集群
 
@@ -155,9 +155,9 @@ palo作为一款PB级别的在线报表与多维分析数据库，对外通过�
     
     只有root用户可以通过`SHOW CLUSTER`查看系统内所有的cluster，并且可以通过@不同的集群名来进入不同的cluster。对于除了root之外的用户cluster都是不可见的。
     
-    为了兼容老版本palo内置了一个名字叫做default_cluster的集群，这个名字在创建集群的时候不能使用。
+    为了兼容老版本Doris内置了一个名字叫做default_cluster的集群，这个名字在创建集群的时候不能使用。
     
-    ![](https://github.com/baidu/palo/blob/master/docs/resources/user_authority.png)
+    ![](https://github.com/apache/incubator-doris/blob/master/docs/resources/user_authority.png)
     
 4. 集群扩容
 
@@ -171,7 +171,7 @@ palo作为一款PB级别的在线报表与多维分析数据库，对外通过�
     
 	用户也可以直接使用 `ALTER CLUSTER DECOMMISSION BACKEND` 来指定BE，进行集群缩容。
 	
-![](https://github.com/baidu/palo/blob/master/docs/resources/replica_recover.png)
+![](https://github.com/apache/incubator-doris/blob/master/docs/resources/replica_recover.png)
     
 6. 建表
 
@@ -199,11 +199,11 @@ palo作为一款PB级别的在线报表与多维分析数据库，对外通过�
     
    要迁移db，必须先链接db。执行迁移后数据会迁移到链接的db所在的cluster，并且执行迁移后源db被删除，链接断开。
    
-   数据的迁移，复用了负载均衡以及副本恢复中，复制数据的流程（详见负载均衡相关文档）。具体实现上，在执行`MIRAGTE`命令后，Palo会在元数据中，将源db的所有副本所属的cluster，修改为目的cluster。
+   数据的迁移，复用了负载均衡以及副本恢复中，复制数据的流程（详见负载均衡相关文档）。具体实现上，在执行`MIRAGTE`命令后，Doris会在元数据中，将源db的所有副本所属的cluster，修改为目的cluster。
    
-   Palo会定期检查集群内机器之间是否均衡、副本是否齐全、是否有多余的副本。db的迁移即借用了这个流程，在检查副本齐全的时候同时检查副本所在的be是否属于该cluster，如果不属于，则记入要恢复的副本。并且副本多余要删除的时候会优先删除cluster外的副本，然后再按照现有的策略选择：宕机的be的副本->clone的副本->版本落后的副本->负载高的host上的副本，直到副本没有多余。
+   Doris会定期检查集群内机器之间是否均衡、副本是否齐全、是否有多余的副本。db的迁移即借用了这个流程，在检查副本齐全的时候同时检查副本所在的be是否属于该cluster，如果不属于，则记入要恢复的副本。并且副本多余要删除的时候会优先删除cluster外的副本，然后再按照现有的策略选择：宕机的be的副本->clone的副本->版本落后的副本->负载高的host上的副本，直到副本没有多余。
    
-![](https://github.com/baidu/palo/blob/master/docs/resources/cluster_link_and_migrate_db.png)
+![](https://github.com/apache/incubator-doris/blob/master/docs/resources/cluster_link_and_migrate_db.png)
 
 10. BE的进程隔离
 
