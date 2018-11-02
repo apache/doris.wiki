@@ -1,8 +1,8 @@
-# Palo 安装文档
+# Doris 安装文档
 
-本文档会介绍 Palo 的系统依赖，编译，部署和常见问题解决。
+本文档会介绍 Doris 的系统依赖，编译，部署和常见问题解决。
 
-您可以前往 [release](https://github.com/baidu/palo/releases) 页面下载最新的已编译完成的 release 版本直接进行使用。部署方式直接跳至 **3. 部署** 章节查看。release 预编译版本已包含 static libc, 理论上可以运行于任意 Linux 发行版本。如无法使用，请按照本文档自行编译。
+您可以前往 [release](https://github.com/apache/incubator-doris/releases) 页面下载最新的已编译完成的 release 版本直接进行使用。部署方式直接跳至 **3. 部署** 章节查看。release 预编译版本已包含 static libc, 理论上可以运行于任意 Linux 发行版本。如无法使用，请按照本文档自行编译。
 
 * 自 0.8.2 版本起，Apache 官方 Release 版本会在 http://doris.incubator.apache.org/downloads.html 同步。
 
@@ -14,7 +14,7 @@ docker 镜像的使用方式参见本文最后一节。
 
 ## 1. 系统依赖
 
-Palo 当前只能运行在 Linux 系统上，无论是编译还是部署，都建议确保系统安装了如下软件或者库：
+Doris 当前只能运行在 Linux 系统上，无论是编译还是部署，都建议确保系统安装了如下软件或者库：
 
 * GCC 4.8.2+，Oracle JDK 1.8+，Python 2.7+，确认 gcc, java, python 命令指向正确版本, 设置 JAVA_HOME 环境变量
 
@@ -34,19 +34,15 @@ Palo 当前只能运行在 Linux 系统上，无论是编译还是部署，都�
 
 ### 2.1 编译第三方依赖库
 
-为防止从官网下载第三方库失败，我们提前打包了palo所需的第三方库，下载地址如下: [palo-thirdparty.tar.gz](http://palo-opensource.gz.bcebos.com/palo-thirdparty.tar.gz?authorization=bce-auth-v1%2F069fc2786e464e63a5f1183824ddb522%2F2017-08-11T13%3A18%3A14Z%2F-1%2Fhost%2Fec3d7693a3ab4fe76fb23f8e77dff40624bde867cab75d3842e719816cbd1d2b)。下载解压完成之后，需将palo-thirdparty目录下的全部文件拷贝到thirdparty/src目录下。
+为防止从官网下载第三方库失败，我们提前打包了 doris 所需的第三方库，下载地址: [doris-thirdparty-20181102.tar.gz](http://doris-opensource.bj.bcebos.com/doris-thirdparty-20181102.tar.gz?authorization=bce-auth-v1/069fc2786e464e63a5f1183824ddb522/2018-11-02T09:27:57Z/-1/host/b30621ca2be77596cec9477f6cfb3608b681206d73084338d1b2f1204a3e3848)。
 
-2018-05-15号之后版本，请下载新版本的第三方库（加入 leveldb 和 brpc）[palo-thirdparty-20180515.tar.gz](http://palo-opensource.gz.bcebos.com/palo-thirdparty-20180515.tar.gz?authorization=bce-auth-v1%2F069fc2786e464e63a5f1183824ddb522%2F2018-05-15T12%3A44%3A50Z%2F-1%2Fhost%2F1518aa9b5239598fea4d848345ad2c2d2c20c2bc4fae76f62ec419c891c73b07)
-
-2018-07-17号之后的版本，请在下更新版本的第三方库(更新llvm，gperftools，libevent；加入 java-brpc) [palo-thirdparty-20180927.tar.gz](http://palo-opensource.gz.bcebos.com/palo-thirdparty-20180927.tar.gz?authorization=bce-auth-v1/069fc2786e464e63a5f1183824ddb522/2018-09-27T02:03:00Z/-1/host/d049d39d29749caad0d1d1cbbd66fda409415bbd97baa06e6358f88531bd6619)
-
-第三方库下载后，将解压后的 palo-thirdparty/ 下的所有文件拷贝纸 thirdparty/src/ 目录下（src目录如没有，自行创建）
+第三方库下载后，将解压后的 doris-thirdparty-`date`/ 下的所有文件拷贝到 thirdparty/src/ 目录下（src目录如没有，自行创建）
 
 运行`sh thirdparty/build-thirdparty.sh`编译第三方库。
 
 **注意**：`build-thirdparty.sh` 依赖 thirdparty 目录下的其它两个脚本，其中 `vars.sh` 定义了一些编译第三方库时依赖的环境变量；`download-thirdparty.sh` 负责完成从官网下载所需第三方依赖库。
 
-### 2.2 编译 Palo FE 和 BE
+### 2.2 编译 Doris FE 和 BE
 
 `sh build.sh`
 
@@ -60,7 +56,7 @@ FS_Broker 用于从其他数据源（如Hadoop HDFS、百度云 BOS）导入数�
 
 ## 3. 部署
 
-Palo 主要包括 Frontend（FE）和 Backend（BE）两个进程。其中 FE 主要负责元数据管理、集群管理、接收用户请求和查询计划生成；BE 主要负责数据存储和查询计划执行。
+Doris 主要包括 Frontend（FE）和 Backend（BE）两个进程。其中 FE 主要负责元数据管理、集群管理、接收用户请求和查询计划生成；BE 主要负责数据存储和查询计划执行。
 
 一般 100 台规模的集群，可根据性能需求部署 1 到 5 台 FE，而剩下的全部机器部署 BE。其中建议 FE 的机器采用带有 RAID 卡的 SAS 硬盘，或者 SSD 硬盘，不建议使用普通 SATA 硬盘；而 BE 对硬盘没有太多要求。
 
@@ -111,7 +107,7 @@ Palo 主要包括 Frontend（FE）和 Backend（BE）两个进程。其中 FE �
    	
    	其中 host 为 BE所在节点 ip；port 为 be/conf/be.conf 中的 heartbeat_service_port。
    	
-   	如果不添加free关键字，be默认进入自动生成的cluster，添加了free关键字后新的be不属于任何cluster，这样创建新cluster的时候就可以从这些空闲的be中选取，详细见[多租户设计文档](https://github.com/baidu/palo/wiki/Multi-Tenant)
+   	如果不添加free关键字，be默认进入自动生成的cluster，添加了free关键字后新的be不属于任何cluster，这样创建新cluster的时候就可以从这些空闲的be中选取，详细见[多租户设计文档](https://github.com/apache/incubator-doris/wiki/Multi-Tenant)
 
 * 启动 BE
 
@@ -125,7 +121,7 @@ Palo 主要包括 Frontend（FE）和 Backend（BE）两个进程。其中 FE �
 
 ### 3.3 （可选）FS_Broker 部署
 
-broker 以插件的形式，独立于 Palo 部署。如果需要从第三方存储系统导入数据，需要部署相应的 broker，默认提供了读取 HDFS 和百度云 BOS 的 fs_broker。fs_broker 是无状态的，建议每一个 FE 和 BE 节点都部署一个 broker。
+broker 以插件的形式，独立于 Doris 部署。如果需要从第三方存储系统导入数据，需要部署相应的 broker，默认提供了读取 HDFS 和百度云 BOS 的 fs_broker。fs_broker 是无状态的，建议每一个 FE 和 BE 节点都部署一个 broker。
 
 * 拷贝源码 fs_broker 的 output 目录下的相应 broker 目录到需要部署的所有节点上。建议和 BE 或者 FE 目录保持同级。
 
@@ -139,7 +135,7 @@ broker 以插件的形式，独立于 Palo 部署。如果需要从第三方存�
 
 * 添加broker
 
-    要让 palo 的 fe 和 be 知道 broker 在哪些节点上，通过 sql 命令添加 broker 节点列表。
+    要让 doris 的 fe 和 be 知道 broker 在哪些节点上，通过 sql 命令添加 broker 节点列表。
 
     使用 mysql-client 连接启动的 FE，执行以下命令：
 
@@ -215,11 +211,11 @@ broker 以插件的形式，独立于 Palo 部署。如果需要从第三方存�
 
     参考：https://stackoverflow.com/questions/37475222/ncurses-6-0-compilation-error-error-expected-before-int
 
-* 编译 Palo FE 和 BE：[bits/c++config.h] 或 [cstdef] 找不到
+* 编译 Doris FE 和 BE：[bits/c++config.h] 或 [cstdef] 找不到
 
     在 be/CMakeLists.txt 中修改对应的 CLANG_BASE_FLAGS 中设置的 include 路径。可以通过命令：`locate c++config.h` 确认头文件的地址。
 
-* 编译 Palo FE 和 BE：cstddef: no member named 'max_align_t' in the global namespace
+* 编译 Doris FE 和 BE：cstddef: no member named 'max_align_t' in the global namespace
 
     在 Ubuntu 14.04 LTS 和 16.04 环境下可能会遇到此问题。首先通过 `locate cstddef` 定位到系统的 cstddef 文件位置。打开 cstddef 文件，修改如下片段：
     ```
@@ -232,7 +228,7 @@ broker 以插件的形式，独立于 Palo 部署。如果需要从第三方存�
     ```
     > 参考：http://clang-developers.42468.n3.nabble.com/another-try-lastest-ubuntu-14-10-gcc4-9-1-can-t-build-clang-td4043875.html
 
-* 编译 Palo FE 和 BE：/bin/bash^M: bad interpreter: No such file or directory
+* 编译 Doris FE 和 BE：/bin/bash^M: bad interpreter: No such file or directory
 
     对应的脚本程序可能采用了 window 的换行格式。使用 vim 打开对应的脚本文件，执行： `:set ff=unix` 保存并退出。
 
@@ -262,7 +258,7 @@ FE 分为 leader，follower 和 observer 三种角色。 默认一个集群，�
 
 ## 6. Docker 镜像
 
-我们以 CentOS 7.2 环境为例，介绍如何使用 Palo Docker 镜像快速部署Palo环境。  
+我们以 CentOS 7.2 环境为例，介绍如何使用 Doris Docker 镜像快速部署Doris环境。  
 
 1. 安装并启动 Docker 服务
 
@@ -287,13 +283,13 @@ FE 分为 leader，follower 和 observer 三种角色。 默认一个集群，�
 	* 将 FE 和 BE 的配置文件拷贝到上一步中创建的各自的配置文件目录中。
 	* FE 和 BE 配置文件中需添加 **priority_networks** 配置
 		
-		> 因为 docker 服务启动后，会自动创建一个名为 docker0 的虚拟网桥，ip 通常是 172.7.0.1。该网桥地址会影响 Palo 正确识别自身可访问的 ip。  
-		> 通过添加 **priority_networks** 配置，可以协助 Palo 获取到正确的 ip 地址。  
+		> 因为 docker 服务启动后，会自动创建一个名为 docker0 的虚拟网桥，ip 通常是 172.7.0.1。该网桥地址会影响 Doris 正确识别自身可访问的 ip。  
+		> 通过添加 **priority_networks** 配置，可以协助 Doris 获取到正确的 ip 地址。  
 		> 举例说明：  
-		> 假设 FE 和 BE 所在宿主机的局域网 ip 分别为：192.168.0.1 和 192.168.0.2。那么，在 fe.conf 和 be.conf 中，都加入配置：`priority_networks=192.168.0.0/16`。则可保证 Palo 获取到指定网段的 ip 地址。
+		> 假设 FE 和 BE 所在宿主机的局域网 ip 分别为：192.168.0.1 和 192.168.0.2。那么，在 fe.conf 和 be.conf 中，都加入配置：`priority_networks=192.168.0.0/16`。则可保证 Doris 获取到指定网段的 ip 地址。
 		
-	* FE 默认配置文件点击[这里](https://github.com/baidu/palo/blob/master/conf/fe.conf)
-	* BE 默认配置文件点击[这里](https://github.com/baidu/palo/blob/master/conf/be.conf)  
+	* FE 默认配置文件点击[这里](https://github.com/apache/incubator-doris/blob/master/conf/fe.conf)
+	* BE 默认配置文件点击[这里](https://github.com/apache/incubator-doris/blob/master/conf/be.conf)  
 	* 默认配置文件中，不包含 priority_networks 配置。
 
 5. 启动 container
@@ -311,8 +307,8 @@ FE 分为 leader，follower 和 observer 三种角色。 默认一个集群，�
 6. 确认系统正常
 
 	通过 mysql 客户端连接 FE。如果能够正确的添加 BE、建库、建表，则基本确认部署正确。  
-	具体确认部署正确的方法，请参阅 [Palo 部署和升级文档](https://github.com/baidu/palo/wiki/Palo-Deploy-%26-Upgrade) 中的 **常见问题**  
+	具体确认部署正确的方法，请参阅 [Doris 部署和升级文档](https://github.com/apache/incubator-doris/wiki/Doris-Deploy-%26-Upgrade) 中的 **常见问题**  
 	
 7. Dockerfile
 
-	这里提供 [Dockerfile](https://github.com/baidu/palo/wiki/Dockerfile) 供参考。
+	这里提供 [Dockerfile](https://github.com/apache/incubator-doris/wiki/Dockerfile) 供参考。
