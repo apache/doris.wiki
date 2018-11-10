@@ -170,7 +170,7 @@ FE 有可能因为某些原因出现无法启动 bdbje、FE 之间无法同步�
     6. 如果成功，通过 `show frontends` 命令，应该可以看到之前所添加的所有 FE，并且当前 FE 是 master。
     7. 将 fe.conf 中的 `metadata_failure_recovery=true` 配置项删除，或者设置为 `false`，然后重启这个 FE（**重要**）。
 
-    > `metadata_failure_recovery=true` 的含义是，情况 "bdbje" 的元数据。这样 bdbje 就不会再联系之前的其他 FE 了，而作为一个独立的 FE 启动。
+    > `metadata_failure_recovery=true` 的含义是，清空 "bdbje" 的元数据。这样 bdbje 就不会再联系之前的其他 FE 了，而作为一个独立的 FE 启动。
 
 4. 第3步执行成功后，我们再通过 `ALTER SYSTEM DROP FOLLOWER/OBSERVER` 命令，将之前的其他的 FE 从元数据删除后，按加入新 FE 的方式，重新把这些 FE 添加一遍。
 
