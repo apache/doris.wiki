@@ -277,4 +277,4 @@ FE 的部署推荐，在 [Doris 部署和升级文档](https://github.com/apache
 
 7. 从 `show frontends;` 看，某个 FE 的 `Join` 列为 `true`，但是实际该 FE 不正常
 
-    通过 `show frontends;` 查看到的 `Join` 信息。该列如果为 `true`，仅表示这个 FE **曾经加入过** 集群。并不能表是当前仍然正常的存在于集群中。如果为 `false`，则表示这个 FE **从未加入过** 集群。
+    通过 `show frontends;` 查看到的 `Join` 信息。该列如果为 `true`，仅表示这个 FE **曾经加入过** 集群。并不能表示当前仍然正常的存在于集群中。如果为 `false`，则表示这个 FE **从未加入过** 集群。
