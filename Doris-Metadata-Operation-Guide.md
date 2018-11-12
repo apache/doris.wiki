@@ -159,16 +159,26 @@ FE 有可能因为某些原因出现无法启动 bdbje、FE 之间无法同步�
     * 通常情况下，Master FE 的元数据是最新的。可以查看 `meta_dir/image` 目录下，image.xxxx 文件的后缀，数字越大，则表示元数据越新。
     * 通常，通过比较所有 FOLLOWER FE 的 image 文件，找出最新的元数据即可。
     * 之后，我们要使用这个拥有最新元数据的 FE 节点，进行恢复。
+    * 如果使用 OBSERVER 节点的元数据进行恢复会比价麻烦，建议尽量选择 FOLLOWER 节点。
 
 3. 以下操作都在由第2步中选择出来的 FE 节点上进行。
 
-    1. 如果该节点是一个 OBSERVER，先将 `meta_dir/image/ROLE` 文件中的 `role=OBSERVER` 改为 `role=FOLLOWER`。
+    1. 如果该节点是一个 OBSERVER，先将 `meta_dir/image/ROLE` 文件中的 `role=OBSERVER` 改为 `role=FOLLOWER`。（从 OBSERVER 节点恢复会比较麻烦，先按这里的步骤操作，后面会有单独说明）
     2. 在 fe.conf 中添加配置：`metadata_failure_recovery=true`。
     3. 执行 `sh bin/start_fe.sh` 启动这个 FE。
     4. 如果正常，这个 FE 会以 MASTER 的角色启动，类似于前面 `启动单节点 FE` 一节中的描述。在 fe.log 应该会看到 `transfer from XXXX to MASTER` 等字样。
     5. 启动完成后，先连接到这个 FE，执行一些查询导入，检查是否能够正常访问。如果不正常，有可能是操作有误，建议仔细阅读以上步骤，用之前备份的元数据再试一次。如果还是不行，问题可能就比较严重了。
-    6. 如果成功，通过 `show frontends` 命令，应该可以看到之前所添加的所有 FE，并且当前 FE 是 master。
+    6. 如果成功，通过 `show frontends;` 命令，应该可以看到之前所添加的所有 FE，并且当前 FE 是 master。
     7. 将 fe.conf 中的 `metadata_failure_recovery=true` 配置项删除，或者设置为 `false`，然后重启这个 FE（**重要**）。
+
+
+    > 如果你是从一个 OBSERVER 节点的元数据进行恢复的，那么完成如上步骤后，通过 `show frontends;` 语句你会发现，当前这个 FE 的角色为 OBSERVER，但是 `IsMaster` 显示为 `true`。这是因为，这里看到的 “OBSERVER” 是记录在 Doris 的元数据中的，而是否是 master，是记录在 bdbje 的元数据中的。因为我们是从一个 OBSERVER 节点恢复的，所以这里出现了不一致。请按如下步骤修复这个问题（这个问题我们会在之后的某个版本修复）：
+    
+    > 1. 先把除了这个 “OBSERVER” 以外的所有 FE 节点 DROP 掉。
+    > 2. 通过 `ADD FOLLOWER` 命令，添加一个新的 FOLLOWER FE，假设在 hostA 上。
+    > 3. 在 hostA 上启动一个全新的 FE，通过 `-helper` 的方式加入集群。
+    > 4. 启动成功后，通过 `show frontends;` 语句，你应该能看到两个 FE，一个是之前的  OBSERVER，一个是新添加的 FOLLOWER，并且 OBSERVER 是 master。
+    > 5. 确认这个新的 FOLLOWER 是可以正常工作之后，用这个新的 FOLLOWER 的元数据，重新执行一遍故障恢复操作。
 
     > `metadata_failure_recovery=true` 的含义是，清空 "bdbje" 的元数据。这样 bdbje 就不会再联系之前的其他 FE 了，而作为一个独立的 FE 启动。
 
@@ -263,3 +273,7 @@ FE 的部署推荐，在 [Doris 部署和升级文档](https://github.com/apache
 6. fe.log 中出现 `get exception when try to close previously opened bdb database. ignore it`
 
     如果后面有 `ignore it` 字样，通常无需处理。如果你有兴趣，可以在 `BDBEnvironment.java` 搜索这个错误，查看相关注释说明。
+
+7. 从 `show frontends;` 看，某个 FE 的 `Join` 列为 `true`，但是实际该 FE 不正常
+
+    通过 `show frontends;` 查看到的 `Join` 信息。该列如果为 `true`，仅表示这个 FE **曾经加入过** 集群。并不能表是当前仍然正常的存在于集群中。如果为 `false`，则表示这个 FE **从未加入过** 集群。
