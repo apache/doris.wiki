@@ -1,4 +1,6 @@
-![](http://doris.apache.org/images/doris-logo-1.png)Welcome to the Doris wiki!
+![](http://doris.apache.org/images/doris-logo-1.png)
+
+Welcome to the Doris wiki!
 
 在右边栏您可以浏览 Doris 相关的 Wiki。
 
