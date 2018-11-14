@@ -213,7 +213,7 @@ broker 以插件的形式，独立于 Doris 部署。如果需要从第三方存
 
     参考：https://stackoverflow.com/questions/37475222/ncurses-6-0-compilation-error-error-expected-before-int
 
-* 编译 Doris FE 和 BE：[bits/c++config.h] 或 [cstdef] 找不到
+* 编译 Doris FE 和 BE：[bits/c++config.h] 或 [cstddef] 找不到
 
     在 be/CMakeLists.txt 中修改对应的 CLANG_BASE_FLAGS 中设置的 include 路径。可以通过命令：`locate c++config.h` 确认头文件的地址。
 
