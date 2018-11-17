@@ -8,11 +8,131 @@
 
 * 每个 tag 都在 `tags/download_url.md` 提供对应 tag 版本的 预编译二进制包。
 
-同时我们提供了 docker 镜像下载（20171213 update）：[palo-fe-0.8.0-docker-image](http://palo-opensource.gz.bcebos.com/palo-fe-0.8.0-docker-image-20171213?authorization=bce-auth-v1%2F069fc2786e464e63a5f1183824ddb522%2F2017-12-13T05%3A44%3A07Z%2F-1%2Fhost%2Ff25e5dc66bf62fae2fee6cc8579747f8a01ad0f2e722adf5da3327e2212af05e), [palo-be-0.8.0-docker-image](http://palo-opensource.gz.bcebos.com/palo-be-0.8.0-docker-image-20171213?authorization=bce-auth-v1%2F069fc2786e464e63a5f1183824ddb522%2F2017-12-13T05%3A43%3A17Z%2F-1%2Fhost%2F99e78f00289c3c481832b7829c0f0884f463726f50fffbba18ae8c5fbea0ed62)
+~~同时我们提供了 docker 镜像下载（20171213 update）~~：[palo-fe-0.8.0-docker-image](http://palo-opensource.gz.bcebos.com/palo-fe-0.8.0-docker-image-20171213?authorization=bce-auth-v1%2F069fc2786e464e63a5f1183824ddb522%2F2017-12-13T05%3A44%3A07Z%2F-1%2Fhost%2Ff25e5dc66bf62fae2fee6cc8579747f8a01ad0f2e722adf5da3327e2212af05e), [palo-be-0.8.0-docker-image](http://palo-opensource.gz.bcebos.com/palo-be-0.8.0-docker-image-20171213?authorization=bce-auth-v1%2F069fc2786e464e63a5f1183824ddb522%2F2017-12-13T05%3A43%3A17Z%2F-1%2Fhost%2F99e78f00289c3c481832b7829c0f0884f463726f50fffbba18ae8c5fbea0ed62)
 
-docker 镜像的使用方式参见本文最后一节。
+~~docker 镜像的使用方式参见本文最后一节。~~
 
-## 1. 系统依赖
+## 使用 Docker 开发镜像编译（推荐）
+
+你可以通过以下方式创建一个基于 Docker 的 Doris 编译环境镜像。之后，可以方便的在任何可以运行 docker 容器的环境（Linux/Windows/Mac）中搭建 Doris 的编译开发环境。
+
+> 1. 感谢搜狐同学 [uestctxq](https://github.com/uestctxq) 的贡献。
+> 2. 注意：该方式是创建 **用于编译 Doris 的编译环境镜像**，不是 Doris 的运行镜像！
+
+1. 环境准备
+
+    * 一台可以运行 docker 的宿主机，并且可以访问外网。
+    * 最低配置：内存 4G，CPU 4核，磁盘空间 10G。
+    * 在 root 账户下操作。
+
+2. 确认宿主机已安装 docker 并启动服务
+
+    centos 用户可以通过以下命令安装和启动 docker（其他系统参考雷同）：
+    
+    ```
+    yum -y install docker-io
+    service docker start
+    ```
+
+3. 创建 Docker 镜像
+
+    1. 假设工作目录为 `/my/workspace/`
+    2. 下载 Dockerfile 到工作目录：
+
+        `wget https://github.com/apache/incubator-doris/blob/master/docker/Dockerfile -O /my/workspace/Dockerfile`
+        
+        > 你也可以在 Doris master 分支的 docker/ 目录下找到这个 Dockerfile
+        
+    3. 进入工作目录并构建镜像：
+
+        `cd /my/workspace && docker build -t doris-dev:v1.0 .`
+        
+        > 1. `doris-dev:v1.0` 为镜像名称和版本，可自定义。
+        > 2. 镜像构建时间较长，根据宿主机性能不同有所差异，可能在几十分钟到1小时不等。建议使用 nohup 命令开始镜像创建，防止终端退出而构建失败。
+    
+    4. 构建完成后，可以通过 `docker images` 命令查看镜像。大小约为 3.5GB。
+
+4. 使用 Docker 镜像进行源码编译
+
+    这里提供两种使用 Docker 开发镜像编译源码的方式。
+    
+    * 编译本地代码（推荐）
+        
+        1. 在宿主机下载最新 Doris 源码
+
+            `git clone https://github.com/apache/incubator-doris.git /path/to/incubator-doris/`
+            
+        2. 启动并进入 docker 容器
+
+            `docker run -it --name doris-dev-test -v /path/to/incubator-doris/:/var/local/incubator-doris/ doris-dev:v1.0`
+            
+            > 1. 该命令启动并进入了一个名为 `doris-dev-test` 的容器。
+            > 2. 通过 `-v` 参数将宿主机 `/path/to/incubator-doris/` 映射为容器内路径 `/var/local/incubator-doris/`
+    
+        3. 现在你应该位于容器内
+
+            1. 通过以下命令编译 Doris FE 和 BE：
+
+                `sh build.sh --fe --be --clean`
+                
+                > 1. 如果你的宿主机配置较低，建议将 `build.sh` 中的 `PARALLEL` 参数调整为 4 或更低，防止编译过程中内存不足导致编译失败。
+                > 2. 编译后，最终的部署文件将产出到 `output/` 目录下。
+                
+            2. 通过以下命令编译 fs_broker（可选）：
+
+                `cd fs_brokers/apache_hdfs_broker/ && sh build.sh`
+                
+                > 编译后，最终部署文件将产出在 `fs_brokers/apache_hdfs_broker/output` 目录下。
+                
+        4. 退出容器
+
+            1. 退出并保持容器继续运行：`ctrl + pq`
+            2. 退出并终止容器：`ctrl + d`
+        
+                
+    * 编译 Docker 镜像内的源码
+
+        Docker 镜像内也包含了一份 Doris 源码，可以直接在 Docker 容器内编译。但编译后需要 commit docker 镜像，或从 docker 容器中拷贝部署文件到宿主机。否则当容器退出后，生成的文件将丢失。
+        
+        1. 启动并进入 docker 容器
+            
+            `docker run -it --name doris-dev-test doris-dev:v1.0`
+            
+            > 该命令启动并进入了一个名为 `doris-dev-test` 的容器。
+            
+        2. 现在你应该位于容器内
+    
+            1. 通过以下命令编译 Doris FE 和 BE：
+
+                `sh build.sh --fe --be --clean`
+                
+                > 1. 如果你的宿主机配置较低，建议将 `build.sh` 中的 `PARALLEL` 参数调整为 4 或更低，防止编译过程中内存不足导致编译失败。
+                > 2. 编译后，最终的部署文件将产出到 `output/` 目录下。
+                
+            2. 通过以下命令编译 fs_broker（可选）：
+
+                `cd fs_brokers/apache_hdfs_broker/ && sh build.sh`
+                
+                > 编译后，最终部署文件将产出在 `fs_brokers/apache_hdfs_broker/output` 目录下。
+                
+        3. 退出并保持容器继续运行：`ctrl + pq`
+
+        4. 拷贝容器中的文件到宿主机：
+
+            `docker cp ee5656a87a74:/var/local/incubator-doris/output/ /path/to/your/host/`
+            
+            > 1. `ee5656a87a74` 为容器id，可以通过 `docker ps -l` 查看。
+            > 2. `/var/local/incubator-doris/output/` 为容器内目录。`/path/to/your/host/` 为宿主机目录。
+    
+
+5. 关于改 Docker 开发镜像的更多细节，请自行参阅 Dockerfile 中的内容及注释了解。
+
+
+## 直接编译
+
+你可以在自己的 linux 环境中直接尝试编译 Doris。
+
+### 1. 系统依赖
 
 Doris 当前只能运行在 Linux 系统上，无论是编译还是部署，都建议确保系统安装了如下软件或者库：
 
@@ -30,11 +150,11 @@ Doris 当前只能运行在 Linux 系统上，无论是编译还是部署，都�
 
 * 自 0.8.2.1 版本起（commit log `e453fc`）, Frontend 和 broker 的代码编译方式由 ant 替换为 maven。建议从 [这里](https://maven.apache.org/download.cgi) 下载最新的 Apache Maven（建议版本 3.5.4+）。
 
-## 2. 编译
+### 2. 编译
 
 请按照下面步骤进行源码编译。
 
-### 2.1 编译第三方依赖库
+#### 2.1 编译第三方依赖库
 
 为防止从官网下载第三方库失败，我们提前打包了 doris 所需的第三方库，下载地址: [doris-thirdparty-20181102.tar.gz](http://doris-opensource.bj.bcebos.com/doris-thirdparty-20181102.tar.gz?authorization=bce-auth-v1/069fc2786e464e63a5f1183824ddb522/2018-11-02T09:27:57Z/-1/host/b30621ca2be77596cec9477f6cfb3608b681206d73084338d1b2f1204a3e3848)。
 
@@ -44,13 +164,13 @@ Doris 当前只能运行在 Linux 系统上，无论是编译还是部署，都�
 
 **注意**：`build-thirdparty.sh` 依赖 thirdparty 目录下的其它两个脚本，其中 `vars.sh` 定义了一些编译第三方库时依赖的环境变量；`download-thirdparty.sh` 负责完成从官网下载所需第三方依赖库。
 
-### 2.2 编译 Doris FE 和 BE
+#### 2.2 编译 Doris FE 和 BE
 
 `sh build.sh`
 
 最终的部署文件将产出到 output/ 目录下。
 
-### 2.3 (可选) 编译 FS_Broker
+#### 2.3 (可选) 编译 FS_Broker
 
 FS_Broker 用于从其他数据源（如Hadoop HDFS、百度云 BOS）导入数据时使用，如果不需要从这两个数据源导入数据可以先不编译和部署。需要的时候，可以后面再编译和部署。
 
