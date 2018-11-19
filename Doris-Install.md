@@ -126,7 +126,7 @@
             > 2. `/var/local/incubator-doris/output/` 为容器内目录。`/path/to/your/host/` 为宿主机目录。
     
 
-5. 关于改 Docker 开发镜像的更多细节，请自行参阅 Dockerfile 中的内容及注释了解。
+5. 关于该 Docker 开发镜像的更多细节，请自行参阅 Dockerfile 中的内容及注释了解。
 
 
 ## 直接编译
