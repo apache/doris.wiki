@@ -17,7 +17,8 @@
 你可以通过以下方式创建一个基于 Docker 的 Doris 编译环境镜像。之后，可以方便的在任何可以运行 docker 容器的环境（Linux/Windows/Mac）中搭建 Doris 的编译开发环境。
 
 > 1. 感谢搜狐同学 [uestctxq](https://github.com/uestctxq) 的贡献。
-> 2. 注意：该方式是创建 **用于编译 Doris 的编译环境镜像**，不是 Doris 的运行镜像！
+> 2. 该方式目前仅适用于最新 Master 分支代码。
+> 3. 注意：该方式是创建 **用于编译 Doris 的编译环境镜像**，不是 Doris 的运行镜像！
 
 1. 环境准备
 
