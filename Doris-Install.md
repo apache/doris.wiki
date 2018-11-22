@@ -142,8 +142,8 @@ Doris 当前只能运行在 Linux 系统上，无论是编译还是部署，都�
 * Ubuntu需要安装：`sudo apt-get install g++ ant cmake zip byacc flex automake libtool binutils-dev libiberty-dev bison python2.7 libncurses5-dev`；安转完成后，需要执行 `sudo updatedb`。
 
 * CentOS需要安装：`sudo yum install gcc-c++ libstdc++-static ant cmake byacc flex automake libtool binutils-devel bison ncurses-devel`；安装完成后，需要执行 `sudo updatedb`。
-对于 CentOS 用户 GCC 版本小于GCC 5.3.1 的情况，可以通过下面的命令安装 GCC 5.3.1.
-`sudo yum install devtoolset-4-toolchain -y`, 安装完成后将 gcc 所在路径加入到 PATH 环境变量中，或者也可以在 Doris 源代码目录中的 env.sh 中将DORIS_GCC_HOME 改为 `/opt/rh/devtoolset-4/root/usr`。
+对于 CentOS 用户 GCC 版本小于 GCC 5.3.1 的情况，可以通过下面的命令安装 GCC 5.3.1.
+`sudo yum install devtoolset-4-toolchain -y`, 安装完成后将 gcc 所在路径 (例如 /opt/rh/devtoolset-4/root/usr/bin) 加入到 PATH 环境变量中；或者也可以在 Doris 源代码目录中的 env.sh 中将 DORIS_GCC_HOME 改为 gcc 安装路径 (例如： `/opt/rh/devtoolset-4/root/usr`）。
 
 * 某些 Linux 发行版本不包含 `lsb_release` 命令。如果没有，Ubuntu 用户可以通过以下命令安装：`apt-get install lsb-release`；CentOS 用户可以通过以下命令安装：`yum install redhat-lsb`。
 
