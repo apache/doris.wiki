@@ -18,7 +18,7 @@ Learning from Mesa's data model, we developed a distributed storage engine. Unli
 
 Doris' implementation consists of two daemons: frontend (FE) and backend (BE). The following figures gives the overview of architecture and usage.
 
-![](./docs/resources/palo_architecture.jpg)
+![Doris Architecture](https://raw.githubusercontent.com/apache/incubator-doris/master/docs/resources/palo_architecture.jpg)
 
 Frontend daemon consists of query coordinator and catalog manager. Query coordinator is responsible for receiving user's sql queries, compiling queries and managing queries execution. Catalog manager is responsible for managing metadata such as databases, tables, partitions, replicas and etc. Several frontend daemons could be deployed to guarantee fault-tolerance, and load balancing.
 
@@ -38,7 +38,7 @@ In-memory catalog, multiple frontends, MySQL networking protocol, consistency gu
 
 Traditional data warehouse always uses a RDBMS database to store their catalog metadata. In order to produce query execution plan, frontend needs to look up the catalog metadata. This kind of catalog storage may be enough for low concurrent ad-hoc analysis queries. But for online high concurrent queries, its performance is very bad,resulting in increased response latency. For example, Hive metadata query latency is sometimes up to tens of seconds or even minutes. In order to speedup the metadata access, we adopt the in-memory catalog storage.
 
-![](./docs/resources/log_replication.jpg)
+![log replication](https://raw.githubusercontent.com/apache/incubator-doris/master/docs/resources/log_replication.jpg)
 
 In-memory catalog storage has three functional modules: real-time memory data structures, memory checkpoints on local disk and an operation relay log. When modifying catalog, the mutation operation is written into the log file firstly. Then, the mutation operation is applied into the memory data structures. Periodically, a thread does the checkpoint that dumps memory data structure image into local disk. Checkpoint mechanism enables the fast startup of frontend and reduces the disk storage occupancy. Actually, in-memory catalog also simplifies the implementation of multiple frontends.
 
