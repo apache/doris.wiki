@@ -359,7 +359,7 @@ ROLLUP 表的基本作用，在于在 Base 表的基础上，获得更粗粒度�
     在此基础上，我们创建一个 ROLLUP：
 
     |ColumnName|
-    |---|---|
+    |---|
     |user_id|
     |cost|
 
