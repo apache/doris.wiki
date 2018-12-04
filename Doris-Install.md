@@ -137,7 +137,7 @@
 
 Doris 当前只能运行在 Linux 系统上，无论是编译还是部署，都建议确保系统安装了如下软件或者库：
 
-* GCC 5.3.1+，Oracle JDK 1.8+，Python 2.7+，确认 gcc, java, python 命令指向正确版本, 设置 JAVA_HOME 环境变量
+* GCC 5.3.1+, Oracle JDK 1.8+, Python 2.7+, Apache Maven 3.5+, CMake 3.4.3+，确保 gcc, java, python 命令指向正确版本, 设置 JAVA_HOME 环境变量
 
 * Ubuntu需要安装：`sudo apt-get install g++ ant cmake zip byacc flex automake libtool binutils-dev libiberty-dev bison python2.7 libncurses5-dev`；安转完成后，需要执行 `sudo updatedb`。
 
