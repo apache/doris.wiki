@@ -2,7 +2,7 @@
 
 本文档主要介绍 Doris 的监控项及如何采集、展示监控项。以及如何配置报警（TODO）
 
-[Dashborad 模板点击下载（20181028 更新）](http://palo-opensource.gz.bcebos.com/Doris%2Overview-20181028.json?authorization=bce-auth-v1/069fc2786e464e63a5f1183824ddb522/2018-11-02T08:56:20Z/-1/host/b32d966a201e2c5b5acc9ceece25d335cf954db025b0337d4d910e45e8e27f9c)
+[Dashborad 模板点击下载（20181126 更新）](http://palo-opensource-bj.bj.bcebos.com/Palo Overview-20181126.json?authorization=bce-auth-v1/069fc2786e464e63a5f1183824ddb522/2018-12-11T04:19:51Z/-1/host/af6b33b8b06bbd17bc5f93d51e179f822568d10d35bcbe4378697e617d9cab95)
 
 Dashboard 模板会不定期更新。更新模板的方式见最后一小节。
 
