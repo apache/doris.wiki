@@ -22,4 +22,4 @@
 ** [[TPC-DS Benchmark | TPC-DS Benchmark]]
 * '''Others'''
 ** [[Dockerfile | Dockerfile]]
-** [[How to verify Apache Release | How-to-Verify-Apache-Release]]
+** [[How to verify Apache Release | How to verify Apache Release]]
