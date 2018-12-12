@@ -1,5 +1,3 @@
-# How to Verify Apache Release
-
 To verify the release, following checklist can used to reference:
 
 1. [ ] Download links are valid.
