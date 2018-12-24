@@ -598,7 +598,7 @@ Rollup建立完成之后可以使用desc table1 all查看表的rollup信息。
 
 显示查询内存限制:
 
-    mysql> show variables like "%MEM_LIMIT%";
+    mysql> show variables like "%mem_limit%";
     +---------------+------------+
     | Variable_name | Value      |
     +---------------+------------+
@@ -608,9 +608,9 @@ Rollup建立完成之后可以使用desc table1 all查看表的rollup信息。
 
 exec_mem_limit的单位是byte，可以通过set命令改变exec_mem_limit的值。
 
-    set exec_mem_limit = 10;
+    set exec_mem_limit = 4294967296;
 
-    mysql> show variables like "%MEM_LIMIT%";
+    mysql> show variables like "%mem_limit%";
     +---------------+--------+
     | Variable_name | Value  |
     +---------------+--------+
@@ -628,7 +628,7 @@ exec_mem_limit的单位是byte，可以通过set命令改变exec_mem_limit的值
 
 查看当前超时设置:
 
-    mysql> show variables like "%QUERY_TIMEOUT%";
+    mysql> show variables like "%query_timeout%";
     +---------------+-------+
     | Variable_name | Value |
     +---------------+-------+
@@ -638,7 +638,7 @@ exec_mem_limit的单位是byte，可以通过set命令改变exec_mem_limit的值
 
 修改超时时间到1分钟:
 
-    set QUERY_TIMEOUT = 60;
+    set query_timeout = 60;
 
 **注意事项**:
 
