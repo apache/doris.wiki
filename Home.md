@@ -58,6 +58,8 @@ Welcome to the Doris wiki!
 
 14. [查询优化实践-Rollup](https://github.com/apache/incubator-doris/wiki/%E6%9F%A5%E8%AF%A2%E4%BC%98%E5%8C%96%E5%AE%9E%E8%B7%B5%E4%B9%8BRollup)
 
+    该文档介绍了如何使用Rollup以及解释什么样的查询可以命中Rollup。
+
 15. [SQL Reference SQL 手册](https://github.com/apache/incubator-doris/wiki/Sql-Reference)
 
     该文档包含了所有 Doris 支持的 SQL 语法。您可以在这里快速查找 SQL 语法功能。
