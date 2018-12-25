@@ -498,6 +498,8 @@ Base 表结构如下：
 * 可以通过 `EXPLAIN your_sql;` 命令获得查询执行计划，在执行计划中，查看是否命中 ROLLUP。
 * 可以通过 `DESC tbl_name ALL;` 语句显示 Base 表和所有已创建完成的 ROLLUP。
 
+以下文档有一些对这里Rollup说明的补充[Rollup](https://github.com/apache/incubator-doris/wiki/Rollup)
+
 ## 聚合模型的局限性
 
 这里我们针对 Aggregate 模型（包括 Uniq 模型），来介绍下聚合模型的局限性。
