@@ -56,7 +56,7 @@ Welcome to the Doris wiki!
 
     该文档介绍了如何使用 Doris 的备份恢复功能和一些注意事项。
 
-14. [查询优化时间-Rollup] (https://github.com/apache/incubator-doris/wiki/%E6%9F%A5%E8%AF%A2%E4%BC%98%E5%8C%96%E5%AE%9E%E8%B7%B5%E4%B9%8BRollup)
+14. [查询优化实践-Rollup](https://github.com/apache/incubator-doris/wiki/%E6%9F%A5%E8%AF%A2%E4%BC%98%E5%8C%96%E5%AE%9E%E8%B7%B5%E4%B9%8BRollup)
 
 15. [SQL Reference SQL 手册](https://github.com/apache/incubator-doris/wiki/Sql-Reference)
 
