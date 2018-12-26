@@ -311,4 +311,4 @@ A:可能有非法字符，比如不能识别的不可见字符
 A:目前不支持
 
 **Q:多个union等大数据量查询出现错误：ERROR 1064 (HY000): there is no scanNode Backend**
-A:可能原因是内核的overcommit参数设置为2导致。cat /proc/sys/vm/overcommit_memory 如果为2，可以视情况登录root将其改为0：echo 0 > /proc/sys/vm/overcommit_memory
+A:可能原因是内核的overcommit参数导致。cat /proc/sys/vm/overcommit_memory 如果不是1，可以视情况登录root将其改为1：echo 1 > /proc/sys/vm/overcommit_memory
