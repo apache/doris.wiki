@@ -2805,15 +2805,15 @@ CREATE USER命令可用于创建一个doris用户，使用这个命令需要使�
 
 ## 日期和时间函数
 
-Doris支持的时间类型是TIMESTAMP，包括DATE和DATETIME两种类型。TIMESTAMP包含date和time两部分，日期和时间函数可以抽取出单个字段，如hour(), minute()。通常这些函数的返回值是整型。格式化日期的函数(如date_add())的返回值是字符串类型。用户可以通过加上或减去时间间隔来改变时间类型的值。时间间隔通常作为date_add()和date_sub()的第二个参数。Doris支持如下的日期和时间函数。
+Doris支持的时间类型包括 DATE 和 DATETIME 两种类型。DATETIME 包含date和time两部分，日期和时间函数可以抽取出单个字段，如hour(), minute()。通常这些函数的返回值是整型。格式化日期的函数(如date_add())的返回值是字符串类型。用户可以通过加上或减去时间间隔来改变时间类型的值。时间间隔通常作为date_add()和date_sub()的第二个参数。Doris支持如下的日期和时间函数。
 
-**add_months(timestamp date, int months)**
+**add_months(datetime dt, int months)**
 
-**add_months(timestamp date, bigint months)**
+**add_months(datetime dt, int months)**
 
 功能：返回指定date加上months个月的新date。和months_add()相同
 
-返回类型：timestamp类型
+返回类型：datetime类型
 
 举例：
 
@@ -2843,13 +2843,13 @@ Doris支持的时间类型是TIMESTAMP，包括DATE和DATETIME两种类型。TIM
 	 +---------------------+----------------------+
 	 1 row in set (0.01 sec)
 
-**adddate(timestamp startdate, int days)**
+**adddate(datetime startdate, int days)**
 
-**adddate(timestamp startdate, bigint days)**
+**adddate(datetime startdate, int days)**
 
 功能：给startdate加上指定的天数
 
-返回类型：timestamp类型
+返回类型：datetime类型
 
 举例:
 
@@ -2864,15 +2864,15 @@ Doris支持的时间类型是TIMESTAMP，包括DATE和DATETIME两种类型。TIM
 
 功能：和now()函数功能相同，获取当前的时间
 
-返回类型：timestamp类型
+返回类型：datetime
 
-**date_add(timestamp startdate, int days)**
+**date_add(datetime startdate, int days)**
 
-功能：给TIMESTAMP值加上指定的天数。第一个参数可以是字符串，如果字符串符合TIMESTAMP数据类型的格式，该字符串会自动转成TIMESTAMP类型。第二个参数是时间间隔。
+功能：给startdate值加上指定的天数。第一个参数可以是字符串，如果字符串符合DATE/DATETIME数据类型的格式，该字符串会自动转成DATE/DATETIME类型。第二个参数是时间间隔。
 
-返回类型：timestamp类型
+返回类型：datetime类型
 
-**date_format(timestamp day, string fmt)**
+**date_format(datetime dt, string fmt)**
 
 功能：将日期类型按照format的类型转化为字符串，当前支持最大128字节的字符串，如果返回长度超过128，则返回NULL。
 
@@ -2978,21 +2978,21 @@ format的含义如下：
 	 +-----------------------------------+
 	 1 row in set (0.01 sec)
 
-**days_add(timestamp startdate, int days)**
+**days_add(datetime startdate, int days)**
 
-**days_add(timestamp startdate, bigint days)**
+**days_add(datetime startdate, int days)**
 
 功能：给startdate加上指定的天数，和date_add函数相似，差别在于本函数的参数是TIMESTAMP类型而不是string类型。
 
-返回类型：timestamp类型
+返回类型：datetime类型
 
-**days_sub(timestamp startdate, int days)**
+**days_sub(datetime startdate, int days)**
 
-**days_sub(timestamp startdate, bigint days)**
+**days_sub(datetime startdate, int days)**
 
 功能：给startdate减去指定的天数，和date_dub函数相似，差别在于本函数的参数是TIMESTAMP类型而不是string类型。
 
-返回类型：timestamp类型
+返回类型：datetime类型
 
 **extract(unit FROM timestamp)**
 
@@ -3073,37 +3073,37 @@ unix_timestamp()和from_unixtime()经常结合使用，将时间戳类型转换�
 
 返回类型：int类型
 
-**hours_add(timestamp date, int hours)**
+**hours_add(datetime dt, int hours)**
 
-**hours_add(timestamp date, bigint hours)**
+**hours_add(datetime dt, int hours)**
 
 功能：返回指定的日期加上若干小时后的时间
 
-返回类型：timestamp
+返回类型：datetime
 
-**hours_sub(timestamp date, int hours)**
+**hours_sub(datetime dt, int hours)**
 
-**hours_sub(timestamp date, bigint hours)**
+**hours_sub(datetime dt, int hours)**
 
 功能：返回指定的日期减去若干小时后的时间
 
 返回类型：timestamp
 
-**microseconds_add(timestamp date, int microseconds)**
+**microseconds_add(datetime dt, int microseconds)**
 
-**microseconds_add(timestamp date, bigint microseconds)**
+**microseconds_add(datetime dt, int microseconds)**
 
 功能：返回指定的日期加上若干微秒后的时间
 
-返回类型：timestamp
+返回类型：datetime
 
-**microseconds_sub(timestamp date, int microseconds)**
+**microseconds_sub(datetime dt, int microseconds)**
 
-**microseconds_sub(timestamp date, bigint microseconds)**
+**microseconds_sub(datetime dt, int microseconds)**
 
 功能：返回指定的日期减去若干微秒后的时间
 
-返回类型：timestamp
+返回类型：datetime
 
 **minute(string date)**
 
@@ -3161,29 +3161,29 @@ unix_timestamp()和from_unixtime()经常结合使用，将时间戳类型转换�
 
 返回类型：int 类型
 
-**seconds_add(timestamp date, int seconds)**
+**seconds_add(datetime dt, int seconds)**
 
-**seconds_add(timestamp date, bigint seconds)**
+**seconds_add(datetime dt, int seconds)**
 
 功能：返回指定的日期加上若干秒后的时间
 
-返回类型：timestamp
+返回类型：datetime
 
-**seconds_sub(timestamp date, int seconds)**
+**seconds_sub(datetime dt, int seconds)**
 
-**seconds_sub(timestamp date, bigint seconds)**
+**seconds_sub(datetime dt, int seconds)**
 
 功能：返回指定的日期减去若干秒后的时间
 
-返回类型：timestamp
+返回类型：datetime
 
-**subdate(timestamp startdate, int days)**
+**subdate(datetime startdate, int days)**
 
-**subdate(timestamp startdate, bigint days)**
+**subdate(datetime startdate, int days)**
 
 功能：从startdate的时间减去若干天后的时间。和date_sub()函数相似，但是本函数的第一个参数是确切的TIMESTAMP，而非可以转成TIMESTAMP类型的字符串。
 
-返回类型：timestamp
+返回类型：datetime
 
 **str_to_date(string str, string format)**
 
@@ -3220,37 +3220,37 @@ unix_timestamp()和from_unixtime()经常结合使用，将时间戳类型转换�
 
 返回类型：bigint类型
 
-**weeks_add(timestamp date, int weeks)**
+**weeks_add(datetime dt, int weeks)**
 
-**weeks_add(timestamp date, bigint weeks)**
+**weeks_add(datetime dt, int weeks)**
 
 功能：返回指定的日期加上若干周后的时间
 
-返回类型：timestamp
+返回类型：datetime
 
-**weekofyear(timestamp date)**
+**weekofyear(datetime dt)**
 
 功能：获得一年中的第几周
 
 返回类型：int
 
-**weeks_add(timestamp date, int weeks)**
+**weeks_add(datetime dt, int weeks)**
 
-**weeks_add(timestamp date, bigint weeks)**
+**weeks_add(datetime dt, int weeks)**
 
 功能：返回指定的日期加上若干周后的时间
 
-返回类型：timestamp
+返回类型：datetime
 
-**weeks_sub(timestamp date, int weeks)**
+**weeks_sub(datetime dt, int weeks)**
 
-**weeks_sub(timestamp date, bigint weeks)**
+**weeks_sub(datetime dt, int weeks)**
 
 功能：返回指定的日期减去若干周后的时间
 
-返回类型：timestamp
+返回类型：datetime
 
-**quarter(timestamp date)**
+**quarter(datetime date)**
 
 功能：返回指定的日期所属季度
 返回类型：int
@@ -3261,21 +3261,21 @@ unix_timestamp()和from_unixtime()经常结合使用，将时间戳类型转换�
 
 返回类型：int类型
 
-**years_add(timestamp date, int years)**
+**years_add(datetime dt, int years)**
 
-**years_add(timestamp date, bigint years)**
+**years_add(datetime dt, int years)**
 
 功能：返回指定的日期加上若干年后的时间
 
-返回类型：timestamp
+返回类型：datetime
 
-**years_sub(timestamp date, int years)**
+**years_sub(datetime dt, int years)**
 
-**years_sub(timestamp date, bigint years)**
+**years_sub(datetime dt, int years)**
 
 功能：返回指定的日期减去若干年的时间
 
-返回类型：timestamp
+返回类型：datetime
 
 ## 条件函数
 
