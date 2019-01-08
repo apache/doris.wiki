@@ -595,7 +595,9 @@ Base 表结构如下：
 |cost|BIGINT|SUM|用户总消费|
 |count|BIGINT|SUM|用于计算count|
 
-增加一个 count 列，并且导入数据中，该列值**衡为 1**。则 `select count(*) from table;` 的结果等价于 `select sum(count) from table;`。而后者的查询效率将远高于前者。
+增加一个 count 列，并且导入数据中，该列值**衡为 1**。则 `select count(*) from table;` 的结果等价于 `select sum(count) from table;`。而后者的查询效率将远高于前者。不过这种方式也有使用限制，就是用户需要自行保证，不会重复导入 AGGREGATE KEY 列都相同的行。否则，`select sum(count) from table;` 只能表述原始导入的行数，而不是 `select count(*) from table;` 的语义。
+
+另一种方式，就是 **将如上的 `count` 列的聚合类型改为 REPLACE，且依然值衡为 1**。那么 `select sum(count) from table;` 和 `select count(*) from table;` 的结果将是一致的。并且这种方式，没有导入重复行的限制。
 
 ### Duplicate 模型
 
