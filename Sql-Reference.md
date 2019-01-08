@@ -3111,21 +3111,21 @@ unix_timestamp()和from_unixtime()经常结合使用，将时间戳类型转换�
 
 返回类型：int类型
 
-**minutes_add(timestamp date, int minutes)**
+**minutes_add(datetime dt, int minutes)**
 
-**minutes_add(timestamp date, bigint minutes)**
+**minutes_add(datetime dt, bigint minutes)**
 
 功能：返回指定的日期加上若干分钟后的时间
 
-返回类型：timestamp
+返回类型：datetime
 
-**minutes_sub(timestamp date, int minutes)**
+**minutes_sub(datetime date, int minutes)**
 
-**minutes_sub(timestamp date, bigint minutes)**
+**minutes_sub(datetime date, bigint minutes)**
 
 功能：返回指定的日期减去若干分钟后的时间
 
-返回类型：timestamp
+返回类型：datetime
 
 **month(string date)**
 
@@ -3133,21 +3133,21 @@ unix_timestamp()和from_unixtime()经常结合使用，将时间戳类型转换�
 
 返回类型：int类型
 
-**months_add(timestamp date, int months)**
+**months_add(datetime dt, int months)**
 
-**months_add(timestamp date, bigint months)**
+**months_add(datetime dt, bigint months)**
 
 功能：返回指定的日期加上若干月份后的时间
 
-返回类型：timestamp
+返回类型：datetime
 
-**months_sub(timestamp date, int months)**
+**months_sub(datetime dt, int months)**
 
-**months_sub(timestamp date, bigint months)**
+**months_sub(datetime dt, int months)**
 
 功能：返回指定的日期减去若干月份后的时间
 
-返回类型：timestamp
+返回类型：datetime
 
 **now()**
 
