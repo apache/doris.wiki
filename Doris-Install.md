@@ -202,6 +202,8 @@ Doris 主要包括 Frontend（FE）和 Backend（BE）两个进程。其中 FE �
 
 * 如需部署多 FE，请参见 "FE 高可用" 章节
 
+> 注：在生产环境中仅部署一个 FE 时，强烈建议将 FE 的配置 `master_sync_policy` 和 `replica_sync_policy` 设置为 `SYNC`，即 FE 元数据写操作开启 fsync，以防止 FE 宕机后，未刷盘的元数据日志丢失。
+
 ### 3.2 多 BE 部署
 
 * 拷贝 BE 部署文件到所有要部署BE的节点
@@ -357,7 +359,7 @@ broker 以插件的形式，独立于 Doris 部署。如果需要从第三方存
 
 ## 5. FE 高可用
 
-FE 分为 leader，follower 和 observer 三种角色。 默认一个集群，只能有一个 leader，可以有多个 follower 和 observer。其中 leader 和 follower 组成一个 Paxos 选择组，如果 leader 宕机，则剩下的 follower 会自动选出新的 leader，保证写入高可用。observer 同步 leader 的数据，但是不参加选举。如果只部署一个 FE，则 FE默认就是 leader。
+FE 分为 leader，follower 和 observer 三种角色。 默认一个集群，只能有一个 leader，可以有多个 follower 和 observer。其中 leader 和 follower 组成一个 Paxos 选择组，如果 leader 宕机，则剩下的 follower 会自动选出新的 leader，保证写入高可用。observer 同步 leader 的数据，但是不参加选举。如果只部署一个 FE，则 FE 默认就是 leader。
 
 第一个启动的 FE 自动成为 leader。在此基础上，可以添加若干 follower 和 observer。
 
@@ -378,6 +380,8 @@ FE 分为 leader，follower 和 observer 三种角色。 默认一个集群，�
 其中host为 Leader 所在节点 ip；port 为 Leader 的配置文件 fe.conf 中的 edit_log_port。-helper 参数仅在 follower 和 observer 第一次启动时才需要。
 
 查看 Follower 或 Observer 运行状态。使用 mysql-client 连接到任一已启动的 FE，并执行：SHOW PROC '/frontend'; 可以查看当前已加入集群的 FE 及其对应角色。
+
+> 注：当部署至少 3 个 FE（follower）组成高可用 FE 集群时，FE 的配置 `master_sync_policy` 和 `replica_sync_policy` 可以设置为 `WRITE_NO_SYNC`，即 FE 元数据写操作默认不开启 fsync，以提高元数据写入效率。因为多个 FE 同时宕机的概率很低。
 
 ## 6. Docker 镜像
 
