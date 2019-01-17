@@ -35,7 +35,7 @@
     service docker start
     ```
 
-3. 创建 Docker 镜像
+3. 创建 Docker 镜像 (或者通过docker pull apachedoris/doris-dev:build-env下载我们提供的镜像)
 
     1. 假设工作目录为 `/my/workspace/`
     2. 下载 Dockerfile 到工作目录：
