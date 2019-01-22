@@ -350,6 +350,46 @@ Doris 目前可以通过两种方式删除数据：`DELETE FROM` 语句和 `ALTE
 
     目前 insert into 存在这样一个问题：当 select 出来的结果，列格式不满足目的表列结构的话（比如 varchar 类型长度超长，int 类型给事不匹配等等），这些数据行会被直接过滤掉并且没有错误提示。所以如果遇到以上情况，建议先缩小 select 结果集，排查问题后（目前只能人工排查），再重新导入尝试。
 
+8. palo 支持把导入的数据同一列做sum max然后生成两列指标吗？比如导入的文件有两列 k1 和 v1， 但是建表的时候想对 v1 列做 sum max 和 min，再导入的文件不变的情况下可以支持吗？
+
+支持。假设导入文件 file 有两列, 我们称为 k1 和 v1， my_table 表有 4 列，分别是 k1, sumv1, maxv1, minv1，建表语句如下：
+
+```
+ CREATE TABLE my_db.my_table
+ (
+ k1 INT,
+ sumv1 INT SUM,
+ maxv1 INT MAX,
+ minv1 INT MIN
+ )
+ ENGINE=olap
+ AGGREGATE KEY(k1)
+ DISTRIBUTED BY HASH (k1) BUCKETS 32
+ PARTITION BY RANGE (k1)
+ (
+ PARTITION p1 VALUES LESS THAN ("2014-01-01"),
+ PARTITION p2 VALUES LESS THAN ("2014-06-01")
+ )
+```
+
+那导入语句可以写成：
+
+```
+ LOAD LABEL my_db.mylabel
+ (
+ DATA INFILE("hdfs://hdfs_host:hdfs_port/user/palo/data/input/file")
+ INTO TABLE `my_table`
+ PARTITION (p1, p2)
+ COLUMNS TERMINATED BY ","
+ (k1, v1)
+ SET (
+   sumv1 = v1,
+   maxv1 = v1,
+   minv1 = v1
+ )
+ )
+ WITH BROKER hdfs ("username"="hdfs_user", "password"="hdfs_password");
+```
 ### 删除操作常见问题
 
 1. 执行 delete 命令后，依然可以查询到数据。
