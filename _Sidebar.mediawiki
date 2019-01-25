@@ -19,6 +19,7 @@
 ** [[Stream Load Manual ]]
 ** [[Monitor & Alert | Monitor & Alert 监控和报警]]
 ** [[Sql Reference | SQL Reference SQL 手册]]
+** [[Stream Load Manual]]
 * '''Performance'''
 ** [[TPC-DS Benchmark | TPC-DS Benchmark]]
 * '''Others'''
