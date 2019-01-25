@@ -53,8 +53,6 @@
         LoadTimeMs: 此次导入所用的时间
         ErrorURL: 被过滤数据的具体内容，仅保留前1000条
 
-    ERRORS
-
 ## Example
 
     1. 将本地文件'testData'中的数据导入到数据库'testDb'中'testTbl'的表，使用Label用于去重
