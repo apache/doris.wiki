@@ -12,7 +12,7 @@ To verify the release, following checklist can used to reference:
 
 ## 1. Download source package, signature file, hash file and KEYS
 
-Download all artifacts as following:
+Download all artifacts, take 0.9.0-incubating-rc01 as an example:
 
 ```
 wget https://dist.apache.org/repos/dist/dev/incubator/doris/0.9.0-incubating-rc01/apache-doris-0.9.0.rc01-incubating-src.tar.gz
@@ -53,7 +53,60 @@ java -jar apache-rat-0.12/apache-rat-0.12.jar -a -d apache-doris-0.9.0.rc01-incu
 
 ## 4. Verify building
 
-Now we just support Linux, and you must be install following softwares:
+Currently only supports Docker environment and Linux OS, such as Ubuntu and CentOS.
+
+### 4.1 For Docker 
+
+Firstly, you must be install and start docker service.
+
+And then you could build Doris as following steps:
+
+#### Step1: Pull the docker image with Doris building environment
+
+```
+$ docker pull apachedoris/doris-dev:build-env
+```
+
+You can check it by listing images, for example:
+
+```
+$ docker images
+REPOSITORY              TAG                 IMAGE ID            CREATED             SIZE
+apachedoris/doris-dev   build-env           f8bc5d4024e0        21 hours ago        3.28GB
+```
+
+#### Step2: Run the Docker image 
+
+You can run image directyly:
+
+```
+$ docker run -it apachedoris/doris-dev:build-env
+```
+
+#### Step3: Download Doris source
+You can download Doris source by release package or by git clone in image.
+(If you have downloaded source and it is not in image, you can map its path to image in Step2.)
+
+```
+$ wget https://dist.apache.org/repos/dist/dev/incubator/doris/xxx.tar.gz
+or
+$ git clone https://github.com/apache/incubator-doris.git
+```
+
+#### Step4: Build Doris
+Now you should in docker environment, and you can enter Doris source path and build Doris.
+
+```
+$ sh build.sh
+```
+
+After successfully building, it will install binary files in the directory output/.
+
+### 4.2 For Linux OS
+
+#### Prerequisites
+
+You must be install following softwares:
 
 ```
 GCC 5.3.1+, Oracle JDK 1.8+, Python 2.7+, Apache Maven 3.5+, CMake 3.4.3+
@@ -61,11 +114,22 @@ GCC 5.3.1+, Oracle JDK 1.8+, Python 2.7+, Apache Maven 3.5+, CMake 3.4.3+
 
 After you installed above all, you also must be set them to environment variable PATH and set JAVA_HOME.
 
-Lastly, you can build with following command:
+If your GCC version is less than 5.3.1, you can run:
 
 ```
-cd apache-doris-0.9.0.rc01-incubating-src
+sudo yum install devtoolset-4-toolchain -y
+```
+
+and then, set the path of GCC (e.g /opt/rh/devtoolset-4/root/usr/bin) to the environment variable PATH.
+
+#### Compile and install
+
+Run following script, it will compile thirdparty libraries and build whole Doris.
+
+```
 sh build.sh
 ```
+
+After successfully building, it will install binary files in the directory output/.
 
 For more detail, you can refer to README.md in source package.
