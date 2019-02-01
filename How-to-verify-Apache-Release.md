@@ -53,10 +53,6 @@ java -jar apache-rat-0.12/apache-rat-0.12.jar -a -d apache-doris-0.9.0.rc01-incu
 
 ## 4. Verify building
 
-Currently only supports Docker environment and Linux OS, such as Ubuntu and CentOS.
-
-### 4.1 For Docker 
-
 Firstly, you must be install and start docker service.
 
 And then you could build Doris as following steps:
@@ -98,36 +94,6 @@ Now you should in docker environment, and you can enter Doris source path and bu
 
 ```
 $ sh build.sh
-```
-
-After successfully building, it will install binary files in the directory output/.
-
-### 4.2 For Linux OS
-
-#### Prerequisites
-
-You must be install following softwares:
-
-```
-GCC 5.3.1+, Oracle JDK 1.8+, Python 2.7+, Apache Maven 3.5+, CMake 3.4.3+
-```
-
-After you installed above all, you also must be set them to environment variable PATH and set JAVA_HOME.
-
-If your GCC version is less than 5.3.1, you can run:
-
-```
-sudo yum install devtoolset-4-toolchain -y
-```
-
-and then, set the path of GCC (e.g /opt/rh/devtoolset-4/root/usr/bin) to the environment variable PATH.
-
-#### Compile and install
-
-Run following script, it will compile thirdparty libraries and build whole Doris.
-
-```
-sh build.sh
 ```
 
 After successfully building, it will install binary files in the directory output/.
