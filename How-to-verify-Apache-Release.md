@@ -80,7 +80,7 @@ $ docker run -it apachedoris/doris-dev:build-env
 ```
 
 #### Step3: Download Doris source
-You can download Doris source by release package or by git clone in image.
+Now you should in docker environment, and you can download Doris source by release package or by git clone in image.
 (If you have downloaded source and it is not in image, you can map its path to image in Step2.)
 
 ```
@@ -90,7 +90,7 @@ $ git clone https://github.com/apache/incubator-doris.git
 ```
 
 #### Step4: Build Doris
-Now you should in docker environment, and you can enter Doris source path and build Doris.
+Now you can enter Doris source path and build Doris.
 
 ```
 $ sh build.sh
