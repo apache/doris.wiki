@@ -93,6 +93,7 @@ $ git clone https://github.com/apache/incubator-doris.git
 Now you can enter Doris source path and build Doris.
 
 ```
+$ cd incubator-doris
 $ sh build.sh
 ```
 
