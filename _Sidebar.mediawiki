@@ -16,11 +16,11 @@
 ** [[Doris Metadata Operation Guide | Doris Metadata Operation Guide 元数据运维]]
 ** [[Privilege | Privilege 权限管理]]
 ** [[Backup & Restore | Backup & Restore 备份恢复]]
-** [[Stream Load Manual ]]
-** [[Monitor & Alert | Monitor & Alert 监控和报警]]
-** [[Sql Reference | SQL Reference SQL 手册]]
 ** [[Stream Load Manual | 流式导入]]
 ** [[Tablet Meta Operation | Tablet 元数据管理]]
+** [[Monitor & Alert | Monitor & Alert 监控和报警]]
+** [[Sql Reference | SQL Reference SQL 手册]]
+
 * '''Performance'''
 ** [[TPC-DS Benchmark | TPC-DS Benchmark]]
 * '''Others'''
