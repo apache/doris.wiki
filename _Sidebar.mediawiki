@@ -19,8 +19,8 @@
 ** [[Stream Load Manual ]]
 ** [[Monitor & Alert | Monitor & Alert 监控和报警]]
 ** [[Sql Reference | SQL Reference SQL 手册]]
-** [[Stream Load Manual] | 流式导入]
-** [[Tablet Meta Operation] | Tablet 元数据管理]
+** [[Stream Load Manual | 流式导入]]
+** [[Tablet Meta Operation | Tablet 元数据管理]]
 * '''Performance'''
 ** [[TPC-DS Benchmark | TPC-DS Benchmark]]
 * '''Others'''
