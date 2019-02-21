@@ -30,7 +30,7 @@ Welcome to the Doris wiki!
 
 7. [Metadata 元数据](https://github.com/apache/incubator-doris/wiki/Metadata-Design)
 
-    该文档介绍了 Doris 元数据的一些实现细节。您在阅读完该文档后，再配合 [Metadata Operations 元数据运维](TODO) 文档，可以更好的对 Doris 集群进行维护和管理。
+    该文档介绍了 Doris 元数据的一些实现细节。您在阅读完该文档后，再配合 [Metadata Operations 元数据运维](https://github.com/apache/incubator-doris/wiki/Doris-Metadata-Operation-Guide) 文档，可以更好的对 Doris 集群进行维护和管理。
 
 8. [Metadata Operations 元数据运维](https://github.com/apache/incubator-doris/wiki/Doris-Metadata-Operation-Guide)
 
