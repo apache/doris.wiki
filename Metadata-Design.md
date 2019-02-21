@@ -27,7 +27,7 @@ Doris 的元数据是全内存的。每个 FE 内存中，都维护一个完整�
 
 下图是 Doris 元信息所存储的内容。
 
-![](https://github.com/apache/incubator-doris/tree/master/docs/resources/metadata_contents.png)
+![](https://github.com/apache/incubator-doris/blob/master/docs/resources/metadata_contents.png)
 
 如上图，Doris 的元数据主要存储4类数据：
 
