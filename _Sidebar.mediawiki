@@ -19,6 +19,7 @@
 ** [[Stream Load Manual | 流式导入]]
 ** [[Tablet Meta Operation | Tablet 元数据管理]]
 ** [[Monitor & Alert | Monitor & Alert 监控和报警]]
+** [[Doris Replica Schedule | Doris Replica Schedule 副本修复与均衡]]
 ** [[Sql Reference | SQL Reference SQL 手册]]
 
 * '''Performance'''
