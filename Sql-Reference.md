@@ -2457,7 +2457,7 @@ CREATE USER命令可用于创建一个doris用户，使用这个命令需要使�
 
 **log(double base, double a)**
 
-功能：返回log以base为底数，以a为指数的对数值。
+功能：返回log以base为底数，以a为真数的对数值。
 
 返回类型：double类型
 
@@ -2465,13 +2465,13 @@ CREATE USER命令可用于创建一个doris用户，使用这个命令需要使�
 
 **dlog10(double a)**
 
-功能：返回log以10为底数，以a为指数的对数值。
+功能：返回log以10为底数，以a为真数的对数值。
 
 返回类型：double类型
 
 **log2(double a)**
 
-功能：返回log以2为底数，以a为指数的对数值。
+功能：返回log以2为底数，以a为真数的对数值。
 
 返回类型：double类型
 
