@@ -153,7 +153,6 @@ FE 节点的增加方式同 [安装编译文档](https://github.com/apache/incub
 
 > FE 缩容注意事项：  
 > 1. 删除 Follower FE 时，确保最终剩余的 Follower（包括 Master）节点为奇数。  
-> 2. 当删除一个 FE 后，不能再使用相同的 fe_host:edit_log_port 添加 FE。新的 FE 必须使用新的 ip 或者新的 edit_log_port。
 
 ### BE 扩容缩容
 
