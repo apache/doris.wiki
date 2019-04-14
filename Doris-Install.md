@@ -157,7 +157,7 @@ Doris 当前只能运行在 Linux 系统上，无论是编译还是部署，都�
 
 #### 2.1 编译第三方依赖库
 
-为防止从官网下载第三方库失败，我们提前打包了 doris 所需的第三方库，下载地址: [doris-thirdparty-20181102.tar.gz](http://doris-opensource.bj.bcebos.com/doris-thirdparty-20181102.tar.gz?authorization=bce-auth-v1/069fc2786e464e63a5f1183824ddb522/2018-11-02T09:27:57Z/-1/host/b30621ca2be77596cec9477f6cfb3608b681206d73084338d1b2f1204a3e3848)。
+为防止从官网下载第三方库失败，我们提前打包了 doris 所需的第三方库，下载地址: [doris-incubating-thirdparty-20190414](https://doris-incubating-repo.bj.bcebos.com/doris-incubating-thirdparty-20190414.tar.gz)。
 
 第三方库下载后，将解压后的 doris-thirdparty-`date`/ 下的所有文件拷贝到 thirdparty/src/ 目录下（src目录如没有，自行创建）
 
