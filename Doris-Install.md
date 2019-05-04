@@ -375,11 +375,11 @@ FE 分为 leader，follower 和 observer 三种角色。 默认一个集群，�
 
 配置及启动 follower 或 observer。follower 和 observer 的配置同 leader 的配置。第一次启动时，需执行以下命令：
 
-`sh bin/start_fe.sh -helper host:port`
+`./bin/start_fe.sh --helper host:port`
 
 其中host为 Leader 所在节点 ip；port 为 Leader 的配置文件 fe.conf 中的 edit_log_port。-helper 参数仅在 follower 和 observer 第一次启动时才需要。
 
-查看 Follower 或 Observer 运行状态。使用 mysql-client 连接到任一已启动的 FE，并执行：SHOW PROC '/frontend'; 可以查看当前已加入集群的 FE 及其对应角色。
+查看 Follower 或 Observer 运行状态。使用 mysql-client 连接到任一已启动的 FE，并执行：SHOW PROC '/frontends'; 可以查看当前已加入集群的 FE 及其对应角色。
 
 > 注：当部署至少 3 个 FE（follower）组成高可用 FE 集群时，FE 的配置 `master_sync_policy` 和 `replica_sync_policy` 可以设置为 `WRITE_NO_SYNC`，即 FE 元数据写操作默认不开启 fsync，以提高元数据写入效率。因为多个 FE 同时宕机的概率很低。
 
