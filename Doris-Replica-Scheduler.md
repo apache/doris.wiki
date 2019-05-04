@@ -404,7 +404,7 @@ TabletScheduler 在每轮调度时，都会通过 LoadBalancer 来选择一定�
 
     用户可以进一步查看某个 BE 上各个路径的使用率，比如 ID 为 10001 这个 BE：
 
-    `SHOW PROC '/cluster_balance/cluster_load_stat/10001';`
+    `SHOW PROC '/cluster_balance/cluster_load_stat/HDD/10001';`
 
     ```
 	+------------------+------------------+---------------+---------------+---------+--------+----------------------+
