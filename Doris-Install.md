@@ -196,7 +196,7 @@ Doris 主要包括 Frontend（FE）和 Backend（BE）两个进程。其中 FE �
 
 * 启动FE
 
-    `sh bin/start_fe.sh`
+    `sh bin/start_fe.sh --daemon`
 
     FE进程启动进入后台执行。日志默认存放在 fe/log/ 目录下。如启动失败，可以通过查看 fe/log/fe.log 或者 fe/log/fe.out 查看错误信息。
 
@@ -236,7 +236,7 @@ Doris 主要包括 Frontend（FE）和 Backend（BE）两个进程。其中 FE �
 
 * 启动 BE
 
-    `sh bin/start_be.sh`
+    `sh bin/start_be.sh --daemon`
 
     BE 进程将启动并进入后台执行。日志默认存放在 be/log/ 目录下。如启动失败，可以通过查看 be/log/be.log 或者 be/log/be.out 查看错误信息。
 
@@ -256,7 +256,7 @@ broker 以插件的形式，独立于 Doris 部署。如果需要从第三方存
 
  * 启动broker
 
-    sh bin/start_broker.sh 启动broker。
+    `sh bin/start_broker.sh --daemon` 启动broker。
 
 * 添加broker
 
@@ -375,9 +375,9 @@ FE 分为 leader，follower 和 observer 三种角色。 默认一个集群，�
 
 配置及启动 follower 或 observer。follower 和 observer 的配置同 leader 的配置。第一次启动时，需执行以下命令：
 
-`./bin/start_fe.sh --helper host:port`
+`./bin/start_fe.sh --helper host:port --daemon`
 
-其中host为 Leader 所在节点 ip；port 为 Leader 的配置文件 fe.conf 中的 edit_log_port。-helper 参数仅在 follower 和 observer 第一次启动时才需要。
+其中host为 Leader 所在节点 ip；port 为 Leader 的配置文件 fe.conf 中的 edit_log_port。--helper 参数仅在 follower 和 observer 第一次启动时才需要。
 
 查看 Follower 或 Observer 运行状态。使用 mysql-client 连接到任一已启动的 FE，并执行：SHOW PROC '/frontends'; 可以查看当前已加入集群的 FE 及其对应角色。
 
