@@ -110,7 +110,7 @@ BROKER 当前没有，也不需要 priority\_networks 这个选项。Broker 的�
 
 手动部署请参阅 [安装编译文档](https://github.com/apache/incubator-doris/wiki/Doris-Install)
 
-**注：在生产环境中，所有实例都应使用守护进程启动，以保证进程退出后，会被自动拉起，如 [Supervisor](http://supervisord.org/)。如需使用守护进程启动，需要修改各个 start_xx.sh 脚本，去掉最后的 & 符号**。也可参考 [这里](https://www.cnblogs.com/lenmom/p/9973401.html)
+**注：在生产环境中，所有实例都应使用守护进程启动，以保证进程退出后，会被自动拉起，如 [Supervisor](http://supervisord.org/)。如需使用守护进程启动，在 0.9.0 及之前版本中，需要修改各个 start_xx.sh 脚本，去掉最后的 & 符号**。从 0.10.0 版本开始，直接调用 `sh start_xx.sh` 启动即可。也可参考 [这里](https://www.cnblogs.com/lenmom/p/9973401.html)
 
 ### Kubernetes 部署
 （TODO）
