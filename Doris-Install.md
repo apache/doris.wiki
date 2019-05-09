@@ -8,10 +8,6 @@
 
 * 每个 tag 都在 `tags/download_url.md` 提供对应 tag 版本的 预编译二进制包。
 
-~~同时我们提供了 docker 镜像下载（20171213 update）~~：[palo-fe-0.8.0-docker-image](http://palo-opensource.gz.bcebos.com/palo-fe-0.8.0-docker-image-20171213?authorization=bce-auth-v1%2F069fc2786e464e63a5f1183824ddb522%2F2017-12-13T05%3A44%3A07Z%2F-1%2Fhost%2Ff25e5dc66bf62fae2fee6cc8579747f8a01ad0f2e722adf5da3327e2212af05e), [palo-be-0.8.0-docker-image](http://palo-opensource.gz.bcebos.com/palo-be-0.8.0-docker-image-20171213?authorization=bce-auth-v1%2F069fc2786e464e63a5f1183824ddb522%2F2017-12-13T05%3A43%3A17Z%2F-1%2Fhost%2F99e78f00289c3c481832b7829c0f0884f463726f50fffbba18ae8c5fbea0ed62)
-
-~~docker 镜像的使用方式参见本文最后一节。~~
-
 ## 使用 Docker 开发镜像编译（推荐）
 
 你可以通过以下方式创建一个基于 Docker 的 Doris 编译环境镜像。之后，可以方便的在任何可以运行 docker 容器的环境（Linux/Windows/Mac）中搭建 Doris 的编译开发环境。
@@ -435,7 +431,3 @@ FE 分为 leader，follower 和 observer 三种角色。 默认一个集群，�
 
 	通过 mysql 客户端连接 FE。如果能够正确的添加 BE、建库、建表，则基本确认部署正确。  
 	具体确认部署正确的方法，请参阅 [Doris 部署和升级文档](https://github.com/apache/incubator-doris/wiki/Doris-Deploy-%26-Upgrade) 中的 **常见问题**  
-	
-7. Dockerfile
-
-	这里提供 [Dockerfile](https://github.com/apache/incubator-doris/wiki/Dockerfile) 供参考。
