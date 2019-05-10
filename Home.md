@@ -60,10 +60,14 @@ Welcome to the Doris wiki!
 
     该文档介绍了如何使用Rollup以及解释什么样的查询可以命中Rollup。
 
-15. [SQL Reference SQL 手册](https://github.com/apache/incubator-doris/wiki/Sql-Reference)
+15. [Routine Load 例行导入](https://github.com/apache/incubator-doris/blob/master/docs/documentation/cn/administrator-guide/load-data/routine-load-manual.md)
+
+    该文档介绍了例行导入功能的具体使用方式和常见问题。
+
+16. [SQL Reference SQL 手册](https://github.com/apache/incubator-doris/wiki/Sql-Reference)
 
     该文档包含了所有 Doris 支持的 SQL 语法。您可以在这里快速查找 SQL 语法功能。
 
-16. [Doris FAQ](https://github.com/apache/incubator-doris/wiki/Doris-FAQ)
+17. [Doris FAQ](https://github.com/apache/incubator-doris/wiki/Doris-FAQ)
 
     这里记录了 Doris 使用过程中可能遇到的各种问题，会不定期更新。如果您在使用过程中遇到问题，可以先在这里查看是否已经得到解决。
