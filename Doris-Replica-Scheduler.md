@@ -57,18 +57,22 @@
 2. VERSION\_INCOMPLETE
 
     存活副本数大于等于期望副本数，但其中健康副本数小于期望副本数。
+
+3. REPLICA\_UNAVAILABLE
+
+    拥有等于 replication num 的版本完整的存活副本数，但是部分副本所在的 BE 节点处于 unavailable 状态（比如 decommission 中）
     
-3. REPLICA\_MISSING\_IN\_CLUSTER
+4. REPLICA\_MISSING\_IN\_CLUSTER
 
     当使用多 cluster 方式时，健康副本数大于等于期望副本数，但在对应 cluster 内的副本数小于期望副本数。
     
-4. REDUNDANT
+5. REDUNDANT
 
-    副本冗余。健康副本都在对应 cluster 内，但数量大于期望副本数。
+    副本冗余。健康副本都在对应 cluster 内，但数量大于期望副本数。或者有多余的 unavailable 副本。
     
-5. HEALTHY
+6. HEALTHY
 
-    健康分片，即条件[1-4]都不满足。
+    健康分片，即条件[1-5]都不满足。
     
 ## 副本修复
 
@@ -80,9 +84,9 @@ TabletChecker 作为常驻的后台进程，会定期检查所有分片的状态
 
 针对不同的状态，我们采用不同的修复方式：
 
-1. REPLICA\_MISSING
+1. REPLICA\_MISSING/REPLICA\_UNAVAILABLE
 
-    选择一个低负载的 BE 节点作为目的端。选择一个健康副本作为源端。clone 任务会从源端拷贝一个完整的副本到目的端。对于副本补齐，我们会直接选择一个可用的 BE 节点，而不考虑存储介质。
+    选择一个低负载的，可用的 BE 节点作为目的端。选择一个健康副本作为源端。clone 任务会从源端拷贝一个完整的副本到目的端。对于副本补齐，我们会直接选择一个可用的 BE 节点，而不考虑存储介质。
     
 2. VERSION\_INCOMPLETE
 
@@ -120,10 +124,12 @@ TabletScheduler 里等待被调度的分片会根据状态不同，赋予不同�
 
     * REPLICA\_MISSING 但多数存活（比如3副本丢失了1个）
     * VERSION\_INCOMPLETE 但多数副本的版本完整
+    * REPLICA\_UNAVAILABLE 且多数副本 unavailable（比如3副本有2个 unavailable）
 
 4. LOW
 
     * REPLICA\_MISSING\_IN\_CLUSTER
+    * REPLICA\_UNAVAILABLE 但多数副本的版本 available
 
 ### 手动优先级
 
@@ -478,6 +484,7 @@ TabletScheduler 在每轮调度时，都会通过 LoadBalancer 来选择一定�
 | num of clone task timeout                         | 2           |
 | num of replica missing error                      | 4354857     |
 | num of replica version missing error              | 967         |
+| num of replica unavailable error                  | 0           |
 | num of replica redundant error                    | 90          |
 | num of replica missing in cluster error           | 0           |
 | num of balance scheduled                          | 0           |
@@ -504,7 +511,8 @@ TabletScheduler 在每轮调度时，都会通过 LoadBalancer 来选择一定�
 * num of clone task failed：clone 任务失败的数量
 * num of clone task timeout：clone 任务超时的数量
 * num of replica missing error：检查的状态为副本缺失的 tablet 的数量
-* num of replica version missing error：检查的状态为版本缺失的 tablet 的数量
+* num of replica version missing error：检查的状态为版本缺失的 tablet 的数量（该统计值包括了 num of replica unavailable error 和 num of replica missing in cluster error）
+* num of replica unavailable error：检查的状态为 replica unavailable 的 tablet 的数量
 * num of replica redundant error：检查的状态为副本冗余的 tablet 的数量
 * num of replica missing in cluster error：检查的状态为不在对应 cluster 的 tablet 的数量
 * num of balance scheduled：均衡调度的次数
@@ -567,11 +575,11 @@ TabletScheduler 在每轮调度时，都会通过 LoadBalancer 来选择一定�
     
 * TabletScheduler 每批次调度个数
 
-    TabletScheduler 每次调度最多 10 个 tablet。
+    TabletScheduler 每次调度最多 50 个 tablet。
     
 * TabletScheduler 最大等待调度和运行中任务数
 
-    最大等待调度任务数和运行中任务数为 5000。当超过 5000 后，TabletChecker 将不再产生新的调度任务给 TabletScheduler。
+    最大等待调度任务数和运行中任务数为 2000。当超过 2000 后，TabletChecker 将不再产生新的调度任务给 TabletScheduler。
     
 * TabletScheduler 最大均衡任务数
 
@@ -592,3 +600,8 @@ TabletScheduler 在每轮调度时，都会通过 LoadBalancer 来选择一定�
 * 动态优先级调整策略
 
     优先级最小调整间隔为 5min。当一个 tablet 调度失败5次后，会调低优先级。当一个 tablet 30min 未被调度时，会调高优先级。
+
+## 相关问题
+
+* 在某些情况下，默认的副本修复和均衡策略可能会导致网络被打满（多发生在千兆网卡，且每台 BE 的磁盘数量较多的情况下）。此时需要调整一些参数来减少同时进行的均衡和修复任务数。
+
