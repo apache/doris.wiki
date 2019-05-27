@@ -39,17 +39,16 @@ sha512sum --check apache-doris-0.9.0.rc01-incubating-src.tar.gz.sha512
 Apache RAT is recommended to verify license headder, which can dowload as following command.
 
 ```
-wget http://mirrors.shu.edu.cn/apache//creadur/apache-rat-0.12/apache-rat-0.12-bin.tar.bz2
-tar jxvf apache-rat-0.12-bin.tar.bz2
+wget http://mirrors.tuna.tsinghua.edu.cn/apache//creadur/apache-rat-0.12/apache-rat-0.12-bin.tar.gz
+tar zxvf apache-rat-0.12-bin.tar.gz
 ```
 
 Given your source dir is apache-doris-0.9.0.rc01-incubating-src, you can check with following command.
 It will output a file list which don't include ASF license header, and these files used other licenses.
 
 ```
-java -jar apache-rat-0.12/apache-rat-0.12.jar -a -d apache-doris-0.9.0.rc01-incubating-src -e *.md *.MD .gitignore .gitmodules .travis.yml manifest **vendor** **licenses** | grep File: | grep -v "test_data" | grep -v "gutil" | grep -v "json" | grep -v "patch" | grep -v "xml" | grep -v "conf" | grep -v "svg"
+/usr/java/jdk/bin/java  -jar apache-rat-0.12/apache-rat-0.12.jar -a -d apache-doris-0.10.0-incubating-src -e *.md *.MD .gitignore .gitmodules .travis.yml manifest **vendor** **licenses** | grep File: | grep -v "test_data" | grep -v "gutil" | grep -v "json" | grep -v "patch" | grep -v "xml" | grep -v "conf" | grep -v "svg"
 ```
-
 
 ## 4. Verify building
 
@@ -85,8 +84,6 @@ Now you should in docker environment, and you can download Doris source by relea
 
 ```
 $ wget https://dist.apache.org/repos/dist/dev/incubator/doris/xxx.tar.gz
-or
-$ git clone https://github.com/apache/incubator-doris.git
 ```
 
 #### Step4: Build Doris
