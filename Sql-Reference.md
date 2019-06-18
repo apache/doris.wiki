@@ -150,7 +150,7 @@ scale: 0 ~ 9
 
 1.默认取值是decimal(10, 0)
 
-	 mysql> CREATE TABLE testTable1 (k1 bigint, k2 varchar(100), v decimal SUM) DISTRIBUTED BY RANDOM BUCKETS 8;
+	 mysql> CREATE TABLE testTable1 (k1 bigint, k2 varchar(100), v decimal SUM) DISTRIBUTED BY HASH(k1) BUCKETS 8;
 	 Query OK, 0 rows affected (0.09 sec)
 
 	 mysql> describe testTable1;
@@ -166,7 +166,7 @@ scale: 0 ~ 9
 
 2.显式指定decimal的取值范围
 
-	 CREATE TABLE testTable2 (k1 bigint, k2 varchar(100), v decimal(8,5) SUM) DISTRIBUTED BY RANDOM BUCKETS 8;
+	 CREATE TABLE testTable2 (k1 bigint, k2 varchar(100), v decimal(8,5) SUM) DISTRIBUTED BY HASH(k1) BUCKETS 8;
 	 Query OK, 0 rows affected (0.11 sec)
 
 	 mysql> describe testTable2;
@@ -599,20 +599,11 @@ key_type支持一下类型：
 
 **distribution_desc**
 
- distribution用来指定如何分桶，可以选择Random分桶和Hash分桶两种分桶方式。
-
- Random分桶语法：
-
-     DISTRIBUTED BY RANDOM [BUCKETS num]
+ distribution用来指定如何分桶，目前只支持 Hash 分桶一种分桶方式。
 
  Hash分桶语法：
 
      DISTRIBUTED BY HASH (k1[,k2 ...]) [BUCKETS num]
-
- 说明：
-
- -	Random使用所有key列进行哈希分桶，默认分区数为10。Hash使用指定的key列进行分桶，默认分区数为10。如果ENGINE类型为olap，必须指定分桶方式；如果是mysql则无须指定。
- -	不建议使用Random分桶，建议使用Hash分桶。
 
 **properties**
 
@@ -707,7 +698,7 @@ Alter_clause分为partition、rollup、schema change和rename四种。
 
 语法：
 
-     ADD PARTITION [IF NOT EXISTS] partition_name VALUES LESS THAN [MAXVALUE|("value1")] ["key"="value"] [DISTRIBUTED BY RANDOM [BUCKETS num] | DISTRIBUTED BY HASH (k1[,k2 ...]) [BUCKETS num]]
+     ADD PARTITION [IF NOT EXISTS] partition_name VALUES LESS THAN [MAXVALUE|("value1")] ["key"="value"] [DISTRIBUTED BY HASH(col1, ...) [BUCKETS num] | DISTRIBUTED BY HASH (k1[,k2 ...]) [BUCKETS num]]
 
 注意：
 
@@ -897,7 +888,7 @@ Rename支持的操作：
 
      ALTER TABLE example_db.my_table   
      ADD PARTITION p1 VALUES LESS THAN ("2015-01-01")    
-     DISTRIBUTED BY RANDOM BUCKETS 20;
+     DISTRIBUTED BY HASH(k1) BUCKETS 20;
 
  3.删除分区
 
