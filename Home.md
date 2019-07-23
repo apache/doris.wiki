@@ -2,6 +2,10 @@
 
 Welcome to the Doris wiki!
 
+请移步官方网站：http://doris.incubator.apache.org/
+
+Please visit official site：http://doris.incubator.apache.org/
+
 在右边栏您可以浏览 Doris 相关的 Wiki。
 
 1. [Install 编译与安装](https://github.com/apache/incubator-doris/wiki/Doris-Install)
