@@ -59,7 +59,7 @@ And then you could build Doris as following steps:
 #### Step1: Pull the docker image with Doris building environment
 
 ```
-$ docker pull apachedoris/doris-dev:build-env-1.1
+$ docker pull apachedoris/doris-dev:build-env-1.2
 ```
 
 You can check it by listing images, for example:
@@ -67,7 +67,7 @@ You can check it by listing images, for example:
 ```
 $ docker images
 REPOSITORY              TAG                 IMAGE ID            CREATED             SIZE
-apachedoris/doris-dev   build-env-1.1       fed800438171        4 days ago          4.01GB
+apachedoris/doris-dev   build-env-1.2       fed800438171        4 days ago          4.01GB
 ```
 
 #### Step2: Run the Docker image 
@@ -75,7 +75,7 @@ apachedoris/doris-dev   build-env-1.1       fed800438171        4 days ago      
 You can run image directyly:
 
 ```
-$ docker run -it apachedoris/doris-dev:build-env-1.1
+$ docker run -it apachedoris/doris-dev:build-env-1.2
 ```
 
 #### Step3: Download Doris source
@@ -83,7 +83,7 @@ Now you should in docker environment, and you can download Doris source by relea
 (If you have downloaded source and it is not in image, you can map its path to image in Step2.)
 
 ```
-$ wget https://dist.apache.org/repos/dist/dev/incubator/doris/xxx.tar.gz
+$ wget https://dist.apache.org/repos/dist/dev/incubator/doris/0.12.0-rc03/apache-doris-0.12.0-incubating-src.tar.gz
 ```
 
 #### Step4: Build Doris
