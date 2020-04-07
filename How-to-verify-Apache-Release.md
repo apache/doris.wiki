@@ -90,7 +90,7 @@ $ wget https://dist.apache.org/repos/dist/dev/incubator/doris/0.12.0-rc03/apache
 Now you can enter Doris source path and build Doris.
 
 ```
-$ cd incubator-doris
+$ cd apache-doris-0.12.0-incubating-src
 $ sh build.sh
 ```
 
