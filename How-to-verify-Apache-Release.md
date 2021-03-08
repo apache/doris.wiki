@@ -47,7 +47,7 @@ Given your source dir is apache-doris-0.9.0.rc01-incubating-src, you can check w
 It will output a file list which don't include ASF license header, and these files used other licenses.
 
 ```
-/usr/java/jdk/bin/java  -jar apache-rat-0.12/apache-rat-0.12.jar -a -d apache-doris-0.10.0-incubating-src -e *.md *.MD .gitignore .gitmodules .travis.yml manifest **vendor** **licenses** | grep File: | grep -v "test_data" | grep -v "gutil" | grep -v "json" | grep -v "patch" | grep -v "xml" | grep -v "conf" | grep -v "svg"
+/usr/java/jdk/bin/java  -jar apache-rat-0.12/apache-rat-0.12.jar -a -d apache-doris-0.10.0-incubating-src -E apache-doris-0.10.0-incubating-src/.rat-excludes
 ```
 
 ## 4. Verify building
