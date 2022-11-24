@@ -1,4 +1,3 @@
-![kv](https://user-images.githubusercontent.com/820301/203685103-a081e763-7583-4384-be2c-0f23f70e4cf9.png)
 
 >Guide: In 2019, AISPEACH built a real-time and offline datawarehouse based on Apache Doris. Reling on its flexible query model, extremely low maintenance costs, high development efficiency, and excellent query performance, Apache Doris has been used in many business scenarios such as real-time business operations, AI chatbots analysis. It meets various data analysis needs such as device portrait/user label, real-time operation, data dashboard, self-service BI and financial reconciliation. And now I will share our experience through this article.
 
