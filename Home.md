@@ -17,6 +17,7 @@ Apache Doris now has a wide user base in China and around the world, and as of t
 - [AISPEACH](https://github.com/apache/doris/wiki/How-Does-Apache-Doris-Help-AISPEACH-Build-a-Datawherehouse-in-AI-Chatbots-Scenario)
 - [NIO Inc](https://github.com/apache/doris/wiki/The-Application-of-Apache-Doris-in-NIO)
 - [Netease](https://github.com/apache/doris/wiki/Apache-Doris-Helped-Netease-Create-a-Refined-Operation-DMP-System)
+- [Netease](https://github.com/apache/doris/wiki/JD.com's-Exploration-and-Practice-with-Apache-Doris-in-Realtime-OLAP)
 
 
 # Resources
