@@ -18,6 +18,7 @@ Apache Doris now has a wide user base in China and around the world, and as of t
 - [NIO Inc](https://github.com/apache/doris/wiki/The-Application-of-Apache-Doris-in-NIO)
 - [Netease](https://github.com/apache/doris/wiki/Apache-Doris-Helped-Netease-Create-a-Refined-Operation-DMP-System)
 - [JD](https://github.com/apache/doris/wiki/JD.com's-Exploration-and-Practice-with-Apache-Doris-in-Realtime-OLAP)
+- [XiaoMi](https://github.com/apache/doris/wiki/Practice-and-Optimization-of-Apache-Doris-in-Xiaomi)
 
 
 # Resources
