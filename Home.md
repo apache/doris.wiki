@@ -22,7 +22,7 @@ Apache Doris now has a wide user base in China and around the world, and as of t
 - [Kwai](https://github.com/apache/doris/wiki/Best-Practice-in-Kwai:-Apache-Doris-on-Elasticsearch)
 - [LY Digital](https://github.com/apache/doris/wiki/Best-Practice:-The-Efficiency-of-the-Data-Warehouse-Greatly-Improved-in-LY-Digital)
 
-# 2022 summit
+# Summit 2022
 - [A Glimpse of the Next-generation Analytical Database](https://github.com/apache/doris/wiki/A-Glimpse-of-the-Next-generation-Analytical-Database)
 
 
